@@ -226,6 +226,23 @@ app.post("/api/registrations", publicLimiter, ready, async (req, res) => {
   return res.status(201).json({ message: "Inscription reçue et en attente de validation.", registration: data });
 });
 
+app.get("/api/products", ready, async (_req, res) => {
+  const { data, error } = await db.from("product_listings")
+    .select("id,product,description,producer,locality,photo_url,quantity,unit,price,created_at")
+    .eq("status", "approved")
+    .order("created_at", { ascending: false })
+    .limit(100);
+
+  if (error) {
+    console.error("products read:", error.message);
+    return res.status(500).json({
+      error: "Impossible de charger les produits."
+    });
+  }
+
+  return res.json({ products: data || [] });
+});
+
 app.post("/api/products", publicLimiter, ready, async (req, res) => {
   const body = req.body || {};
   const product = cleanText(body.product, 100);
