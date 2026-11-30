@@ -168,7 +168,7 @@ async function publish(){
  if(!stockPhotoFile){err.textContent="Ajoute une photo réelle du produit avant de continuer.";return}
  if(!document.getElementById("f-consent").checked){err.textContent="Ton autorisation de retouche est nécessaire.";return}
  if(!p||!desc||!w||!v||!tel){err.textContent="Tous les champs sont obligatoires : produit, description, producteur, WhatsApp et localité.";return}
- if(tel.replace(/\\D/g,"").length<8){err.textContent="Vérifie le numéro WhatsApp.";return}
+ if(tel.replace(/\D/g,"").length<8){err.textContent="Vérifie le numéro WhatsApp.";return}
  if(!(q>0)||!(pr>0)){err.textContent="La quantité et le prix doivent être supérieurs à 0.";return}
  err.textContent="Envoi sécurisé de la photo et préparation de l’aperçu…";
  var button=document.querySelector('button[onclick="publish()"]');if(button)button.disabled=true;
