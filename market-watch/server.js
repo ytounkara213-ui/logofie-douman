@@ -10,6 +10,15 @@ import { randomBytes, createHash, randomUUID } from "node:crypto";
 const app = express();
 const port = Number(process.env.PORT || 3000);
 const frontendOrigin = process.env.FRONTEND_ORIGIN;
+const allowedFrontendOrigins = new Set(["https://ytounkara213-ui.github.io"]);
+if (frontendOrigin) {
+  try {
+    // Compare origins only: a GitHub Pages URL may include the repository path.
+    allowedFrontendOrigins.add(new URL(frontendOrigin).origin);
+  } catch {
+    console.error("FRONTEND_ORIGIN invalide : seule l’origine GitHub Pages autorisée.");
+  }
+}
 const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
 const adminUserIds = new Set((process.env.ADMIN_USER_IDS || "").split(",").map(id => id.trim()).filter(Boolean));
 const supabaseUrl = process.env.SUPABASE_URL;
@@ -20,7 +29,7 @@ app.use(helmet());
 app.use(cors({
   origin(origin, callback) {
     if (!origin) return callback(null, true);
-    if (frontendOrigin && origin === frontendOrigin) return callback(null, true);
+    if (allowedFrontendOrigins.has(origin)) return callback(null, true);
     return callback(new Error("Origin not allowed"));
   },
   methods: ["GET", "POST", "OPTIONS"],
