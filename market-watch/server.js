@@ -334,14 +334,26 @@ app.post("/api/product-photos/:id/decision", publicLimiter, ready, async (req, r
     .select("id,producer_decision_token_hash,producer_decision_expires_at,producer_decision")
     .eq("id", id).maybeSingle();
   if (readError || !asset) return res.status(404).json({ error: "Dossier photo introuvable." });
-  if (asset.producer_decision !== "pending" || new Date(asset.producer_decision_expires_at).getTime() < Date.now()
-      || hashPhotoToken(token) !== asset.producer_decision_token_hash) {
+  const tokenMatches = hashPhotoToken(token) === asset.producer_decision_token_hash;
+  const tokenIsValid = new Date(asset.producer_decision_expires_at).getTime() >= Date.now();
+  if (!tokenMatches || !tokenIsValid) {
     return res.status(403).json({ error: "Lien de validation expiré ou invalide." });
+  }
+  // Allow a safe retry if the producer's decision was saved but the listing request failed.
+  if (asset.producer_decision === decision) {
+    return res.json({
+      message: decision === "accepted"
+        ? "Accord du producteur déjà enregistré. L'annonce peut être soumise à la vérification administrative."
+        : "Refus du producteur déjà enregistré.",
+      asset: { id: asset.id, producer_decision: asset.producer_decision }
+    });
+  }
+  if (asset.producer_decision !== "pending") {
+    return res.status(403).json({ error: "Cette photo a déjà reçu une décision différente." });
   }
   const { data, error } = await db.from("product_photo_assets").update({
     producer_decision: decision,
-    producer_decided_at: new Date().toISOString(),
-    producer_decision_token_hash: null
+    producer_decided_at: new Date().toISOString()
   }).eq("id", id).eq("producer_decision", "pending")
     .select("id,producer_decision,producer_decided_at").maybeSingle();
   if (error || !data) return res.status(409).json({ error: "Cette photo a déjà été traitée." });
@@ -408,6 +420,21 @@ app.post("/api/products", publicLimiter, ready, async (req, res) => {
       || asset.producer_name.toLowerCase() !== producer.toLowerCase()
       || asset.producer_phone.replace(/\D/g, "") !== phone.replace(/\D/g, "")) {
     return res.status(403).json({ error: "La photo doit être acceptée par le producteur avant de soumettre l'annonce." });
+  }
+  // Make retries safe: do not create a second listing for the same approved photo.
+  const { data: existingListing, error: existingError } = await db.from("product_listings")
+    .select("id,status,created_at")
+    .eq("photo_asset_id", photoAssetId)
+    .maybeSingle();
+  if (existingError) {
+    console.error("existing product lookup:", existingError.message);
+    return res.status(500).json({ error: "Impossible de vérifier cette annonce." });
+  }
+  if (existingListing) {
+    return res.status(200).json({
+      message: "Cette annonce a déjà été enregistrée et reste en attente de vérification.",
+      product: existingListing
+    });
   }
   const { data, error } = await db.from("product_listings").insert({
     product, description, producer, phone, locality, photo_asset_id: photoAssetId,
