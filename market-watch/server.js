@@ -4,6 +4,8 @@ import cors from "cors";
 import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
 import { createClient } from "@supabase/supabase-js";
+import sharp from "sharp";
+import { randomBytes, createHash, randomUUID } from "node:crypto";
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
@@ -225,6 +227,132 @@ app.post("/api/registrations", publicLimiter, ready, async (req, res) => {
   }
   return res.status(201).json({ message: "Inscription reçue et en attente de validation.", registration: data });
 });
+
+
+const PHOTO_BUCKET = "market-product-photos";
+const PHOTO_MAX_BYTES = 5 * 1024 * 1024;
+const hashPhotoToken = token => createHash("sha256").update(token).digest("hex");
+
+app.post("/api/product-photos", publicLimiter, ready,
+  express.raw({ type: ["image/jpeg", "image/png", "image/webp"], limit: PHOTO_MAX_BYTES }),
+  async (req, res) => {
+    const producer = cleanText(req.get("x-producer-name"), 100);
+    const phone = cleanText(req.get("x-producer-phone"), 30);
+    const consent = req.get("x-photo-consent") === "true";
+    if (!consent) return res.status(400).json({ error: "Le consentement à la retouche est obligatoire." });
+    if (!producer || !validPhone(phone)) return res.status(400).json({ error: "Nom du producteur ou téléphone invalide." });
+    if (!Buffer.isBuffer(req.body) || !req.body.length) return res.status(400).json({ error: "Photo manquante." });
+
+    let metadata;
+    try {
+      metadata = await sharp(req.body, { limitInputPixels: 40000000 }).metadata();
+    } catch {
+      return res.status(400).json({ error: "Fichier image illisible ou non pris en charge." });
+    }
+    if (!["jpeg", "png", "webp"].includes(metadata.format || "")) {
+      return res.status(415).json({ error: "Formats autorisés : JPEG, PNG et WebP." });
+    }
+    if (!metadata.width || !metadata.height || metadata.width * metadata.height > 40000000) {
+      return res.status(400).json({ error: "Dimensions de photo non autorisées." });
+    }
+
+    const id = randomUUID();
+    const extension = metadata.format === "jpeg" ? "jpg" : metadata.format;
+    const originalPath = `${id}/original.${extension}`;
+    const enhancedPath = `${id}/enhanced.webp`;
+    const token = randomBytes(32).toString("base64url");
+    let enhanced;
+    try {
+      enhanced = await sharp(req.body, { limitInputPixels: 40000000 })
+        .rotate()
+        .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
+        .modulate({ brightness: 1.025, saturation: 1.035 })
+        .sharpen({ sigma: 0.55 })
+        .webp({ quality: 86, effort: 4 })
+        .toBuffer();
+    } catch (error) {
+      console.error("photo enhancement:", error?.message || error);
+      return res.status(422).json({ error: "La retouche automatique de cette photo a échoué." });
+    }
+
+    const storage = db.storage.from(PHOTO_BUCKET);
+    const originalUpload = await storage.upload(originalPath, req.body, {
+      contentType: `image/${metadata.format}`, upsert: false
+    });
+    if (originalUpload.error) {
+      console.error("original photo upload:", originalUpload.error.message);
+      return res.status(500).json({ error: "Impossible de conserver la photo originale." });
+    }
+    const enhancedUpload = await storage.upload(enhancedPath, enhanced, {
+      contentType: "image/webp", upsert: false
+    });
+    if (enhancedUpload.error) {
+      await storage.remove([originalPath]);
+      console.error("enhanced photo upload:", enhancedUpload.error.message);
+      return res.status(500).json({ error: "Impossible d'enregistrer la photo retouchée." });
+    }
+
+    const { data, error } = await db.from("product_photo_assets").insert({
+      id, producer_name: producer, producer_phone: phone,
+      original_photo_path: originalPath, enhanced_photo_path: enhancedPath,
+      photo_consent_at: new Date().toISOString(),
+      producer_decision_token_hash: hashPhotoToken(token),
+      producer_decision_expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+      producer_decision: "pending"
+    }).select("id,producer_decision,producer_decision_expires_at").single();
+
+    if (error) {
+      await storage.remove([originalPath, enhancedPath]);
+      console.error("photo asset insert:", error.message);
+      return res.status(500).json({ error: "Impossible d'enregistrer le suivi de la photo." });
+    }
+    const [originalSigned, enhancedSigned] = await Promise.all([
+      storage.createSignedUrl(originalPath, 900),
+      storage.createSignedUrl(enhancedPath, 900)
+    ]);
+    if (originalSigned.error || enhancedSigned.error) {
+      return res.status(500).json({ error: "Photos enregistrées, mais aperçu temporaire indisponible." });
+    }
+    return res.status(201).json({
+      message: "Photos originales et retouchées enregistrées en privé. Compare-les avant de décider.",
+      asset: data,
+      originalPreviewUrl: originalSigned.data.signedUrl,
+      enhancedPreviewUrl: enhancedSigned.data.signedUrl,
+      decisionToken: token
+    });
+  }
+);
+
+app.post("/api/product-photos/:id/decision", publicLimiter, ready, async (req, res) => {
+  const id = cleanText(req.params.id, 50);
+  const token = cleanText(req.body?.decision_token, 100);
+  const decision = req.body?.decision;
+  if (!/^[0-9a-f-]{36}$/i.test(id) || token.length < 40 || !["accepted", "rejected"].includes(decision)) {
+    return res.status(400).json({ error: "Décision ou jeton invalide." });
+  }
+  const { data: asset, error: readError } = await db.from("product_photo_assets")
+    .select("id,producer_decision_token_hash,producer_decision_expires_at,producer_decision")
+    .eq("id", id).maybeSingle();
+  if (readError || !asset) return res.status(404).json({ error: "Dossier photo introuvable." });
+  if (asset.producer_decision !== "pending" || new Date(asset.producer_decision_expires_at).getTime() < Date.now()
+      || hashPhotoToken(token) !== asset.producer_decision_token_hash) {
+    return res.status(403).json({ error: "Lien de validation expiré ou invalide." });
+  }
+  const { data, error } = await db.from("product_photo_assets").update({
+    producer_decision: decision,
+    producer_decided_at: new Date().toISOString(),
+    producer_decision_token_hash: null
+  }).eq("id", id).eq("producer_decision", "pending")
+    .select("id,producer_decision,producer_decided_at").maybeSingle();
+  if (error || !data) return res.status(409).json({ error: "Cette photo a déjà été traitée." });
+  return res.json({
+    message: decision === "accepted"
+      ? "Photo retouchée acceptée par le producteur. L'annonce peut être soumise à la vérification administrative."
+      : "Photo retouchée refusée. L'annonce ne pourra pas être publiée avec cette photo.",
+    asset: data
+  });
+});
+
 
 app.get("/api/products", ready, async (_req, res) => {
   const { data, error } = await db.from("product_listings")
