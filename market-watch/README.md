@@ -111,3 +111,12 @@ Les routes financières exigent un jeton d'accès Supabase Auth dans l'en-tête 
 ## État du projet
 
 La migration `review_submission_rpc.sql` doit être exécutée après `schema.sql` avant d'utiliser la validation des relevés. Le socle API est préparé, non encore déployé. La base Supabase, les variables serveur, le test réel des routes et le raccordement à l'application restent à effectuer.
+
+
+## Photos de produits — flux privé
+- Bucket Supabase `market-product-photos` : privé, 5 Mo maximum, JPEG/PNG/WebP.
+- Le serveur conserve l'original sans le modifier et crée une version WebP légèrement corrigée (orientation, dimensions, lumière, saturation et netteté légère), sans supprimer ni remplacer l'arrière-plan.
+- Le formulaire compare les deux versions et demande l'accord du producteur avant de créer l'annonce.
+- Les URL d'aperçu et de consultation sont signées et temporaires ; aucun fichier original n'est publiquement accessible.
+- Le jeton de décision est un secret temporaire remis au navigateur de dépôt. Il ne constitue pas une vérification indépendante de la propriété du numéro de téléphone ; une vérification OTP/SMS sera nécessaire avant un déploiement à plus grande échelle.
+- Variables Render existantes requises : `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, et `FRONTEND_ORIGIN`. Ne jamais mettre la clé service-role dans le navigateur.
