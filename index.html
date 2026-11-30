@@ -107,7 +107,7 @@ var TRANSPORT={"Abidjan":20,"Bouaké":25,"Yamoussoukro":22,"Abengourou":8};
 var COM=0.05;
 var STEPS=["Commande reçue","Chargée au village","En route","Livrée"];
 var S=clone(SEED),tab="marche",pick=null;
-var submissions=[],standListings=[],approvedTransporters=[],standPhotoData="";
+var submissions=[],publishedPrices=[],standListings=[],approvedTransporters=[],standPhotoData="";
 try{standListings=JSON.parse(localStorage.getItem("ald-stands")||"[]");if(!Array.isArray(standListings))standListings=[]}catch(e){standListings=[]}
 try{submissions=JSON.parse(localStorage.getItem("ald-market-submissions")||"[]");if(!Array.isArray(submissions))submissions=[]}catch(e){submissions=[]}
 function saveSubmissions(){try{localStorage.setItem("ald-market-submissions",JSON.stringify(submissions));return true}catch(e){toast("Impossible d’enregistrer le relevé : mémoire du téléphone insuffisante.");return false}}
@@ -335,10 +335,8 @@ async function saveTransporter(){
 function vReleves(){
  var units=["kg","sac","bassine","tas","panier","autre"];
  var options=units.map(function(u){return "<option>"+u+"</option>"}).join("");
- var items=submissions.slice().reverse().map(function(x){
-  return '<div class="card"><div class="row"><h3>'+esc(x.product)+'</h3><strong>'+F(x.marketPrice)+' / '+esc(x.unit)+'</strong></div><div class="muted">'+esc(x.locality)+' · '+esc(x.market)+' · '+esc(x.date)+'</div><p class="muted">Correspondant : '+esc(x.code)+' · <strong>En attente de vérification</strong></p></div>';
- }).join("");
- return '<h2>Transmettre un relevé de prix</h2><p class="muted">Formulaire pilote pour les correspondants d’Aniassué. Les données restent enregistrées sur ce téléphone de démonstration ; elles ne sont pas encore envoyées au serveur.</p><div class="card">'+
+ var items=publishedPrices.map(function(x){return '<div class="card"><div class="row"><h3>'+esc(x.product)+'</h3><strong>'+F(x.market_price)+' / '+esc(x.unit)+'</strong></div><div class="muted">'+esc(x.locality)+' · '+esc(x.market_name)+' · '+esc(x.observed_at)+'</div><p class="muted">'+esc(x.source_label||"Source vérifiée")+'</p></div>'}).join("");
+ return '<h2>Transmettre un relevé de prix</h2><p class="muted">Les relevés sont transmis au serveur et restent en attente de vérification. Seuls les prix approuvés apparaissent dans les références publiques.</p><div class="card">'+
  '<label for="m-code">Code du correspondant</label><select id="m-code"><option>ANI-01</option><option>ANI-02</option><option>ANI-03</option></select>'+
  '<label for="m-locality">Localité</label><input id="m-locality" value="Aniassué">'+
  '<label for="m-market">Marché ou lieu du relevé</label><input id="m-market" placeholder="Ex. : marché d’Aniassué">'+
@@ -349,19 +347,28 @@ function vReleves(){
  '<label for="m-quantity">Quantité observée (facultatif)</label><input id="m-quantity" type="number" inputmode="decimal" min="0.01" placeholder="Ex. : 5">'+
  '<label for="m-date">Date du relevé</label><input id="m-date" type="date" value="'+new Date().toISOString().slice(0,10)+'">'+
  '<label for="m-notes">Précisions (facultatif)</label><input id="m-notes" maxlength="300" placeholder="Ex. : prix constaté auprès de trois vendeurs">'+
- '<div class="err" id="m-error"></div><button class="btn block" onclick="saveReleve()">Enregistrer le relevé</button></div>'+
- '<h2>Relevés enregistrés sur cet appareil</h2>'+(items||'<div class="empty">Aucun relevé pour le moment.</div>');
+ '<div class="err" id="m-error" role="status"></div><button class="btn block" id="m-submit" onclick="saveReleve()">Envoyer le relevé pour vérification</button></div>'+
+ '<h2>Prix vérifiés publiés</h2><div id="published-prices">'+(items||'<div class="empty">Aucun prix publié pour cette localité pour le moment.</div>')+'</div>';
 }
-function saveReleve(){
+async function loadPublishedPrices(){
+ var list=document.getElementById("published-prices");if(!list)return;
+ try{var response=await fetch(PHOTO_API+"/api/prices?locality=Aniassué");var data=await response.json();if(!response.ok)throw new Error(data.error||"Chargement impossible.");
+ publishedPrices=Array.isArray(data.prices)?data.prices:[];
+ var html=publishedPrices.map(function(x){return '<div class="card"><div class="row"><h3>'+esc(x.product)+'</h3><strong>'+F(x.market_price)+' / '+esc(x.unit)+'</strong></div><div class="muted">'+esc(x.locality)+' · '+esc(x.market_name)+' · '+esc(x.observed_at)+'</div><p class="muted">'+esc(x.source_label||"Source vérifiée")+'</p></div>'}).join("");
+ list.innerHTML=html||'<div class="empty">Aucun prix publié pour cette localité pour le moment.</div>';
+ }catch(e){list.textContent="Impossible de charger les prix publiés pour le moment.";}
+}
+async function saveReleve(){
  var g=function(id){return document.getElementById(id).value.trim()};
- var d={code:g("m-code"),locality:g("m-locality"),market:g("m-market"),product:g("m-product"),producerPrice:g("m-producer"),marketPrice:g("m-price"),unit:g("m-unit"),quantity:g("m-quantity"),date:g("m-date"),notes:g("m-notes")};
- var err=document.getElementById("m-error");
- if(!d.locality||!d.market||!d.product||!d.date||!(Number(d.marketPrice)>0)){err.textContent="Vérifie la localité, le marché, le produit, la date et le prix.";return}
- if(d.producerPrice!==""&&!(Number(d.producerPrice)>0)){err.textContent="Le prix producteur doit être positif ou laissé vide.";return}
+ var d={correspondent_code:g("m-code"),locality:g("m-locality"),market_name:g("m-market"),product:g("m-product"),producer_price:g("m-producer"),market_price:g("m-price"),unit:g("m-unit"),quantity:g("m-quantity"),observed_at:g("m-date"),notes:g("m-notes")};
+ var err=document.getElementById("m-error"),btn=document.getElementById("m-submit");
+ if(!d.locality||!d.market_name||!d.product||!d.observed_at||!(Number(d.market_price)>0)){err.textContent="Vérifie la localité, le marché, le produit, la date et le prix.";return}
+ if(d.producer_price!==""&&!(Number(d.producer_price)>0)){err.textContent="Le prix producteur doit être positif ou laissé vide.";return}
  if(d.quantity!==""&&!(Number(d.quantity)>0)){err.textContent="La quantité doit être positive ou laissée vide.";return}
- d.marketPrice=Number(d.marketPrice);d.producerPrice=d.producerPrice===""?null:Number(d.producerPrice);d.quantity=d.quantity===""?null:Number(d.quantity);
- d.status="pending";d.savedAt=new Date().toISOString();
- submissions.push(d);if(!saveSubmissions()){submissions.pop();return}toast("Relevé enregistré sur cet appareil, en attente de vérification");render();
+ btn.disabled=true;err.textContent="Transmission sécurisée en cours…";
+ try{var response=await fetch(PHOTO_API+"/api/submissions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});var data=await response.json();if(!response.ok)throw new Error(data.error||"Envoi impossible.");
+ err.textContent="Relevé reçu par le serveur. Il sera vérifié avant publication.";toast("Relevé transmis pour vérification.");
+ }catch(e){err.textContent=e.message;}finally{btn.disabled=false;}
 }
 function vCommandes(){
  if(!S.orders.length)return '<h2>Mes commandes</h2><div class="empty">Aucune commande pour le moment. Choisis un produit dans l’onglet Marché.</div>';
@@ -454,6 +461,7 @@ function render(){
  });
  if(tab==="acheter")calc();
  if(tab==="transport")loadApprovedTransporters();
+ if(tab==="releves")loadPublishedPrices();
  if(tab==="inscription")showInstall();
 }
 function resetAll(){if(!window.confirm("Réinitialiser uniquement les stocks et commandes de démonstration ? Les stands, transporteurs et relevés enregistrés ne seront pas supprimés."))return;var before=S;S=clone(SEED);pick=null;if(!save()){S=before;return}toast("Stocks et commandes de démonstration réinitialisés");go("marche")}
