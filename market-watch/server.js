@@ -471,6 +471,19 @@ app.post("/api/transporters", publicLimiter, ready, async (req, res) => {
   return res.status(201).json({ message: "Profil reçu et en attente de validation.", transporter: data });
 });
 
+app.get("/api/transporters", publicLimiter, ready, async (_req, res) => {
+  const { data, error } = await db.from("transporter_profiles")
+    .select("id,name,vehicle,capacity,locality,routes,rate,availability,created_at")
+    .eq("status", "approved")
+    .order("created_at", { ascending: false })
+    .limit(100);
+  if (error) {
+    console.error("public transporter list:", error.message);
+    return res.status(500).json({ error: "Impossible de charger les transporteurs vérifiés." });
+  }
+  return res.json({ transporters: data || [] });
+});
+
 app.get("/api/admin/market/queue", adminLimiter, requireAdmin, ready, async (_req, res) => {
   const tables = [
     ["registrations", "partner_registrations"],
