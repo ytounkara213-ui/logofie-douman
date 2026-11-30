@@ -54,3 +54,42 @@ alter table public.market_prices enable row level security;
 
 -- No public table policies are created. All access goes through the server API.
 -- The server uses the service-role key stored only in its hosting environment.
+
+
+-- Private registrations and transporter profiles; all access goes through the server API.
+create table if not exists public.partner_registrations (
+  id uuid primary key default gen_random_uuid(),
+  role text not null check (role in ('producer','buyer','transporter')),
+  name text not null check (char_length(trim(name)) between 2 and 100),
+  phone text not null check (length(regexp_replace(phone, '[^0-9]', '', 'g')) between 8 and 15),
+  locality text not null check (char_length(trim(locality)) between 1 and 100),
+  activity text not null check (char_length(trim(activity)) between 1 and 180),
+  quantity text,
+  status text not null default 'pending' check (status in ('pending','approved','rejected')),
+  reviewed_at timestamptz,
+  review_note text,
+  created_at timestamptz not null default now()
+);
+create table if not exists public.transporter_profiles (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(trim(name)) between 2 and 100),
+  phone text not null check (length(regexp_replace(phone, '[^0-9]', '', 'g')) between 8 and 15),
+  vehicle text not null check (char_length(trim(vehicle)) between 1 and 60),
+  capacity text not null check (char_length(trim(capacity)) between 1 and 80),
+  locality text not null check (char_length(trim(locality)) between 1 and 100),
+  routes text not null check (char_length(trim(routes)) between 1 and 250),
+  rate text,
+  availability text not null check (char_length(trim(availability)) between 1 and 60),
+  status text not null default 'pending' check (status in ('pending','approved','rejected')),
+  reviewed_at timestamptz,
+  review_note text,
+  created_at timestamptz not null default now()
+);
+create index if not exists partner_registrations_status_created_idx on public.partner_registrations(status, created_at asc);
+create index if not exists transporter_profiles_status_created_idx on public.transporter_profiles(status, created_at asc);
+alter table public.partner_registrations enable row level security;
+alter table public.transporter_profiles enable row level security;
+revoke all on table public.partner_registrations from anon, authenticated;
+revoke all on table public.transporter_profiles from anon, authenticated;
+grant all on table public.partner_registrations to service_role;
+grant all on table public.transporter_profiles to service_role;
