@@ -107,11 +107,8 @@ var TRANSPORT={"Abidjan":20,"Bouaké":25,"Yamoussoukro":22,"Abengourou":8};
 var COM=0.05;
 var STEPS=["Commande reçue","Chargée au village","En route","Livrée"];
 var S=clone(SEED),tab="marche",pick=null;
-var submissions=[],standListings=[],transporters=[],standPhotoData="";
+var submissions=[],standListings=[],approvedTransporters=[],standPhotoData="";
 try{standListings=JSON.parse(localStorage.getItem("ald-stands")||"[]");if(!Array.isArray(standListings))standListings=[]}catch(e){standListings=[]}
-try{transporters=JSON.parse(localStorage.getItem("ald-transporters")||"[]");if(!Array.isArray(transporters))transporters=[]}catch(e){transporters=[]}
-function saveStands(){try{localStorage.setItem("ald-stands",JSON.stringify(standListings));return true}catch(e){toast("Enregistrement impossible : mémoire du téléphone pleine. Réduis la taille de la photo, mais ne la supprime pas.");return false}}
-function saveTransporters(){try{localStorage.setItem("ald-transporters",JSON.stringify(transporters));return true}catch(e){toast("Impossible d’enregistrer ce profil sur cet appareil.");return false}}
 try{submissions=JSON.parse(localStorage.getItem("ald-market-submissions")||"[]");if(!Array.isArray(submissions))submissions=[]}catch(e){submissions=[]}
 function saveSubmissions(){try{localStorage.setItem("ald-market-submissions",JSON.stringify(submissions));return true}catch(e){toast("Impossible d’enregistrer le relevé : mémoire du téléphone insuffisante.");return false}}
 try{var raw=localStorage.getItem("ald-v2");if(raw){var d=JSON.parse(raw);if(d&&d.stocks&&d.orders){S=d}}}catch(e){}
@@ -303,12 +300,8 @@ function saveStandListing(){
  standListings.push(x);if(!saveStands()){standListings.pop();return}standPhotoData="";toast("Annonce enregistrée sur cet appareil, en attente de vérification");render();
 }
 function vTransport(){
- var cards=transporters.slice().reverse().map(function(x){
-  return '<div class="card"><div class="row"><h3>'+esc(x.vehicle)+'</h3><strong>'+esc(x.capacity)+'</strong></div>'+
-  '<p class="muted">'+esc(x.name)+' · '+esc(x.locality)+'</p><p>'+esc(x.routes)+'</p>'+
-  '<p class="muted">Tarif indicatif : '+esc(x.rate||"À discuter")+' · Disponibilité : '+esc(x.availability)+' · <strong>En attente de vérification</strong></p></div>';
- }).join("");
- return '<h2>Espace transporteurs</h2><p class="muted">Inscris ton véhicule et indique les trajets que tu peux assurer. Les profils restent enregistrés sur cet appareil de démonstration.</p>'+
+ var cards=approvedTransporters.map(function(x){return '<div class="card"><div class="row"><h3>'+esc(x.vehicle)+'</h3><strong>'+esc(x.capacity)+'</strong></div><p class="muted">'+esc(x.name)+' · '+esc(x.locality)+'</p><p>'+esc(x.routes)+'</p><p class="muted">Tarif indicatif : '+esc(x.rate||"À discuter")+' · Disponibilité : '+esc(x.availability)+' · <strong>Profil vérifié</strong></p></div>'}).join("");
+ return '<h2>Espace transporteurs</h2><p class="muted">Les profils sont transmis au serveur. Le numéro WhatsApp reste privé et n’est visible que par l’administration pendant la vérification.</p>'+
  '<div class="card"><h3>Inscrire un transporteur</h3>'+
  '<label for="t-name">Nom du transporteur ou de l’entreprise</label><input id="t-name">'+
  '<label for="t-vehicle">Type de véhicule</label><select id="t-vehicle"><option>Camion</option><option>Pick-up</option><option>Tricycle cargo</option><option>Fourgonnette</option><option>Autre</option></select>'+
@@ -318,17 +311,27 @@ function vTransport(){
  '<label for="t-rate">Tarif indicatif (facultatif)</label><input id="t-rate" placeholder="Ex. : selon la distance">'+
  '<label for="t-contact">Contact WhatsApp (obligatoire, gardé privé en attente)</label><input id="t-contact" type="tel" inputmode="tel" placeholder="+225 …">'+
  '<label for="t-availability">Disponibilité</label><select id="t-availability"><option>Disponible</option><option>Sur réservation</option><option>Indisponible temporairement</option></select>'+
- '<div class="err" id="t-error"></div><button class="btn block" onclick="saveTransporter()">Enregistrer mon profil transporteur</button></div>'+
- '<h2>Profils enregistrés sur cet appareil</h2>'+(cards||'<div class="empty">Aucun transporteur enregistré pour le moment.</div>');
+ '<div class="err" id="t-error"></div><button class="btn block" id="t-submit" onclick="saveTransporter()">Enregistrer mon profil transporteur</button><p id="t-result" class="muted" role="status"></p></div>'+
+ '<h2>Transporteurs vérifiés</h2><div id="transport-list">'+(cards||'<div class="empty">Aucun transporteur validé pour le moment.</div>')+'</div>';
 }
-function saveTransporter(){
+async function loadApprovedTransporters(){
+ var list=document.getElementById("transport-list");if(!list)return;
+ try{var response=await fetch(PHOTO_API+"/api/transporters");var data=await response.json();if(!response.ok)throw new Error(data.error||"Chargement impossible.");
+ approvedTransporters=Array.isArray(data.transporters)?data.transporters:[];
+ var cards=approvedTransporters.map(function(x){return '<div class="card"><div class="row"><h3>'+esc(x.vehicle)+'</h3><strong>'+esc(x.capacity)+'</strong></div><p class="muted">'+esc(x.name)+' · '+esc(x.locality)+'</p><p>'+esc(x.routes)+'</p><p class="muted">Tarif indicatif : '+esc(x.rate||"À discuter")+' · Disponibilité : '+esc(x.availability)+' · <strong>Profil vérifié</strong></p></div>'}).join("");
+ list.innerHTML=cards||'<div class="empty">Aucun transporteur validé pour le moment.</div>';
+ }catch(e){list.textContent="Impossible de charger les transporteurs vérifiés pour le moment.";}
+}
+async function saveTransporter(){
  var g=function(id){return document.getElementById(id).value.trim()};
- var x={name:g("t-name"),vehicle:g("t-vehicle"),capacity:g("t-capacity"),locality:g("t-locality"),routes:g("t-routes"),rate:g("t-rate"),contact:g("t-contact"),availability:g("t-availability"),status:"pending",savedAt:new Date().toISOString()};
- var err=document.getElementById("t-error");
- if(!x.name||!x.capacity||!x.locality||!x.routes||x.contact.replace(/\D/g,"").length<8){err.textContent="Renseigne le nom, la capacité, le lieu de départ, les destinations et un contact valide.";return}
- transporters.push(x);if(!saveTransporters()){transporters.pop();return}toast("Profil transporteur enregistré sur cet appareil, en attente de vérification");render();
+ var x={name:g("t-name"),vehicle:g("t-vehicle"),capacity:g("t-capacity"),locality:g("t-locality"),routes:g("t-routes"),rate:g("t-rate"),phone:g("t-contact"),availability:g("t-availability")};
+ var err=document.getElementById("t-error"),btn=document.getElementById("t-submit"),result=document.getElementById("t-result");
+ if(!x.name||!x.capacity||!x.locality||!x.routes||x.phone.replace(/\D/g,"").length<8){err.textContent="Renseigne le nom, la capacité, le lieu de départ, les destinations et un contact valide.";return}
+ btn.disabled=true;err.textContent="";result.textContent="Envoi sécurisé en cours…";
+ try{var response=await fetch(PHOTO_API+"/api/transporters",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(x)});var data=await response.json();if(!response.ok)throw new Error(data.error||"Enregistrement impossible.");
+ document.getElementById("t-contact").value="";result.textContent="Profil reçu par le serveur et en attente de validation. Ton numéro reste privé.";toast("Profil transporteur transmis pour vérification.");
+ }catch(e){result.textContent=e.message;}finally{btn.disabled=false;}
 }
-
 function vReleves(){
  var units=["kg","sac","bassine","tas","panier","autre"];
  var options=units.map(function(u){return "<option>"+u+"</option>"}).join("");
@@ -390,19 +393,20 @@ function vInscription(){
  '<label for="r-act">Mes produits ou mon activité</label><input id="r-act" placeholder="Ex. : igname, manioc ; ou camion 5 tonnes" value="'+v("act")+'">'+
  '<label for="r-qty">Quantité approximative (facultatif)</label><input id="r-qty" placeholder="Ex. : 2 tonnes par semaine" value="'+v("qty")+'">'+
  '<div class="err" id="r-err"></div>'+
- '<button class="btn block" onclick="register()">Enregistrer mon inscription (démo)</button><div id="r-link"></div></div>'+
- '<p class="muted">Pour un profil Producteur, au moins une annonce complète avec photo réelle, description, quantité, prix et localité est obligatoire. Cette inscription est enregistrée uniquement sur cet appareil en mode démonstration. Aucun message WhatsApp ni compte partagé n’est créé.</p>';
+ '<button class="btn block" onclick="register()">Envoyer mon inscription</button><div id="r-link"></div></div>'+
+ '<p class="muted">Pour un profil Producteur, au moins une annonce complète avec photo réelle, description, quantité, prix et localité est obligatoire. Les informations sont transmises au serveur et restent en attente de vérification. Le numéro WhatsApp n’est pas affiché publiquement.</p>';
 }
-function register(){
+async function register(){
  var g=function(i){return document.getElementById(i).value.trim()};
- var r={role:g("r-role"),name:g("r-name"),tel:g("r-tel"),vil:g("r-vil"),act:g("r-act"),qty:g("r-qty")},err=document.getElementById("r-err");
- if(!r.name||!r.vil||!r.act){err.textContent="Renseigne ton nom, ton village ou ta ville, et tes produits.";return}
- if(r.tel.replace(/\D/g,"").length<8){err.textContent="Entre un numéro WhatsApp valide.";return}
+ var r={role:g("r-role"),name:g("r-name"),phone:g("r-tel"),locality:g("r-vil"),activity:g("r-act"),quantity:g("r-qty")},err=document.getElementById("r-err"),btn=document.querySelector('button[onclick="register()"]');
+ if(!r.name||!r.locality||!r.activity){err.textContent="Renseigne ton nom, ton village ou ta ville, et tes produits.";return}
+ if(r.phone.replace(/\D/g,"").length<8){err.textContent="Entre un numéro WhatsApp valide.";return}
  if(r.role==="Producteur"&&!S.stocks.concat(standListings).some(function(x){return !!x.photo&&!!(x.desc||x.description)&&!!(x.p||x.product)&&!!(x.q||x.quantity)&&!!(x.pr||x.price)&&!!(x.v||x.locality)})){err.textContent="Inscription refusée : ajoute d’abord au moins un produit avec photo et toutes ses informations dans Vendre ou Stands.";return}
- r.status="pending";r.savedAt=new Date().toISOString();
- try{localStorage.setItem("ald-reg",JSON.stringify(r));}catch(e){err.textContent="Impossible d’enregistrer l’inscription sur cet appareil.";return}
- err.textContent="";document.getElementById("r-link").textContent="Inscription enregistrée sur cet appareil, en attente de vérification. Aucun message WhatsApp n’a été envoyé.";
- toast("Inscription de démonstration enregistrée");
+ r.role=r.role==="Producteur"?"producer":r.role==="Transporteur"?"transporter":"buyer";
+ btn.disabled=true;err.textContent="Transmission en cours…";
+ try{var response=await fetch(PHOTO_API+"/api/registrations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(r)});var data=await response.json();if(!response.ok)throw new Error(data.error||"Inscription impossible.");
+ err.textContent="Inscription reçue par le serveur et en attente de vérification. Ton numéro reste privé.";toast("Inscription transmise pour vérification.");
+ }catch(e){err.textContent=e.message;}finally{btn.disabled=false;}
 }
 function showInstall(){
  var el=document.getElementById("inst");if(!el)return;
@@ -449,6 +453,7 @@ function render(){
   if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
  });
  if(tab==="acheter")calc();
+ if(tab==="transport")loadApprovedTransporters();
  if(tab==="inscription")showInstall();
 }
 function resetAll(){if(!window.confirm("Réinitialiser uniquement les stocks et commandes de démonstration ? Les stands, transporteurs et relevés enregistrés ne seront pas supprimés."))return;var before=S;S=clone(SEED);pick=null;if(!save()){S=before;return}toast("Stocks et commandes de démonstration réinitialisés");go("marche")}
