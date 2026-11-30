@@ -462,6 +462,22 @@ app.get("/api/admin/market/queue", adminLimiter, requireAdmin, ready, async (_re
   }
   const queue = {};
   for (const item of results) queue[item.key] = item.data;
+  queue.products = await Promise.all((queue.products || []).map(async product => {
+    if (!product.photo_asset_id) return product;
+    const { data: asset, error: assetError } = await db.from("product_photo_assets")
+      .select("original_photo_path,enhanced_photo_path,producer_decision")
+      .eq("id", product.photo_asset_id).maybeSingle();
+    if (assetError || !asset || asset.producer_decision !== "accepted") return product;
+    const [original, enhanced] = await Promise.all([
+      db.storage.from(PHOTO_BUCKET).createSignedUrl(asset.original_photo_path, 900),
+      db.storage.from(PHOTO_BUCKET).createSignedUrl(asset.enhanced_photo_path, 900)
+    ]);
+    return {
+      ...product,
+      original_photo_url: original.error ? null : original.data.signedUrl,
+      photo_url: enhanced.error ? null : enhanced.data.signedUrl
+    };
+  }));
   return res.json({ queue, note: "Données personnelles visibles uniquement dans cet endpoint administrateur protégé." });
 });
 
