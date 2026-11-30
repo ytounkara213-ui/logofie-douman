@@ -139,7 +139,7 @@ function vMarche(){
 
 function vVendre(){
  return '<h2>Publier mon stock</h2><p class="muted">Tous les champs sont obligatoires. Une photo réelle du produit est nécessaire avant toute publication. Les annonces restent en attente de vérification.</p><div class="card">'+
- '<label for="f-photo">Photo du produit (obligatoire)</label><input id="f-photo" type="file" accept="image/*" capture="environment" onchange="previewStockPhoto(this)"><div id="f-photo-preview" class="muted"></div><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input id="f-consent" type="checkbox" style="width:auto;min-height:0;margin-top:4px">J’autorise l’amélioration naturelle de ma photo. L’original sera conservé et je pourrai accepter ou refuser la retouche avant toute publication.</label><div id="f-photo-review"></div>'+
+ '<label for="f-photo">Photo du produit (obligatoire)</label><input id="f-photo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onchange="previewStockPhoto(this)"><div id="f-photo-preview" class="muted"></div><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input id="f-consent" type="checkbox" style="width:auto;min-height:0;margin-top:4px">J’autorise l’amélioration naturelle de ma photo. L’original sera conservé et je pourrai accepter ou refuser la retouche avant toute publication.</label><div id="f-photo-review"></div>'+
  '<label for="f-p">Nom du produit</label><input id="f-p" placeholder="Ex. : igname Kponan">'+
  '<label for="f-desc">Description du produit</label><input id="f-desc" maxlength="300" placeholder="Qualité, récolte, variété, état…">'+
  '<label for="f-q">Quantité disponible (kg)</label><input id="f-q" type="number" inputmode="numeric" min="1">'+
