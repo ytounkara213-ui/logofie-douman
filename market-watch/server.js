@@ -356,19 +356,32 @@ app.post("/api/product-photos/:id/decision", publicLimiter, ready, async (req, r
 
 app.get("/api/products", ready, async (_req, res) => {
   const { data, error } = await db.from("product_listings")
-    .select("id,product,description,producer,locality,photo_url,quantity,unit,price,created_at")
+    .select("id,product,description,producer,locality,photo_asset_id,quantity,unit,price,created_at")
     .eq("status", "approved")
     .order("created_at", { ascending: false })
     .limit(100);
-
   if (error) {
     console.error("products read:", error.message);
-    return res.status(500).json({
-      error: "Impossible de charger les produits."
-    });
+    return res.status(500).json({ error: "Impossible de charger les produits." });
   }
-
-  return res.json({ products: data || [] });
+  const products = data || [];
+  const assetIds = [...new Set(products.map(x => x.photo_asset_id).filter(Boolean))];
+  const assetsResult = assetIds.length
+    ? await db.from("product_photo_assets").select("id,enhanced_photo_path,producer_decision").in("id", assetIds)
+    : { data: [], error: null };
+  if (assetsResult.error) {
+    console.error("product photo lookup:", assetsResult.error.message);
+    return res.status(500).json({ error: "Impossible de charger les photos des produits." });
+  }
+  const assetMap = new Map((assetsResult.data || []).map(x => [x.id, x]));
+  const visible = await Promise.all(products.map(async product => {
+    const asset = assetMap.get(product.photo_asset_id);
+    if (!asset || asset.producer_decision !== "accepted") return null;
+    const signed = await db.storage.from(PHOTO_BUCKET).createSignedUrl(asset.enhanced_photo_path, 3600);
+    if (signed.error) return null;
+    return { ...product, photo_url: signed.data.signedUrl };
+  }));
+  return res.json({ products: visible.filter(Boolean) });
 });
 
 app.post("/api/products", publicLimiter, ready, async (req, res) => {
@@ -378,24 +391,33 @@ app.post("/api/products", publicLimiter, ready, async (req, res) => {
   const producer = cleanText(body.producer, 100);
   const phone = cleanText(body.phone, 30);
   const locality = cleanText(body.locality, 100);
-  const photoUrl = cleanText(body.photo_url, 500);
+  const photoAssetId = cleanText(body.photo_asset_id, 50);
   const quantity = Number(body.quantity);
   const unit = cleanText(body.unit || "kg", 20);
   const price = Number(body.price);
   if (!product || !description || !producer || !validPhone(phone) || !locality
+      || !/^[0-9a-f-]{36}$/i.test(photoAssetId)
       || !Number.isFinite(quantity) || quantity <= 0 || !unit
-      || !Number.isFinite(price) || price <= 0 || !/^https:\/\//i.test(photoUrl)) {
-    return res.status(400).json({ error: "Informations du produit, photo HTTPS, quantité, prix ou contact invalides." });
+      || !Number.isFinite(price) || price <= 0) {
+    return res.status(400).json({ error: "Informations du produit, photo validée, quantité, prix ou contact invalides." });
+  }
+  const { data: asset, error: assetError } = await db.from("product_photo_assets")
+    .select("id,producer_name,producer_phone,producer_decision")
+    .eq("id", photoAssetId).maybeSingle();
+  if (assetError || !asset || asset.producer_decision !== "accepted"
+      || asset.producer_name.toLowerCase() !== producer.toLowerCase()
+      || asset.producer_phone.replace(/\D/g, "") !== phone.replace(/\D/g, "")) {
+    return res.status(403).json({ error: "La photo doit être acceptée par le producteur avant de soumettre l'annonce." });
   }
   const { data, error } = await db.from("product_listings").insert({
-    product, description, producer, phone, locality, photo_url: photoUrl,
+    product, description, producer, phone, locality, photo_asset_id: photoAssetId,
     quantity, unit, price, status: "pending"
   }).select("id,status,created_at").single();
   if (error) {
     console.error("product insert:", error.message);
     return res.status(500).json({ error: "Impossible d'enregistrer le produit." });
   }
-  return res.status(201).json({ message: "Produit reçu et en attente de validation.", product: data });
+  return res.status(201).json({ message: "Produit reçu. Il attend maintenant la vérification administrative.", product: data });
 });
 
 app.post("/api/transporters", publicLimiter, ready, async (req, res) => {
@@ -455,6 +477,18 @@ app.post("/api/admin/market/:resource/:id/decision", adminLimiter, requireAdmin,
   const reviewNote = cleanText(req.body?.review_note, 500);
   if (!table || !/^[0-9a-f-]{36}$/i.test(id) || !["approve", "reject"].includes(decision)) {
     return res.status(400).json({ error: "Ressource, identifiant ou décision invalide." });
+  }
+  if (req.params.resource === "products") {
+    const { data: listing, error: listingError } = await db.from("product_listings")
+      .select("photo_asset_id").eq("id", id).maybeSingle();
+    if (listingError || !listing?.photo_asset_id) {
+      return res.status(404).json({ error: "Annonce ou photo associée introuvable." });
+    }
+    const { data: photo, error: photoError } = await db.from("product_photo_assets")
+      .select("producer_decision").eq("id", listing.photo_asset_id).maybeSingle();
+    if (photoError || !photo || photo.producer_decision !== "accepted") {
+      return res.status(403).json({ error: "Validation du producteur requise avant la décision administrative." });
+    }
   }
   const { data, error } = await db.from(table).update({
     status: decision === "approve" ? "approved" : "rejected",
