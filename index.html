@@ -363,7 +363,7 @@ function vInscription(){
  '<label for="r-qty">Quantité approximative (facultatif)</label><input id="r-qty" placeholder="Ex. : 2 tonnes par semaine" value="'+v("qty")+'">'+
  '<div class="err" id="r-err"></div>'+
  '<button class="btn block" onclick="register()">Envoyer mon inscription</button><div id="r-link"></div></div>'+
- '<p class="muted">Pour un profil Producteur, au moins une annonce complète avec photo réelle, description, quantité, prix et localité est obligatoire. Les informations sont transmises au serveur et restent en attente de vérification. Le numéro WhatsApp n’est pas affiché publiquement.</p>';
+ '<p class="muted">Après ton inscription, si tu es producteur, tu peux proposer ton stock dans l’onglet Vendre. Chaque annonce doit contenir une photo réelle, une description, une quantité, un prix et une localité. L’inscription et l’annonce restent en attente de vérification. Le numéro WhatsApp n’est pas affiché publiquement.</p>';
 }
 async function register(){
  var g=function(i){return document.getElementById(i).value.trim()};
