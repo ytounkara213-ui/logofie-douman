@@ -176,7 +176,14 @@ async function publish(){
   },body:stockPhotoFile});
   const result=await uploaded.json();if(!uploaded.ok)throw new Error(result.error||"Envoi de la photo impossible.");
   var originalPreview=trustedPhotoPreviewUrl(result.originalPreviewUrl),enhancedPreview=trustedPhotoPreviewUrl(result.enhancedPreviewUrl);
-  if(!originalPreview||!enhancedPreview)throw new Error("Les aperçus reçus ne proviennent pas du stockage photo sécurisé.");
+  if(!originalPreview||!enhancedPreview){
+   if(result.asset&&result.asset.id&&result.decisionToken){
+    const cleanup=await fetch(PHOTO_API+"/api/product-photos/"+encodeURIComponent(result.asset.id)+"/decision",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({decision_token:result.decisionToken,decision:"rejected"})});
+    const cleanupData=await cleanup.json();if(!cleanup.ok)throw new Error("Aperçu photo non autorisé. Le serveur n’a pas confirmé le refus du fichier en attente : "+(cleanupData.error||"réessaie plus tard."));
+    throw new Error("Aperçu photo non autorisé. Le fichier a été refusé côté serveur ; aucune annonce n’a été créée.");
+   }
+   throw new Error("Aperçus photo non autorisés et identifiants de refus absents ; aucune annonce n’a été créée. Le fichier doit être contrôlé côté serveur.");
+  }
   pendingPhotoReview={id:result.asset.id,token:result.decisionToken,decision:"pending",product:{product:category+" — "+p,description:desc,quantity:q,unit:unit,price:pr,locality:v,producer:w,phone:tel}};
   if(photoInput)photoInput.disabled=true;
   var review=document.getElementById("f-photo-review");review.textContent="";
