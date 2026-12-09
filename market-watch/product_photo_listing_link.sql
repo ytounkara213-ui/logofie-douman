@@ -18,7 +18,17 @@ create table if not exists public.product_listings (
 );
 create index if not exists product_listings_status_created_idx
   on public.product_listings(status, created_at);
+-- Compatibility when the earlier administration schema created product_listings first.
+alter table public.product_listings
+  add column if not exists photo_asset_id uuid references public.product_photo_assets(id);
+alter table public.product_listings
+  alter column photo_url drop not null;
+
 create index if not exists product_listings_photo_asset_id_idx
   on public.product_listings(photo_asset_id);
+-- Prevents parallel retries from attaching one photo to multiple listings.
+create unique index if not exists product_listings_photo_asset_id_uidx
+  on public.product_listings(photo_asset_id)
+  where photo_asset_id is not null;
 alter table public.product_listings enable row level security;
 -- Aucune politique publique : accès exclusivement via l'API serveur.
