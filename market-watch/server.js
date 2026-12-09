@@ -53,11 +53,25 @@ const adminLimiter = rateLimit({
 });
 
 const configured = Boolean(supabaseUrl && supabaseServiceKey);
-const db = configured
+let db = configured
   ? createClient(supabaseUrl, supabaseServiceKey, {
       auth: { persistSession: false, autoRefreshToken: false }
     })
   : null;
+
+// Injection réservée aux tests HTTP locaux ; aucune configuration de production ne change.
+export function setDatabaseForTests(testDatabase) {
+  if (process.env.NODE_ENV !== "test") {
+    throw new Error("Database injection is available only in test mode.");
+  }
+  if (!testDatabase || typeof testDatabase.from !== "function" || !testDatabase.storage) {
+    throw new TypeError("A database mock with from() and storage is required.");
+  }
+  db = testDatabase;
+}
+
+export { app };
+
 const authClient = supabaseUrl && supabaseAnonKey
   ? createClient(supabaseUrl, supabaseAnonKey, {
       auth: { persistSession: false, autoRefreshToken: false }
@@ -699,8 +713,10 @@ app.use((err, _req, res, _next) => {
   return res.status(500).json({ error: "Erreur serveur." });
 });
 
-app.listen(port, () => {
-  console.log(`LOGOFIE MARKET WATCH API listening on port ${port}`);
-  if (!configured) console.warn("Configuration incomplète : renseigner SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY.");
-  if (!authClient || adminUserIds.size === 0) console.warn("Authentification administrateur non configurée : vérifier SUPABASE_ANON_KEY et ADMIN_USER_IDS.");
-});
+if (process.env.NODE_ENV !== "test") {
+  app.listen(port, () => {
+    console.log(`LOGOFIE MARKET WATCH API listening on port ${port}`);
+    if (!configured) console.warn("Configuration incomplète : renseigner SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY.");
+    if (!authClient || adminUserIds.size === 0) console.warn("Authentification administrateur non configurée : vérifier SUPABASE_ANON_KEY et ADMIN_USER_IDS.");
+  });
+}
