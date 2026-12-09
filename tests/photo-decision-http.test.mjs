@@ -87,7 +87,7 @@ after(async () => {
   if (server) await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
 });
 
-test("HTTP: a valid rejection is recorded and both private photos are removed", async () => {
+test("HTTP: Express trusts exactly one proxy hop for Render", () => {\n  assert.equal(app.get("trust proxy"), 1);\n});\n\ntest("HTTP: a valid rejection is recorded and both private photos are removed", async () => {
   resetAsset();
   const response = await decide();
   const body = await response.json();
