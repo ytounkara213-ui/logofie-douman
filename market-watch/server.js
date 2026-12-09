@@ -626,7 +626,7 @@ app.post("/api/products", publicLimiter, ready, async (req, res) => {
   }
   const { data, error } = await db.from("product_listings").insert({
     product, description, producer, phone, locality, photo_asset_id: photoAssetId,
-    quantity, unit, price, status: "pending"
+    quantity, quantity_remaining: quantity, unit, price, status: "pending"
   }).select("id,status,created_at").single();
   if (error?.code === "23505") {
     // The unique index on photo_asset_id closes the race between parallel retries.
@@ -801,7 +801,7 @@ app.post("/api/admin/orders/:id/status", adminLimiter, requireAdmin, ready, asyn
     return res.status(500).json({ error: "Impossible de mettre à jour la commande." });
   }
   const order = Array.isArray(data) ? data[0] : data;
-  return res.json({ message: "Statut de commande mis à jour.", order });
+  return res.json({ message: "Statut de commande mis à jour.", order: { id: order.id, status: order.status, updated_at: order.updated_at } });
 });
 
 app.get("/api/admin/finance/summary", adminLimiter, requireAdmin, ready, async (_req, res) => {
