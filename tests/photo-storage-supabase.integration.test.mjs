@@ -114,4 +114,37 @@ test("real local Supabase Storage: private upload, signed previews, rejection cl
   const duplicateBody = await duplicateResponse.json();
   assert.equal(duplicateResponse.status, 200, JSON.stringify(duplicateBody));
   assert.equal(duplicateBody.product.id, listingBody.product.id, "retry must not create a duplicate listing");
+
+  // Exercise the unique index under a genuine simultaneous first submission.
+  const concurrentPhoto = await uploadPhoto();
+  const concurrentAccept = await fetch(`${baseUrl}/api/product-photos/${concurrentPhoto.asset.id}/decision`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ decision_token: concurrentPhoto.decisionToken, decision: "accepted" })
+  });
+  const concurrentAcceptBody = await concurrentAccept.json();
+  assert.equal(concurrentAccept.status, 200, JSON.stringify(concurrentAcceptBody));
+
+  const concurrentPayload = {
+    ...listingPayload,
+    product: "Apiculture et produits de la ruche — Miel concurrent",
+    photo_asset_id: concurrentPhoto.asset.id
+  };
+  const concurrentResponses = await Promise.all([1, 2].map(() => fetch(`${baseUrl}/api/products`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(concurrentPayload)
+  })));
+  const concurrentBodies = await Promise.all(concurrentResponses.map(response => response.json()));
+  assert.deepEqual(
+    concurrentResponses.map(response => response.status).sort((a, b) => a - b),
+    [200, 201],
+    "one simultaneous request creates the listing and the other receives the same listing idempotently"
+  );
+  assert.equal(concurrentBodies[0].product.id, concurrentBodies[1].product.id);
+  const concurrentCount = await admin.from("product_listings")
+    .select("id", { count: "exact", head: true })
+    .eq("photo_asset_id", concurrentPhoto.asset.id);
+  assert.ifError(concurrentCount.error);
+  assert.equal(concurrentCount.count, 1, "the same photo must be linked to exactly one listing");
 });
