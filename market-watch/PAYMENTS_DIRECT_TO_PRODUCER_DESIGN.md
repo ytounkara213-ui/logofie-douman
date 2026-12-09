@@ -29,6 +29,12 @@
 - Pour la première version, aucun prélèvement automatique ni encaissement par LOGÔFIÉ DOUMAN n'est prévu. Une commission calculée ou affichée ne devra jamais être présentée comme encaissée ou payée.
 - Avant de retenir un modèle, comparer son impact pour l'acheteur et le producteur, sa simplicité de gestion, sa transparence et les coûts éventuels de recouvrement.
 
+### Pistes de règlement à examiner (sans activation)
+- **Règlement séparé par le producteur :** si une commission sur vente est retenue, étudier un règlement périodique volontaire par le producteur, avec un relevé transparent des ventes concernées et des montants calculés. La faisabilité, les modalités et l'acceptation par les producteurs restent à vérifier.
+- **Frais de service facturés séparément :** étudier si un frais fixe payé par l'acheteur à la plateforme peut être proposé sans détourner le paiement de la vente au producteur. Le parcours et le prestataire éventuel restent à définir.
+- **Abonnement :** étudier une contribution périodique indépendante des commandes, avec information préalable et possibilité de résiliation selon des conditions à définir.
+- Ces pistes sont des scénarios d'étude, pas des moyens de paiement disponibles. Aucun paiement, prélèvement, facture ou recouvrement ne doit être déclenché avant décision, vérification de conformité et autorisation explicite.
+
 ## Architecture recommandée
 - Créer un module serveur indépendant des commandes, avec un adaptateur par fournisseur : Wave, Orange Money, Moov Money et MTN MoMo.
 - Conserver le bénéficiaire comme le producteur, jamais un compte collecteur de la plateforme.
