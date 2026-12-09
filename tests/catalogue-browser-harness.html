@@ -104,6 +104,34 @@ async function run(){
   const stock=d.getElementById("stock-list")?.textContent||"";
   report("CAT-20 — prix et quantité avec unité pot",stock.includes("/ pot")&&stock.includes("3 pot disponibles"));
   report("Sécurité — aucune requête non simulée",calls().every(x=>x.url.startsWith("https://mock.invalid/")));
+
+  // Série complémentaire : contrôles locaux du formulaire.
+  w.go("vendre");
+  const photoInput=d.getElementById("f-photo"), preview=d.getElementById("f-photo-preview");
+  const badFile=new w.File(["texte"],"document.txt",{type:"text/plain"});
+  Object.defineProperty(photoInput,"files",{configurable:true,value:[badFile]});
+  w.previewStockPhoto(photoInput);
+  report("CAT-04 — format non autorisé refusé",!w.stockPhotoFile&&preview.textContent.includes("Formats autorisés"));
+  const largeFile=new w.File([new Uint8Array(5*1024*1024+1)],"trop-lourd.jpg",{type:"image/jpeg"});
+  Object.defineProperty(photoInput,"files",{configurable:true,value:[largeFile]});
+  w.previewStockPhoto(photoInput);
+  report("CAT-05 — photo supérieure à 5 Mo refusée",!w.stockPhotoFile&&preview.textContent.includes("5 Mo"));
+  const validFile=()=>new w.File(["image fictive"],"photo-test.jpg",{type:"image/jpeg"});
+  const fillValid=()=>{set("f-category","Fruits");set("f-p","Mangue");set("f-desc","Produit fictif");set("f-q","2");set("f-unit","kg");set("f-pr","500");set("f-v","Aniassué");set("f-w","Producteur fictif");set("f-t","+22500000000");d.getElementById("f-consent").checked=true;w.stockPhotoFile=validFile()};
+  let beforeExtra=calls().length;
+  fillValid();d.getElementById("f-consent").checked=false;await w.publish();
+  report("CAT-06 — consentement photo obligatoire",d.getElementById("f-err").textContent.includes("autorisation")&&calls().length===beforeExtra);
+  fillValid();set("f-p","");await w.publish();
+  report("CAT-07 — champ obligatoire bloquant",d.getElementById("f-err").textContent.includes("Tous les champs")&&calls().length===beforeExtra);
+  fillValid();set("f-t","123");await w.publish();
+  report("CAT-08 — téléphone trop court refusé",d.getElementById("f-err").textContent.includes("WhatsApp")&&calls().length===beforeExtra);
+  fillValid();set("f-q","0");await w.publish();
+  report("CAT-09 — quantité nulle refusée",d.getElementById("f-err").textContent.includes("supérieurs à 0")&&calls().length===beforeExtra);
+  fillValid();set("f-pr","-1");await w.publish();
+  report("CAT-10 — prix négatif refusé",d.getElementById("f-err").textContent.includes("supérieurs à 0")&&calls().length===beforeExtra);
+  fillValid();set("f-category","Feuilles et plantes comestibles");set("f-p","Feuilles de manioc");set("f-unit","botte");set("f-q","1.5");await w.publish();
+  report("CAT-13 — famille, unité et quantité décimale conservées",w.pendingPhotoReview?.product.product==="Feuilles et plantes comestibles — Feuilles de manioc"&&w.pendingPhotoReview.product.unit==="botte"&&w.pendingPhotoReview.product.quantity===1.5);
+  report("Sécurité complémentaire — aucune destination réelle",calls().every(x=>x.url.startsWith("https://mock.invalid/")));
   const failed=results.filter(x=>!x.ok).length;
   $("status").textContent=failed===0?"Terminé : tous les tests exécutés ont réussi.":"Terminé : "+failed+" test(s) en échec.";
  }catch(error){
