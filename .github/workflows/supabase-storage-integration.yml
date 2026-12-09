@@ -1,0 +1,92 @@
+name: Test réel Supabase Storage local
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "market-watch/**"
+      - "tests/photo-storage-supabase.integration.test.mjs"
+      - "supabase/**"
+      - ".github/workflows/supabase-storage-integration.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: local-supabase-storage-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  local-storage-integration:
+    name: Supabase local — vrai stockage privé isolé
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer le client PostgreSQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Installer Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Démarrer la pile Supabase locale isolée
+        run: supabase start
+
+      - name: Préparer les variables locales
+        shell: bash
+        run: |
+          eval "$(supabase status -o env)"
+          case "$API_URL" in
+            http://127.0.0.1:*|http://localhost:*) ;;
+            *) echo "Refus : l'URL Supabase n'est pas locale."; exit 1 ;;
+          esac
+          {
+            echo "SUPABASE_URL=$API_URL"
+            echo "SUPABASE_ANON_KEY=$ANON_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "LOCAL_SUPABASE_DB_URL=$DB_URL"
+            echo "NODE_ENV=test"
+            echo "FRONTEND_ORIGIN=http://127.0.0.1:3000"
+          } >> "$GITHUB_ENV"
+
+      - name: Créer uniquement le schéma photo dans la base éphémère
+        shell: bash
+        run: |
+          psql "$LOCAL_SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f market-watch/product_photo_storage_schema.sql
+          psql "$LOCAL_SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f market-watch/product_photo_listing_link.sql
+          psql "$LOCAL_SUPABASE_DB_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+          values (
+            'market-product-photos',
+            'market-product-photos',
+            false,
+            5242880,
+            array['image/jpeg', 'image/png', 'image/webp']
+          )
+          on conflict (id) do update
+          set public = false,
+              file_size_limit = 5242880,
+              allowed_mime_types = excluded.allowed_mime_types;
+          SQL
+
+      - name: Installer les dépendances API
+        run: npm install --prefix market-watch --no-package-lock
+
+      - name: Tester les vrais téléversements, aperçus et suppressions Storage
+        run: node --test tests/photo-storage-supabase.integration.test.mjs
+
+      - name: Arrêter la pile locale
+        if: always()
+        run: supabase stop --no-backup
