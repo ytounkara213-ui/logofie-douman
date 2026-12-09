@@ -346,11 +346,13 @@ app.post("/api/product-photos/:id/decision", publicLimiter, ready, async (req, r
   if (readError || !asset) return res.status(404).json({ error: "Dossier photo introuvable." });
   const tokenMatches = hashPhotoToken(token) === asset.producer_decision_token_hash;
   const tokenIsValid = new Date(asset.producer_decision_expires_at).getTime() >= Date.now();
-  if (!tokenMatches || !tokenIsValid) {
-    return res.status(403).json({ error: "Lien de validation expiré ou invalide." });
+  if (!tokenMatches) {
+    return res.status(403).json({ error: "Lien de validation invalide." });
   }
-  // A repeated rejection retries Storage cleanup if a previous attempt failed.
-  if (asset.producer_decision === decision) {
+  // A recorded rejection can be retried with its secret token even after the
+  // original decision window expires, so a temporary Storage outage cannot
+  // leave rejected files permanently stranded.
+  if (asset.producer_decision === "rejected" && decision === "rejected") {
     if (decision === "rejected") {
       try {
         await removeRejectedPhotoFiles(db.storage.from(PHOTO_BUCKET), asset);
@@ -365,6 +367,15 @@ app.post("/api/product-photos/:id/decision", publicLimiter, ready, async (req, r
       message: decision === "accepted"
         ? "Accord du producteur déjà enregistré. L'annonce peut être soumise à la vérification administrative."
         : "Refus déjà enregistré et fichiers photo supprimés du stockage privé.",
+      asset: { id: asset.id, producer_decision: asset.producer_decision }
+    });
+  }
+  if (!tokenIsValid) {
+    return res.status(403).json({ error: "Lien de validation expiré ou invalide." });
+  }
+  if (asset.producer_decision === decision) {
+    return res.json({
+      message: "Accord du producteur déjà enregistré. L'annonce peut être soumise à la vérification administrative.",
       asset: { id: asset.id, producer_decision: asset.producer_decision }
     });
   }
