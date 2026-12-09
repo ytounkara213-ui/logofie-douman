@@ -37,7 +37,7 @@ async function run(){
   const response=await fetch("../index.html",{cache:"no-store"});
   if(!response.ok)throw new Error("index.html introuvable à la racine du projet. Vérifie le serveur local.");
   let html=await response.text();
-  html=html.replace("</head>",'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; connect-src \'none\'; font-src data:">'+ "</head>");
+  html=html.replace("</head>",'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob: https://xfrwnljycevxvhgcppqn.supabase.co; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; connect-src \'none\'; font-src data:">'+ "</head>");
   html=html.replace('var PHOTO_API="https://logofie-douman.onrender.com";','var PHOTO_API="https://mock.invalid";');
   html=html.replace(/if\("serviceWorker" in navigator\)\{window\.addEventListener\("load",function\(\)\{navigator\.serviceWorker\.register\("sw\.js"\)\.catch\(function\(\)\{\}\)\}\)\}/,'/* Service worker désactivé dans le banc d’essai */');
   const mock=`
@@ -50,6 +50,7 @@ async function run(){
     if(options&&typeof options.body==="string"){try{body=JSON.parse(options.body)}catch(e){}}
     window.__testCalls.push({url:target,method,body});
     if(window.__mockMode==="upload-delay"&&target.endsWith("/api/product-photos"))await new Promise(resolve=>setTimeout(resolve,300));
+    if(window.__mockMode==="decision-delay"&&target.includes("/decision"))await new Promise(resolve=>setTimeout(resolve,300));
     let data=null,ok=true,status=200;
     if(target.endsWith("/api/products")&&method==="GET"){
       if(window.__mockMode==="products-error"){ok=false;status=503;data={error:"Indisponibilité fictive"}}
@@ -59,7 +60,7 @@ async function run(){
       else data={products:[{id:"mock-1",product:"Apiculture et produits de la ruche — Miel",price:1500,unit:"pot",quantity:3,locality:"Aniassué",producer:"Producteur fictif",photo_url:null}]};
     }else if(target.endsWith("/api/product-photos")&&method==="POST"){
       if(window.__mockMode==="upload-error"){ok=false;status=503;data={error:"Erreur fictive de téléversement"}}
-      else data={asset:{id:"00000000-0000-4000-8000-000000000001"},decisionToken:"mock-token-1234567890123456789012345678901234567890",originalPreviewUrl:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'/%3E",enhancedPreviewUrl:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'/%3E"};
+      else data={asset:{id:"00000000-0000-4000-8000-000000000001"},decisionToken:"mock-token-1234567890123456789012345678901234567890",originalPreviewUrl:window.__mockMode==="preview-invalid"?"javascript:alert(1)":"https://xfrwnljycevxvhgcppqn.supabase.co/storage/v1/object/sign/product-photos/mock-original?token=mock",enhancedPreviewUrl:"https://xfrwnljycevxvhgcppqn.supabase.co/storage/v1/object/sign/product-photos/mock-enhanced?token=mock"};
     }else if(target.includes("/decision")&&method==="POST")data={message:"Décision fictive enregistrée"};
     else if(target.endsWith("/api/products")&&method==="POST")data={message:"Annonce fictive reçue",product:{status:"pending"}};
     if(data===null)throw new Error("Route non prévue dans le mock : "+method+" "+target);
@@ -104,6 +105,24 @@ async function run(){
   const accepted=calls().find(x=>x.url.includes("/decision")&&x.body?.decision==="accepted");
   const listing=calls().find(x=>x.url.endsWith("/api/products")&&x.method==="POST");
   report("CAT-17 — acceptation et payload annonce simulée",!!accepted&&!!listing&&listing.body?.unit==="pot"&&listing.body?.quantity===2.5&&listing.body?.product==="Apiculture et produits de la ruche — Miel");
+  // Vérifier le verrouillage de publication et la protection des décisions.
+  w.go("vendre");
+  const fillForReview=()=>{set("f-category","Fruits");set("f-p","Mangue");set("f-desc","Produit fictif");set("f-q","2");set("f-unit","kg");set("f-pr","500");set("f-v","Aniassué");set("f-w","Producteur fictif");set("f-t","+22500000000");d.getElementById("f-consent").checked=true;w.stockPhotoFile=new w.File(["image fictive"],"photo-test.jpg",{type:"image/jpeg"})};
+  fillForReview();await w.publish();
+  const pendingUploadCount=calls().filter(x=>x.url.endsWith("/api/product-photos")&&x.method==="POST").length;
+  const pendingPublishButton=d.querySelector('button[onclick="publish()"]'),pendingLocked=pendingPublishButton.disabled;
+  await w.publish();
+  const pendingSecondUploadCount=calls().filter(x=>x.url.endsWith("/api/product-photos")&&x.method==="POST").length;
+  report("CAT-27 — nouvelle publication bloquée pendant la comparaison",pendingLocked&&pendingSecondUploadCount===pendingUploadCount);
+  w.__mockMode="decision-delay";
+  const acceptButton=d.getElementById("f-photo-accept");acceptButton.click();acceptButton.click();await wait(50);
+  const decisionCallsDuring=calls().filter(x=>x.url.includes("/decision")&&x.body?.decision==="accepted").length,acceptDisabledDuring=acceptButton.disabled;
+  await wait(350);w.__mockMode="normal";
+  const listingCallsAfterDoubleAccept=calls().filter(x=>x.url.endsWith("/api/products")&&x.method==="POST").length;
+  report("CAT-26 — double appui sur accepter : une seule validation et une seule annonce",decisionCallsDuring===1&&acceptDisabledDuring&&listingCallsAfterDoubleAccept===2);
+  w.go("vendre");w.__mockMode="preview-invalid";fillForReview();await w.publish();
+  report("CAT-28 — URL d’aperçu non autorisée refusée",!w.pendingPhotoReview&&d.getElementById("f-err").textContent.includes("stockage photo sécurisé")&&!d.getElementById("f-photo-review").querySelector("img"));
+  w.__mockMode="normal";
   w.go("marche");await wait(80);
   const stock=d.getElementById("stock-list")?.textContent||"";
   report("CAT-20 — prix et quantité avec unité pot",stock.includes("/ pot")&&stock.includes("3 pot disponibles"));
