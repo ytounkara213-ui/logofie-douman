@@ -273,7 +273,7 @@ async function order(){
   var response=await fetch(PHOTO_API+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({product_id:product.id,quantity:quantity,buyer_name:buyerName,buyer_phone:buyerPhone,delivery_locality:deliveryLocality,notes:notes})});
   var data=await response.json();if(!response.ok)throw new Error(data.error||"Demande de commande impossible.");
   trackedOrders.unshift({id:data.order.id,token:data.tracking_token,product:data.order.product,quantity:data.order.quantity,unit:data.order.unit,total:data.order.goods_total,status:data.order.status,created_at:data.order.created_at});
-  if(!saveTrackedOrders()){trackedOrders.shift();throw new Error("La commande a été créée, mais le code de suivi n’a pas pu être conservé. Note immédiatement l’identifiant : "+data.order.id)}
+  if(!saveTrackedOrders()){trackedOrders.shift();throw new Error("Commande créée, mais stockage local indisponible. Conserve immédiatement ce code privé de suivi : "+data.tracking_token+" · Référence : "+data.order.id)}
   toast("Demande enregistrée. Stock réservé en attente de traitement.");
   go("commandes");
  }catch(e){err.textContent=e.message||"Erreur de connexion au serveur."}
