@@ -28,9 +28,12 @@ Prérequis : Node.js 20 ou supérieur et un projet Supabase.
 1. Dans Supabase, ouvrir le SQL Editor et exécuter `schema.sql`.
 2. Exécuter `review_submission_rpc.sql` pour sécuriser les validations et empêcher les doubles publications.
 3. Exécuter `admin_market_schema.sql` pour créer les tables privées des inscriptions, produits et transporteurs.
-4. Exécuter `finance_schema.sql` pour créer le suivi financier.
-5. Copier `.env.example` vers `.env`.
-6. Renseigner les variables :
+4. Exécuter `product_photo_storage_schema.sql` pour créer le registre privé des photos.
+5. Exécuter `product_photo_listing_link.sql` pour relier les annonces aux photos privées.
+6. Exécuter `finance_schema.sql` pour créer le suivi financier.
+7. Exécuter `orders_schema.sql` pour activer les commandes et la réservation atomique du stock.
+8. Copier `.env.example` vers `.env`.
+9. Renseigner les variables :
    - `SUPABASE_URL`
    - `SUPABASE_ANON_KEY` (clé publique Supabase)
    - `SUPABASE_SERVICE_ROLE_KEY` (clé privée, serveur uniquement)
@@ -38,7 +41,7 @@ Prérequis : Node.js 20 ou supérieur et un projet Supabase.
    - `FRONTEND_ORIGIN` (origine autorisée de l'application)
 
    Créer le compte administrateur dans Supabase Authentication avec l'aide d'un adulte responsable, puis ajouter son UUID à `ADMIN_USER_IDS` dans les variables privées de l'hébergeur.
-7. Installer et lancer :
+10. Installer et lancer :
    ```bash
    npm install
    npm start
@@ -55,6 +58,10 @@ Ne jamais publier le fichier `.env` ni la clé service-role dans GitHub, dans l'
 - `POST /api/admin/submissions/:id/decision` : approuver ou refuser un relevé (administrateur).
 - `POST /api/admin/finance/entries` : enregistrer une écriture de suivi financier (administrateur).
 - `GET /api/admin/finance/summary` : consulter les totaux du suivi financier (administrateur).
+- `POST /api/orders` : créer une demande de commande sur une annonce approuvée et réserver le stock.
+- `GET /api/orders/:id` : consulter le suivi avec l’en-tête privé `X-Order-Token`.
+- `GET /api/admin/orders?status=pending` : consulter les commandes par statut (administrateur).
+- `POST /api/admin/orders/:id/status` : faire avancer le statut d’une commande (administrateur).
 
 ## Espace d'administration — inscriptions et annonces
 
@@ -124,3 +131,18 @@ La migration `review_submission_rpc.sql` doit être exécutée après `schema.sq
 
 ### Suppression des photos refusées
 Lorsqu'un producteur refuse une photo, l'API enregistre d'abord la décision puis demande à Supabase Storage de supprimer les deux objets privés (original et version retouchée). Si Storage signale une erreur, l'API répond avec un statut 503 et une nouvelle soumission de la même décision relance le nettoyage. Les fichiers ne sont pas déclarés supprimés tant que Storage n'a pas confirmé l'opération. Les tests automatisés utilisent un stockage simulé ; une vérification réelle dans un environnement de test Supabase reste nécessaire avant toute mise en production.
+
+
+## Commandes agricoles — première version préparatoire
+
+La branche `feature/real-market-orders` ajoute un véritable flux de demande de commande pour les annonces approuvées, y compris les unités de vente du catalogue (kg, g, litre, pot, botte, sac, panier, caisse, tas et pièce).
+
+- La commande porte sur une seule annonce et conserve un instantané du nom du produit, du prix et de l'unité au moment de la demande.
+- Le stock est réservé dans une transaction SQL afin d'empêcher deux commandes concurrentes de dépasser le disponible.
+- Une demande reste en attente de réponse ; l'administration peut l'accepter, la refuser ou faire progresser son statut.
+- Le stock réservé est restitué en cas de refus ou d'annulation.
+- L'acheteur reçoit un jeton privé de suivi ; seule son empreinte SHA-256 est enregistrée en base.
+- Le numéro de téléphone de l'acheteur reste privé et n'est renvoyé que dans l'interface administrateur protégée.
+- Aucun paiement, prélèvement, commission ou transport n'est encaissé ou facturé par l'application.
+
+**Activation non effectuée :** `orders_schema.sql` est une migration préparée. Elle n'a pas été exécutée sur Supabase. Les routes et interfaces de cette branche ne deviennent utilisables qu'après revue, tests et autorisation explicite de l'exécution SQL et du déploiement.

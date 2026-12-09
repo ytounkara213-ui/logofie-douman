@@ -38,7 +38,7 @@ app.use(cors({
     return callback(new Error("Origin not allowed"));
   },
   methods: ["GET", "POST", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization", "X-Producer-Name", "X-Producer-Phone", "X-Photo-Consent"]
+  allowedHeaders: ["Content-Type", "Authorization", "X-Producer-Name", "X-Producer-Phone", "X-Photo-Consent", "X-Order-Token"]
 }));
 app.use(express.json({ limit: "20kb" }));
 
@@ -478,9 +478,84 @@ app.post("/api/product-photos/:id/decision", publicLimiter, ready, async (req, r
 });
 
 
+
+const ORDER_TOKEN_HEADER = "x-order-token";
+const hashOrderToken = token => createHash("sha256").update(token).digest("hex");
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+// A buyer submits a request; the server reserves stock atomically in PostgreSQL.
+// The returned tracking token is shown once and is never stored in plaintext.
+app.post("/api/orders", publicLimiter, ready, async (req, res) => {
+  const body = req.body || {};
+  const productId = cleanText(body.product_id, 50);
+  const buyerName = cleanText(body.buyer_name, 100);
+  const buyerPhone = cleanText(body.buyer_phone, 30);
+  const deliveryLocality = cleanText(body.delivery_locality, 100);
+  const notes = cleanText(body.notes, 500);
+  const quantity = Number(body.quantity);
+  if (!UUID_PATTERN.test(productId) || buyerName.length < 2 || !validPhone(buyerPhone)
+      || !deliveryLocality || !Number.isFinite(quantity) || quantity <= 0) {
+    return res.status(400).json({ error: "Produit, nom, téléphone, localité ou quantité invalide." });
+  }
+  const trackingToken = randomBytes(32).toString("base64url");
+  const { data, error } = await db.rpc("create_market_order", {
+    p_product_id: productId,
+    p_buyer_name: buyerName,
+    p_buyer_phone: buyerPhone,
+    p_delivery_locality: deliveryLocality,
+    p_quantity: quantity,
+    p_notes: notes || null,
+    p_tracking_token_hash: hashOrderToken(trackingToken)
+  });
+  if (error) {
+    if (error.code === "P0001") {
+      const message = String(error.message || "");
+      const known = {
+        PRODUCT_NOT_FOUND: "Cette annonce n’existe plus.",
+        PRODUCT_NOT_AVAILABLE: "Cette annonce n’est plus disponible.",
+        INSUFFICIENT_STOCK: "La quantité demandée dépasse le stock encore disponible."
+      };
+      const key = Object.keys(known).find(value => message.includes(value));
+      return res.status(409).json({ error: known[key] || "La commande ne peut pas être enregistrée." });
+    }
+    console.error("market order create:", error.message);
+    return res.status(500).json({ error: "Impossible d’enregistrer la demande de commande." });
+  }
+  const order = Array.isArray(data) ? data[0] : data;
+  if (!order?.id) return res.status(500).json({ error: "La commande n’a pas pu être confirmée par la base." });
+  return res.status(201).json({
+    message: "Demande de commande reçue. Le stock est réservé en attendant la réponse du producteur.",
+    order: {
+      id: order.id, product: order.product_name, quantity: order.quantity,
+      unit: order.unit, unit_price: order.unit_price, goods_total: order.goods_total,
+      delivery_locality: order.delivery_locality, status: order.status, created_at: order.created_at
+    },
+    tracking_token: trackingToken
+  });
+});
+
+app.get("/api/orders/:id", publicLimiter, ready, async (req, res) => {
+  const id = cleanText(req.params.id, 50);
+  const token = cleanText(req.get(ORDER_TOKEN_HEADER), 100);
+  if (!UUID_PATTERN.test(id) || token.length < 40) {
+    return res.status(404).json({ error: "Commande introuvable ou code de suivi invalide." });
+  }
+  const { data, error } = await db.from("market_orders")
+    .select("id,product_name,quantity,unit,unit_price,goods_total,delivery_locality,status,status_note,created_at,updated_at")
+    .eq("id", id)
+    .eq("tracking_token_hash", hashOrderToken(token))
+    .maybeSingle();
+  if (error) {
+    console.error("market order tracking:", error.message);
+    return res.status(500).json({ error: "Impossible de charger le suivi de la commande." });
+  }
+  if (!data) return res.status(404).json({ error: "Commande introuvable ou code de suivi invalide." });
+  return res.json({ order: data });
+});
+
 app.get("/api/products", ready, async (_req, res) => {
   const { data, error } = await db.from("product_listings")
-    .select("id,product,description,producer,locality,photo_asset_id,quantity,unit,price,created_at")
+    .select("id,product,description,producer,locality,photo_asset_id,quantity,quantity_remaining,unit,price,created_at")
     .eq("status", "approved")
     .order("created_at", { ascending: false })
     .limit(100);
@@ -503,7 +578,7 @@ app.get("/api/products", ready, async (_req, res) => {
     if (!asset || asset.producer_decision !== "accepted") return null;
     const signed = await db.storage.from(PHOTO_BUCKET).createSignedUrl(asset.enhanced_photo_path, 3600);
     if (signed.error) return null;
-    return { ...product, photo_url: signed.data.signedUrl };
+    return { ...product, available_quantity: product.quantity_remaining, photo_url: signed.data.signedUrl };
   }));
   return res.json({ products: visible.filter(Boolean) });
 });
@@ -551,7 +626,7 @@ app.post("/api/products", publicLimiter, ready, async (req, res) => {
   }
   const { data, error } = await db.from("product_listings").insert({
     product, description, producer, phone, locality, photo_asset_id: photoAssetId,
-    quantity, unit, price, status: "pending"
+    quantity, quantity_remaining: quantity, unit, price, status: "pending"
   }).select("id,status,created_at").single();
   if (error?.code === "23505") {
     // The unique index on photo_asset_id closes the race between parallel retries.
@@ -685,6 +760,48 @@ app.post("/api/admin/market/:resource/:id/decision", adminLimiter, requireAdmin,
   }
   if (!data) return res.status(404).json({ error: "Demande introuvable ou déjà traitée." });
   return res.json({ message: decision === "approve" ? "Demande validée." : "Demande refusée.", item: data });
+});
+
+
+app.get("/api/admin/orders", adminLimiter, requireAdmin, ready, async (req, res) => {
+  const status = ["pending", "accepted", "preparing", "ready_for_pickup", "in_transit", "delivered", "rejected", "cancelled"].includes(req.query.status)
+    ? req.query.status : "pending";
+  const { data, error } = await db.from("market_orders")
+    .select("id,product_listing_id,product_name,producer_name,buyer_name,buyer_phone,quantity,unit,unit_price,goods_total,delivery_locality,notes,status,status_note,created_at,updated_at")
+    .eq("status", status).order("created_at", { ascending: true }).limit(100);
+  if (error) {
+    console.error("admin orders list:", error.message);
+    return res.status(500).json({ error: "Impossible de charger les commandes." });
+  }
+  return res.json({ orders: data || [] });
+});
+
+app.post("/api/admin/orders/:id/status", adminLimiter, requireAdmin, ready, async (req, res) => {
+  const id = cleanText(req.params.id, 50);
+  const status = cleanText(req.body?.status, 30);
+  const note = cleanText(req.body?.status_note, 500);
+  const allowed = ["accepted", "preparing", "ready_for_pickup", "in_transit", "delivered", "rejected", "cancelled"];
+  if (!UUID_PATTERN.test(id) || !allowed.includes(status)) {
+    return res.status(400).json({ error: "Identifiant ou statut de commande invalide." });
+  }
+  const { data, error } = await db.rpc("transition_market_order", {
+    p_order_id: id, p_new_status: status, p_status_note: note || null
+  });
+  if (error) {
+    if (error.code === "P0001") {
+      const message = String(error.message || "");
+      const known = {
+        ORDER_NOT_FOUND: "Commande introuvable.",
+        INVALID_ORDER_TRANSITION: "Cette étape ne peut pas suivre le statut actuel."
+      };
+      const key = Object.keys(known).find(value => message.includes(value));
+      return res.status(409).json({ error: known[key] || "La commande ne peut pas changer de statut." });
+    }
+    console.error("admin order transition:", error.message);
+    return res.status(500).json({ error: "Impossible de mettre à jour la commande." });
+  }
+  const order = Array.isArray(data) ? data[0] : data;
+  return res.json({ message: "Statut de commande mis à jour.", order: { id: order.id, status: order.status, updated_at: order.updated_at } });
 });
 
 app.get("/api/admin/finance/summary", adminLimiter, requireAdmin, ready, async (_req, res) => {

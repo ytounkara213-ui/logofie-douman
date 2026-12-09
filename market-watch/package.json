@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test ../tests/photo-cleanup.test.mjs ../tests/photo-decision.test.mjs ../tests/photo-decision-http.test.mjs ../tests/catalog-validation.test.mjs"
+    "test": "node --test ../tests/photo-cleanup.test.mjs ../tests/photo-decision.test.mjs ../tests/photo-decision-http.test.mjs ../tests/catalog-validation.test.mjs ../tests/orders-http.test.mjs ../tests/order-ui-syntax.test.mjs"
   },
   "engines": {
     "node": ">=20"

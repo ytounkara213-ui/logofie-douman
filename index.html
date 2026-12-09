@@ -107,6 +107,8 @@ var TRANSPORT={"Abidjan":20,"Bouaké":25,"Yamoussoukro":22,"Abengourou":8};
 var COM=0.05;
 var STEPS=["Commande reçue","Chargée au village","En route","Livrée"];
 var S=clone(SEED),tab="marche",pick=null;
+var trackedOrders=[];try{trackedOrders=JSON.parse(localStorage.getItem("ald-real-orders-v1")||"[]");if(!Array.isArray(trackedOrders))trackedOrders=[]}catch(e){trackedOrders=[]}
+var orderStatuses={pending:"En attente de réponse du producteur",accepted:"Commande acceptée",preparing:"En préparation",ready_for_pickup:"Prête au départ",in_transit:"En route",delivered:"Livraison confirmée",rejected:"Commande refusée",cancelled:"Commande annulée"};
 var submissions=[],publishedPrices=[],approvedProducts=[],approvedTransporters=[];
 try{submissions=JSON.parse(localStorage.getItem("ald-market-submissions")||"[]");if(!Array.isArray(submissions))submissions=[]}catch(e){submissions=[]}
 function saveSubmissions(){try{localStorage.setItem("ald-market-submissions",JSON.stringify(submissions));return true}catch(e){toast("Impossible d’enregistrer le relevé : mémoire du téléphone insuffisante.");return false}}
@@ -242,42 +244,55 @@ async function rejectStockPhoto(){
 
 function buy(id){pick=id;go("acheter")}
 function vAcheter(){
- var av=S.stocks.filter(function(s){return s.q>0&&s.status==="approved"});
- if(!av.length)return '<h2>Acheter en gros</h2><p class="muted">Les annonces vérifiées du marché ne sont pas encore raccordées à la commande. Cet espace d’achat en kg reste une démonstration locale.</p><div class="empty">Aucun stock de démonstration disponible pour le moment.</div>';
- if(!av.some(function(s){return s.id===pick}))pick=av[0].id;
- var opts=av.map(function(s){return '<option value="'+s.id+'"'+(s.id===pick?" selected":"")+'>'+esc(s.p)+" · "+esc(s.v)+" · "+F(s.pr)+"/kg ("+s.q+" kg)</option>"}).join("");
- var dest=Object.keys(TRANSPORT).map(function(c){return "<option>"+c+"</option>"}).join("");
- return '<h2>Acheter en gros</h2><p class="muted">Cet écran reste une simulation locale distincte des annonces vérifiées. Il utilise uniquement les stocks de démonstration exprimés en kilogrammes ; aucune commande réelle n’est transmise au producteur.</p><div class="card">'+
- '<label for="b-s">Produit</label><select id="b-s" onchange="pick=+this.value;calc()">'+opts+'</select>'+
- '<label for="b-q">Quantité (kg)</label><input id="b-q" type="number" inputmode="numeric" min="1" value="500" oninput="calc()">'+
- '<label for="b-d">Ville de livraison</label><select id="b-d" onchange="calc()">'+dest+'</select>'+
- '<div class="sum" id="b-sum"></div><div class="err" id="b-err"></div>'+
- '<button class="btn block" onclick="order()">Confirmer la commande</button></div>'+
- '<p class="muted">Mode démonstration : aucune transaction ni aucun paiement réel n’est effectué. Les tarifs de transport sont des exemples.</p>';
+ var product=approvedProducts.find(function(x){return x.id===pick&&Number(x.available_quantity)>0});
+ if(!product)return '<h2>Commander un produit vérifié</h2><p class="muted">Choisis une annonce approuvée. Les quantités et unités sont celles déclarées par le producteur. Le montant affiché correspond aux produits uniquement ; transport et paiement se règlent séparément entre les participants.</p><div id="buy-product-list"><div class="empty">Chargement des annonces vérifiées…</div></div>';
+ return '<h2>Demander une commande</h2><div class="card"><h3>'+esc(product.product)+'</h3><p class="muted">'+esc(product.locality)+' · Producteur : '+esc(product.producer)+'</p><p><strong>'+F(product.price)+' / '+esc(product.unit)+'</strong> · '+Number(product.available_quantity).toLocaleString("fr-FR")+' '+esc(product.unit)+' disponibles</p>'+
+ '<label for="b-q">Quantité souhaitée ('+esc(product.unit)+')</label><input id="b-q" type="number" inputmode="decimal" min="0.01" max="'+Number(product.available_quantity)+'" step="0.01" value="1" oninput="updateOrderEstimate()">'+
+ '<label for="b-name">Nom de l’acheteur</label><input id="b-name" maxlength="100">'+
+ '<label for="b-phone">Téléphone de contact</label><input id="b-phone" type="tel" inputmode="tel" placeholder="+225 …">'+
+ '<label for="b-locality">Localité de livraison ou de retrait</label><input id="b-locality" value="Aniassué" maxlength="100">'+
+ '<label for="b-notes">Précisions (facultatif)</label><input id="b-notes" maxlength="500" placeholder="Lieu de retrait ou demande particulière">'+
+ '<div class="sum" id="b-sum">Montant des produits : '+F(product.price)+'</div><div class="err" id="b-err" role="status"></div>'+
+ '<button class="btn block" id="b-submit" onclick="order()">Envoyer la demande de commande</button><button class="btn ghost block" onclick="pick=null;go(\'acheter\')">Retour aux produits</button></div>'+
+ '<p class="muted">Aucun paiement n’est collecté dans l’application. La demande est enregistrée dans l’administration et réserve temporairement le stock. Le producteur n’est pas notifié automatiquement : l’équipe doit traiter la demande. Le code de suivi est conservé sur cet appareil.</p>';
 }
-function calcData(){
- var s=S.stocks.filter(function(x){return x.id===pick&&x.q>0&&x.status==="approved"})[0];if(!s)return null;
- var q=parseInt(document.getElementById("b-q").value,10)||0,d=document.getElementById("b-d").value;
- var goods=q*s.pr,tr=q*TRANSPORT[d],com=Math.round(goods*COM);
- return {s:s,q:q,d:d,goods:goods,tr:tr,com:com,tot:goods+tr+com};
+function updateOrderEstimate(){
+ var product=approvedProducts.find(function(x){return x.id===pick}),q=Number(document.getElementById("b-q")?.value||0),sum=document.getElementById("b-sum");
+ if(!product||!sum)return;
+ sum.textContent="Montant indicatif des produits : "+F(q*Number(product.price))+" · Hors transport";
 }
-function calc(){
- var c=calcData();if(!c)return;
- document.getElementById("b-sum").innerHTML=
- "<div><span>Produits</span><span>"+F(c.goods)+"</span></div>"+
- "<div><span>Transport vers "+esc(c.d)+"</span><span>"+F(c.tr)+"</span></div>"+
- "<div><span>Frais de la plateforme (5 %)</span><span>"+F(c.com)+"</span></div>"+
- '<div class="tot"><span>Total à payer</span><span>'+F(c.tot)+"</span></div>";
- document.getElementById("b-err").textContent="";
+function saveTrackedOrders(){try{localStorage.setItem("ald-real-orders-v1",JSON.stringify(trackedOrders));return true}catch(e){toast("Impossible de conserver le code de suivi sur cet appareil.");return false}}
+async function order(){
+ var product=approvedProducts.find(function(x){return x.id===pick}),err=document.getElementById("b-err"),button=document.getElementById("b-submit");
+ if(!product||!err)return;
+ var quantity=Number(document.getElementById("b-q").value),buyerName=document.getElementById("b-name").value.trim(),buyerPhone=document.getElementById("b-phone").value.trim(),deliveryLocality=document.getElementById("b-locality").value.trim(),notes=document.getElementById("b-notes").value.trim();
+ if(!Number.isFinite(quantity)||quantity<=0||quantity>Number(product.available_quantity)){err.textContent="Vérifie la quantité : elle doit être positive et ne pas dépasser le stock disponible.";return}
+ if(buyerName.length<2||buyerPhone.replace(/\D/g,"").length<8||!deliveryLocality){err.textContent="Renseigne ton nom, un téléphone valide et la localité.";return}
+ try{
+  button.disabled=true;err.textContent="Transmission de la demande et réservation du stock…";
+  var response=await fetch(PHOTO_API+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({product_id:product.id,quantity:quantity,buyer_name:buyerName,buyer_phone:buyerPhone,delivery_locality:deliveryLocality,notes:notes})});
+  var data=await response.json();if(!response.ok)throw new Error(data.error||"Demande de commande impossible.");
+  trackedOrders.unshift({id:data.order.id,token:data.tracking_token,product:data.order.product,quantity:data.order.quantity,unit:data.order.unit,total:data.order.goods_total,status:data.order.status,created_at:data.order.created_at});
+  if(!saveTrackedOrders()){trackedOrders.shift();throw new Error("Commande créée, mais stockage local indisponible. Conserve immédiatement ce code privé de suivi : "+data.tracking_token+" · Référence : "+data.order.id)}
+  toast("Demande enregistrée. Stock réservé en attente de traitement.");
+  go("commandes");
+ }catch(e){err.textContent=e.message||"Erreur de connexion au serveur."}
+ finally{if(button)button.disabled=false}
 }
-function order(){
- var c=calcData(),err=document.getElementById("b-err");if(!c)return;
- if(c.s.status==="pending"||c.s.status==="rejected"){err.textContent="Ce stock n’est pas validé et ne peut pas être commandé.";return}
- if(!(c.q>0)){err.textContent="Indique une quantité supérieure à 0.";return}
- if(c.q>c.s.q){err.textContent="Il ne reste que "+c.s.q+" kg de "+c.s.p+".";return}
- var oldQuantity=c.s.q,oldNext=S.next;c.s.q-=c.q;
- S.orders.unshift({id:S.next++,p:c.s.p,v:c.s.v,who:c.s.who,q:c.q,d:c.d,tot:c.tot,step:0});
- if(!save()){c.s.q=oldQuantity;S.orders.shift();S.next=oldNext;return}toast("Commande de démonstration enregistrée");go("commandes");
+function vCommandes(){
+ return '<h2>Suivi de mes commandes</h2><p class="muted">Les statuts sont actualisés depuis le serveur. Le code de suivi est conservé uniquement dans le stockage local de cet appareil.</p><button class="btn ghost" onclick="refreshMyOrders()">Actualiser mes commandes</button><div id="orders-list">'+
+ (trackedOrders.length?trackedOrders.map(function(o){return '<div class="card"><h3>'+esc(o.product)+' · '+Number(o.quantity).toLocaleString("fr-FR")+' '+esc(o.unit)+'</h3><p><strong>'+esc(orderStatuses[o.status]||o.status)+'</strong></p><p class="muted">Produits : '+F(o.total)+' · Référence : '+esc(o.id.slice(0,8))+'</p></div>'}).join(""):'<div class="empty">Aucune commande enregistrée sur cet appareil.</div>')+'</div>';
+}
+async function refreshMyOrders(){
+ var list=document.getElementById("orders-list");if(!list||!trackedOrders.length)return;
+ list.textContent="Actualisation du suivi…";
+ for(var i=0;i<trackedOrders.length;i++){
+  var item=trackedOrders[i];
+  try{var response=await fetch(PHOTO_API+"/api/orders/"+encodeURIComponent(item.id),{headers:{"X-Order-Token":item.token}});var data=await response.json();if(response.ok){item.status=data.order.status;item.status_note=data.order.status_note||"";item.updated_at=data.order.updated_at}}
+  catch(e){}
+ }
+ saveTrackedOrders();
+ list.innerHTML=trackedOrders.map(function(o){return '<div class="card"><h3>'+esc(o.product)+' · '+Number(o.quantity).toLocaleString("fr-FR")+' '+esc(o.unit)+'</h3><p><strong>'+esc(orderStatuses[o.status]||o.status)+'</strong></p><p class="muted">Produits : '+F(o.total)+' · Référence : '+esc(o.id.slice(0,8))+'</p>'+(o.status_note?'<p class="muted">'+esc(o.status_note)+'</p>':'')+'</div>'}).join("");
 }
 
 
@@ -288,10 +303,11 @@ function vStands(){
 async function loadApprovedProducts(){
  try{var response=await fetch(PHOTO_API+"/api/products");var data=await response.json();if(!response.ok)throw new Error(data.error||"Chargement impossible.");
  approvedProducts=Array.isArray(data.products)?data.products:[];
- var cards=approvedProducts.map(function(x){return '<div class="card">'+(x.photo_url?'<img src="'+esc(x.photo_url)+'" alt="Photo de '+esc(x.product)+'" style="width:100%;max-height:190px;object-fit:cover;border-radius:9px">':'')+'<div class="row" style="margin-top:8px"><h3>'+esc(x.product)+'</h3><strong>'+F(x.price)+' / '+esc(x.unit)+'</strong></div>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+'<div class="muted">'+esc(x.locality)+' · '+esc(x.producer)+'</div><div class="row" style="margin-top:8px"><span>'+Number(x.quantity).toLocaleString("fr-FR")+' '+esc(x.unit)+' disponibles</span><span class="muted">Annonce vérifiée</span></div></div>'}).join("");
- var stock=document.getElementById("stock-list"),stand=document.getElementById("stand-list");
+ var cards=approvedProducts.map(function(x){var available=Number(x.available_quantity);return '<div class="card">'+(x.photo_url?'<img src="'+esc(x.photo_url)+'" alt="Photo de '+esc(x.product)+'" style="width:100%;max-height:190px;object-fit:cover;border-radius:9px">':'')+'<div class="row" style="margin-top:8px"><h3>'+esc(x.product)+'</h3><strong>'+F(x.price)+' / '+esc(x.unit)+'</strong></div>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+'<div class="muted">'+esc(x.locality)+' · '+esc(x.producer)+'</div><div class="row" style="margin-top:8px"><span>'+available.toLocaleString("fr-FR")+' '+esc(x.unit)+' disponibles</span><span class="muted">Annonce vérifiée</span></div>'+(available>0?'<button class="btn block" onclick="buy(\''+esc(x.id)+'\')">Commander</button>':'<p class="muted">Stock épuisé</p>')+'</div>'}).join("");
+ var stock=document.getElementById("stock-list"),stand=document.getElementById("stand-list"),buyList=document.getElementById("buy-product-list");
  if(stock)stock.innerHTML=cards||'<div class="empty">Aucun stock vérifié pour le moment.</div>';
  if(stand)stand.innerHTML=cards||'<div class="empty">Aucun stand vérifié pour le moment.</div>';
+ if(buyList)buyList.innerHTML=cards||'<div class="empty">Aucun stock vérifié pour le moment.</div>';
  }catch(e){var stock=document.getElementById("stock-list"),stand=document.getElementById("stand-list");if(stock)stock.textContent="Impossible de charger les annonces vérifiées.";if(stand)stand.textContent="Impossible de charger les annonces vérifiées.";}
 }
 function vTransport(){
@@ -454,7 +470,8 @@ function render(){
   if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
  });
  if(tab==="acheter")calc();
- if(tab==="marche"||tab==="stands")loadApprovedProducts();
+ if(tab==="marche"||tab==="stands"||tab==="acheter")loadApprovedProducts();
+ if(tab==="commandes")refreshMyOrders();
  if(tab==="transport")loadApprovedTransporters();
  if(tab==="releves")loadPublishedPrices();
  if(tab==="inscription")showInstall();
