@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: local-supabase-storage-${{ github.event.pull_request.number || github.ref }}
+  group: local-supabase-storage-${{ github.event.pull_request.number || github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -89,4 +89,4 @@ jobs:
 
       - name: Arrêter la pile locale
         if: always()
-        run: supabase stop --no-backup
+        run: timeout 60s supabase stop --no-backup || true
