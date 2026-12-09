@@ -4,6 +4,9 @@ function validatePhotoPaths(assetId, paths) {
   if (typeof assetId !== "string" || !UUID_PATTERN.test(assetId)) {
     throw new Error("Photo asset has an invalid identifier.");
   }
+  if (Array.isArray(paths) && paths.some(path => typeof path !== "string" || !path.trim())) {
+    throw new Error("Rejected photo asset is missing a storage path.");
+  }
   if (!Array.isArray(paths) || paths.length === 0 || new Set(paths).size !== paths.length) {
     throw new Error("Photo cleanup paths are invalid.");
   }
