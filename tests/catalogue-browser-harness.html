@@ -121,7 +121,9 @@ async function run(){
   const listingCallsAfterDoubleAccept=calls().filter(x=>x.url.endsWith("/api/products")&&x.method==="POST").length-listingBefore;
   report("CAT-26 — double appui sur accepter : une seule validation et une seule annonce",decisionCallsDuring===1&&acceptDisabledDuring&&listingCallsAfterDoubleAccept===1);
   w.go("vendre");w.__mockMode="preview-invalid";fillForReview();await w.publish();
-  report("CAT-28 — URL d’aperçu non autorisée refusée",!w.pendingPhotoReview&&d.getElementById("f-err").textContent.includes("stockage photo sécurisé")&&!d.getElementById("f-photo-review").querySelector("img"));
+  const invalidPreviewRejected=calls().some(x=>x.url.includes("/decision")&&x.body?.decision==="rejected");
+  const productsAfterInvalidPreview=calls().filter(x=>x.url.endsWith("/api/products")&&x.method==="POST").length;
+  report("CAT-28 — URL d’aperçu invalide : refus serveur et aucune annonce",!w.pendingPhotoReview&&d.getElementById("f-err").textContent.includes("Aperçu photo non autorisé")&&!d.getElementById("f-photo-review").querySelector("img")&&invalidPreviewRejected&&productsAfterInvalidPreview===2);
   w.__mockMode="normal";
   w.go("marche");await wait(80);
   const stock=d.getElementById("stock-list")?.textContent||"";
