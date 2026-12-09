@@ -115,11 +115,11 @@ async function run(){
   const pendingSecondUploadCount=calls().filter(x=>x.url.endsWith("/api/product-photos")&&x.method==="POST").length;
   report("CAT-27 — nouvelle publication bloquée pendant la comparaison",pendingLocked&&pendingSecondUploadCount===pendingUploadCount);
   w.__mockMode="decision-delay";
-  const acceptButton=d.getElementById("f-photo-accept");acceptButton.click();acceptButton.click();await wait(50);
-  const decisionCallsDuring=calls().filter(x=>x.url.includes("/decision")&&x.body?.decision==="accepted").length,acceptDisabledDuring=acceptButton.disabled;
+  const acceptButton=d.getElementById("f-photo-accept"),acceptedBefore=calls().filter(x=>x.url.includes("/decision")&&x.body?.decision==="accepted").length,listingBefore=calls().filter(x=>x.url.endsWith("/api/products")&&x.method==="POST").length;acceptButton.click();acceptButton.click();await wait(50);
+  const decisionCallsDuring=calls().filter(x=>x.url.includes("/decision")&&x.body?.decision==="accepted").length-acceptedBefore,acceptDisabledDuring=acceptButton.disabled;
   await wait(350);w.__mockMode="normal";
-  const listingCallsAfterDoubleAccept=calls().filter(x=>x.url.endsWith("/api/products")&&x.method==="POST").length;
-  report("CAT-26 — double appui sur accepter : une seule validation et une seule annonce",decisionCallsDuring===1&&acceptDisabledDuring&&listingCallsAfterDoubleAccept===2);
+  const listingCallsAfterDoubleAccept=calls().filter(x=>x.url.endsWith("/api/products")&&x.method==="POST").length-listingBefore;
+  report("CAT-26 — double appui sur accepter : une seule validation et une seule annonce",decisionCallsDuring===1&&acceptDisabledDuring&&listingCallsAfterDoubleAccept===1);
   w.go("vendre");w.__mockMode="preview-invalid";fillForReview();await w.publish();
   report("CAT-28 — URL d’aperçu non autorisée refusée",!w.pendingPhotoReview&&d.getElementById("f-err").textContent.includes("stockage photo sécurisé")&&!d.getElementById("f-photo-review").querySelector("img"));
   w.__mockMode="normal";
@@ -157,12 +157,13 @@ async function run(){
   report("Sécurité complémentaire — aucune destination réelle",calls().every(x=>x.url.startsWith("https://mock.invalid/")));
 
   // Série 3 : erreurs de service et affichage de toutes les unités.
+  await w.rejectStockPhoto();
   fillValid();w.__mockMode="upload-error";beforeExtra=calls().length;await w.publish();
   report("CAT-14 — erreur de téléversement affichée sans annonce",d.getElementById("f-err").textContent.includes("Erreur fictive de téléversement")&&!calls().some((x,i)=>i>=beforeExtra&&x.url.endsWith("/api/products")&&x.method==="POST"));
-  w.__mockMode="normal";
+  w.__mockMode="normal";fillValid();await w.publish();
   report("CAT-15 — comparaison originale/retouche présentée avant publication",!!d.getElementById("f-photo-review").querySelector('img[alt="Photo originale"]')&&!!d.getElementById("f-photo-review").querySelector('img[alt="Photo améliorée"]')&&!!w.pendingPhotoReview);
 
-  fillValid();w.__mockMode="upload-delay";
+  await w.rejectStockPhoto();fillValid();w.__mockMode="upload-delay";
   const submitButton=d.querySelector('button[onclick="publish()"]'),uploadCountBefore=calls().filter(x=>x.url.endsWith("/api/product-photos")&&x.method==="POST").length;
   submitButton.click();submitButton.click();await wait(50);
   const uploadCountDuring=calls().filter(x=>x.url.endsWith("/api/product-photos")&&x.method==="POST").length;
