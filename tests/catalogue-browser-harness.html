@@ -37,6 +37,7 @@ async function run(){
   const response=await fetch("./index.html",{cache:"no-store"});
   if(!response.ok)throw new Error("index.html introuvable. Lance le serveur depuis la racine du projet.");
   let html=await response.text();
+  html=html.replace("</head>",'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; connect-src \'none\'; font-src data:">'+ "</head>");
   html=html.replace('var PHOTO_API="https://logofie-douman.onrender.com";','var PHOTO_API="https://mock.invalid";');
   html=html.replace(/if\("serviceWorker" in navigator\)\{window\.addEventListener\("load",function\(\)\{navigator\.serviceWorker\.register\("sw\.js"\)\.catch\(function\(\)\{\}\)\}\)\}/,'/* Service worker désactivé dans le banc d’essai */');
   const mock=`
@@ -62,16 +63,19 @@ async function run(){
   };
   `;
   html=html.replace("<script>","<script>"+mock);
-  $("app").srcdoc=html;
   await new Promise((resolve,reject)=>{
-    $("app").onload=resolve;
-    setTimeout(()=>reject(new Error("L’application locale ne s’est pas chargée.")),8000);
+    const frame=$("app");
+    const timeout=setTimeout(()=>reject(new Error("L’application locale ne s’est pas chargée.")),8000);
+    frame.onload=()=>{clearTimeout(timeout);resolve();};
+    frame.srcdoc=html;
   });
   const w=$("app").contentWindow,d=w.document;
   const calls=()=>w.__testCalls;
   const options=id=>Array.from(d.getElementById(id).options).map(o=>o.textContent.trim());
   w.go("vendre");
-  report("CAT-01 — 7 familles agricoles",options("f-category").length===8 && options("f-category").includes("Apiculture et produits de la ruche"));
+  const categories=options("f-category").filter(x=>x!=="Choisir une famille");
+  const expectedCategories=["Fruits","Légumes","Feuilles et plantes comestibles","Tubercules et racines","Céréales et légumineuses","Apiculture et produits de la ruche","Autres produits agricoles"];
+  report("CAT-01 — 7 familles agricoles",categories.length===7&&expectedCategories.every(x=>categories.includes(x))&&categories.every(x=>expectedCategories.includes(x)));
   report("CAT-02 — 10 unités de vente",["kg","g","litre","pot","botte","sac","panier","caisse","tas","pièce"].every(x=>options("f-unit").some(y=>y.includes(x))));
   const before=calls().length;
   await w.publish();
