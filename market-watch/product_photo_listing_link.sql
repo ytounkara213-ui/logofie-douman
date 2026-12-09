@@ -27,6 +27,7 @@ alter table public.product_listings
 create index if not exists product_listings_photo_asset_id_idx
   on public.product_listings(photo_asset_id);
 -- Prevents parallel retries from attaching one photo to multiple listings.
+-- If historical duplicates exist, PostgreSQL stops here; no listing is deleted automatically.
 create unique index if not exists product_listings_photo_asset_id_uidx
   on public.product_listings(photo_asset_id)
   where photo_asset_id is not null;
