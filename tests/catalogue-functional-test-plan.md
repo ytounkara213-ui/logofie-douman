@@ -50,6 +50,9 @@ Ces tests concernent la branche `feature/catalogue-produits-agricoles` et le for
 | CAT-16 | Refuser la retouche | Le mock reçoit uniquement la décision « rejected » ; aucun POST `/api/products`. |
 | CAT-17 | Accepter la retouche | Le mock reçoit la décision « accepted », puis une annonce avec `photo_asset_id`, `quantity`, `unit` et `price`. |
 | CAT-18 | Double-clic sur le bouton de soumission | Un seul téléversement en cours ; bouton désactivé pendant l'opération. |
+| CAT-26 | Double-clic sur l'acceptation de retouche | Une seule décision acceptée et une seule annonce envoyée. |
+| CAT-27 | Nouvelle publication pendant une comparaison photo | Le second téléversement est bloqué. |
+| CAT-28 | URL d'aperçu invalide après téléversement | Le client demande immédiatement le refus du fichier via le jeton de décision ; aucune image ni annonce n'est créée. Si le refus échoue, l'erreur le signale explicitement. |
 
 ## Cas de test — annonces et unités
 
@@ -65,16 +68,19 @@ Ces tests concernent la branche `feature/catalogue-produits-agricoles` et le for
 
 ## Critères de réussite
 
-- Tous les cas CAT-01 à CAT-25 passent dans le navigateur local avec API mockée.
+- Tous les cas CAT-01 à CAT-28 passent dans le navigateur local avec API mockée.
 - Aucun appel réseau réel n'est observé.
 - Aucune donnée n'est écrite dans Supabase, Render ou le stockage public.
 - Le payload du mock conserve exactement la famille préfixée, l'unité choisie et la quantité décimale.
 - Le refus de retouche ne déclenche jamais la soumission de l'annonce.
+- Une URL d'aperçu invalide déclenche une décision de refus simulée ; le test ne prétend pas vérifier la suppression physique de l'objet dans le stockage.
+- Le runner Playwright fait échouer le travail CI en présence d'une exception JavaScript non interceptée.
 - Les annonces multi-unités restent consultables mais ne sont pas présentées comme commandables.
 
 ## Limites connues à garder visibles
 
 - Ce protocole valide le comportement du navigateur avec des réponses simulées ; il ne prouve pas le fonctionnement de l'API Render ni de Supabase.
+- La décision « rejected » est le mécanisme applicatif demandé pour clôturer un téléversement inutilisable. La suppression physique ou l'expiration des objets refusés dépend de la logique serveur et de la politique de rétention du stockage ; elle doit être vérifiée côté API avant une mise en production. Le présent travail ne modifie pas le backend Render ni Supabase.
 - Les tests end-to-end réels devront attendre un environnement de test séparé, sans secrets ni données de production et sans coût supplémentaire.
 - Le parcours d'achat demeure une démonstration locale en kg ; la commande d'annonces multi-unités n'est pas raccordée.
 - Aucun test de production n'est autorisé dans le cadre de ce protocole.
