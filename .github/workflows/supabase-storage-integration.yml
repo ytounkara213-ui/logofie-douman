@@ -81,6 +81,52 @@ jobs:
               allowed_mime_types = excluded.allowed_mime_types;
           SQL
 
+          psql "$LOCAL_SUPABASE_DB_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          do $
+          begin
+            if not exists (
+              select 1
+              from pg_index i
+              join pg_class idx on idx.oid = i.indexrelid
+              join pg_namespace ns on ns.oid = idx.relnamespace
+              where ns.nspname = 'public'
+                and idx.relname = 'product_listings_photo_asset_id_uidx'
+                and i.indisunique
+                and pg_get_expr(i.indpred, i.indrelid) like '%photo_asset_id IS NOT NULL%'
+            ) then
+              raise exception 'Missing unique partial index on product_listings(photo_asset_id)';
+            end if;
+
+            if not exists (
+              select 1
+              from information_schema.columns
+              where table_schema = 'public'
+                and table_name = 'product_listings'
+                and column_name = 'photo_asset_id'
+                and udt_name = 'uuid'
+            ) then
+              raise exception 'product_listings.photo_asset_id must exist as UUID';
+            end if;
+
+            if not exists (
+              select 1
+              from pg_constraint c
+              join pg_class t on t.oid = c.conrelid
+              join pg_namespace n on n.oid = t.relnamespace
+              where n.nspname = 'public'
+                and t.relname = 'product_listings'
+                and c.contype = 'f'
+                and c.conkey = array[
+                  (select attnum from pg_attribute
+                   where attrelid = t.oid and attname = 'photo_asset_id')
+                ]::smallint[]
+            ) then
+              raise exception 'Missing foreign key for product_listings.photo_asset_id';
+            end if;
+          end
+          $;
+          SQL
+
       - name: Installer les dépendances API
         run: npm install --prefix market-watch --no-package-lock
 
