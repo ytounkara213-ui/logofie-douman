@@ -112,6 +112,19 @@ test("POST /api/orders reports an insufficient stock conflict", async () => {
   assert.match(body.error, /stock/);
 });
 
+test("CORS allows the private order tracking header from GitHub Pages", async () => {
+  const response = await fetch(baseUrl + "/api/orders/" + orderId, {
+    method: "OPTIONS",
+    headers: {
+      origin: "https://ytounkara213-ui.github.io",
+      "access-control-request-method": "GET",
+      "access-control-request-headers": "x-order-token"
+    }
+  });
+  assert.equal(response.status, 204);
+  assert.match(response.headers.get("access-control-allow-headers") || "", /x-order-token/i);
+});
+
 test("GET /api/orders/:id requires the private tracking token", async () => {
   reset();
   const response = await fetch(baseUrl + "/api/orders/" + orderId);
