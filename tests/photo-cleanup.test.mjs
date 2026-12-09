@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { removePhotoFiles, removeRejectedPhotoFiles } from "../market-watch/photo-cleanup.js";
+import { removePhotoFiles, removePhotoFilesWithRetry, removeRejectedPhotoFiles } from "../market-watch/photo-cleanup.js";
 
 test("removes original and enhanced files for a rejected photo", async () => {
   let removed;
@@ -71,4 +71,39 @@ test("refuses traversal and malformed asset identifiers", async () => {
     /does not belong to this asset/
   );
   assert.equal(called, false);
+});
+
+test("retries a transient upload-cleanup failure and succeeds", async () => {
+  let attempts = 0;
+  const storage = {
+    remove: async paths => {
+      attempts += 1;
+      return attempts === 1
+        ? { error: { message: "temporary outage" } }
+        : { data: paths, error: null };
+    }
+  };
+  const result = await removePhotoFilesWithRetry(
+    storage,
+    "123e4567-e89b-42d3-a456-426614174000",
+    ["123e4567-e89b-42d3-a456-426614174000/original.jpg"],
+    { attempts: 3, delayMs: 0 }
+  );
+  assert.equal(attempts, 2);
+  assert.deepEqual(result, ["123e4567-e89b-42d3-a456-426614174000/original.jpg"]);
+});
+
+test("stops after the configured maximum cleanup attempts", async () => {
+  let attempts = 0;
+  const storage = { remove: async () => { attempts += 1; return { error: { message: "persistent outage" } }; } };
+  await assert.rejects(
+    removePhotoFilesWithRetry(
+      storage,
+      "123e4567-e89b-42d3-a456-426614174000",
+      ["123e4567-e89b-42d3-a456-426614174000/original.jpg"],
+      { attempts: 3, delayMs: 0 }
+    ),
+    /persistent outage/
+  );
+  assert.equal(attempts, 3);
 });
