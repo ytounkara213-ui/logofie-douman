@@ -6,6 +6,7 @@ test("removes original and enhanced files for a rejected photo", async () => {
   let removed;
   const storage = { remove: async paths => { removed = paths; return { data: paths, error: null }; } };
   const asset = {
+    id: "123e4567-e89b-42d3-a456-426614174000",
     producer_decision: "rejected",
     original_photo_path: "123e4567-e89b-42d3-a456-426614174000/original.jpg",
     enhanced_photo_path: "123e4567-e89b-42d3-a456-426614174000/enhanced.webp"
