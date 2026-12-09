@@ -84,3 +84,7 @@ Ces tests concernent la branche `feature/catalogue-produits-agricoles` et le for
 - Les tests end-to-end réels devront attendre un environnement de test séparé, sans secrets ni données de production et sans coût supplémentaire.
 - Le parcours d'achat demeure une démonstration locale en kg ; la commande d'annonces multi-unités n'est pas raccordée.
 - Aucun test de production n'est autorisé dans le cadre de ce protocole.
+
+
+## Tests backend isolés — nettoyage des photos refusées
+Le module `market-watch/photo-cleanup.js` vérifie qu'une décision `rejected` supprime les deux chemins Storage de la photo (original et retouchée). Les tests vérifient également qu'une photo acceptée n'est pas supprimée, que des chemins manquants bloquent l'opération et qu'une erreur Storage est remontée pour permettre une nouvelle tentative. Ces tests utilisent un faux adaptateur Storage : ils vérifient le comportement du code mais ne prouvent pas une suppression effective dans le projet Supabase réel.
