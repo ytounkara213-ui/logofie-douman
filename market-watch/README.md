@@ -58,6 +58,10 @@ Ne jamais publier le fichier `.env` ni la clé service-role dans GitHub, dans l'
 - `POST /api/admin/submissions/:id/decision` : approuver ou refuser un relevé (administrateur).
 - `POST /api/admin/finance/entries` : enregistrer une écriture de suivi financier (administrateur).
 - `GET /api/admin/finance/summary` : consulter les totaux du suivi financier (administrateur).
+- `POST /api/orders` : créer une demande de commande sur une annonce approuvée et réserver le stock.
+- `GET /api/orders/:id` : consulter le suivi avec l’en-tête privé `X-Order-Token`.
+- `GET /api/admin/orders?status=pending` : consulter les commandes par statut (administrateur).
+- `POST /api/admin/orders/:id/status` : faire avancer le statut d’une commande (administrateur).
 
 ## Espace d'administration — inscriptions et annonces
 
