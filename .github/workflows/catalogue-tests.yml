@@ -2,7 +2,7 @@ name: Tests fonctionnels du catalogue agricole
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, feature/admin-finance-entry-form]
     paths:
       - "index.html"
       - "tests/**"
