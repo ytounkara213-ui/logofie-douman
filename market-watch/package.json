@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test ../tests/photo-cleanup.test.mjs ../tests/photo-decision.test.mjs ../tests/photo-decision-http.test.mjs"
+    "test": "node --test ../tests/photo-cleanup.test.mjs ../tests/photo-decision.test.mjs ../tests/photo-decision-http.test.mjs ../tests/catalog-validation.test.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -21,4 +21,4 @@
     "helmet": "^8.1.0",
     "sharp": "0.34.5"
   }
-}
+}\n
