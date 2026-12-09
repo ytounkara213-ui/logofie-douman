@@ -46,5 +46,7 @@ jobs:
           exit 1
       - name: Exécuter les tests du catalogue
         run: node tests/catalogue-browser-runner.mjs
-      - name: Tester le nettoyage des photos côté backend (mock isolé)
+      - name: Installer les dépendances API pour les tests HTTP isolés
+        run: npm install --prefix market-watch --no-package-lock
+      - name: Exécuter les tests backend (helpers et routes HTTP simulées)
         run: npm test --prefix market-watch
