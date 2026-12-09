@@ -41,7 +41,7 @@ async function run(){
   html=html.replace('var PHOTO_API="https://logofie-douman.onrender.com";','var PHOTO_API="https://mock.invalid";');
   html=html.replace(/if\("serviceWorker" in navigator\)\{window\.addEventListener\("load",function\(\)\{navigator\.serviceWorker\.register\("sw\.js"\)\.catch\(function\(\)\{\}\)\}\)\}/,'/* Service worker désactivé dans le banc d’essai */');
   const mock=`
-  window.__testCalls=[];
+  window.__testCalls=[];window.__mockMode="normal";
   window.fetch=async function(url,options){
     const method=(options&&options.method)||"GET";
     const target=String(url);
@@ -49,17 +49,20 @@ async function run(){
     let body=null;
     if(options&&typeof options.body==="string"){try{body=JSON.parse(options.body)}catch(e){}}
     window.__testCalls.push({url:target,method,body});
-    const data=target.endsWith("/api/products")&&method==="GET"
-      ? {products:[{id:"mock-1",product:"Apiculture et produits de la ruche — Miel",price:1500,unit:"pot",quantity:3,locality:"Aniassué",producer:"Producteur fictif",photo_url:null}]}
-      : target.endsWith("/api/product-photos")&&method==="POST"
-      ? {asset:{id:"00000000-0000-4000-8000-000000000001"},decisionToken:"mock-token-1234567890123456789012345678901234567890",originalPreviewUrl:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'/%3E",enhancedPreviewUrl:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'/%3E"}
-      : target.includes("/decision")&&method==="POST"
-      ? {message:"Décision fictive enregistrée"}
-      : target.endsWith("/api/products")&&method==="POST"
-      ? {message:"Annonce fictive reçue",product:{status:"pending"}}
-      : null;
-    if(data===null) throw new Error("Route non prévue dans le mock : "+method+" "+target);
-    return {ok:true,status:200,json:async()=>data};
+    let data=null,ok=true,status=200;
+    if(target.endsWith("/api/products")&&method==="GET"){
+      if(window.__mockMode==="products-error"){ok=false;status=503;data={error:"Indisponibilité fictive"}}
+      else if(window.__mockMode==="products-empty")data={products:[]};
+      else if(window.__mockMode==="products-units")data={products:["kg","botte","sac","panier","caisse","tas","pièce","litre","g"].map((unit,i)=>({id:"unit-"+i,product:"Produit fictif "+unit,price:100,unit,quantity:2,locality:"Aniassué",producer:"Producteur fictif",photo_url:null}))};
+      else if(window.__mockMode==="products-kg")data={products:[{id:"kg-1",product:"Maïs fictif",price:200,unit:"kg",quantity:5,locality:"Aniassué",producer:"Producteur fictif",photo_url:null}]};
+      else data={products:[{id:"mock-1",product:"Apiculture et produits de la ruche — Miel",price:1500,unit:"pot",quantity:3,locality:"Aniassué",producer:"Producteur fictif",photo_url:null}]};
+    }else if(target.endsWith("/api/product-photos")&&method==="POST"){
+      if(window.__mockMode==="upload-error"){ok=false;status=503;data={error:"Erreur fictive de téléversement"}}
+      else data={asset:{id:"00000000-0000-4000-8000-000000000001"},decisionToken:"mock-token-1234567890123456789012345678901234567890",originalPreviewUrl:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'/%3E",enhancedPreviewUrl:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'/%3E"};
+    }else if(target.includes("/decision")&&method==="POST")data={message:"Décision fictive enregistrée"};
+    else if(target.endsWith("/api/products")&&method==="POST")data={message:"Annonce fictive reçue",product:{status:"pending"}};
+    if(data===null)throw new Error("Route non prévue dans le mock : "+method+" "+target);
+    return {ok,status,json:async()=>data};
   };
   `;
   html=html.replace("<script>","<script>"+mock);
@@ -132,6 +135,29 @@ async function run(){
   fillValid();set("f-category","Feuilles et plantes comestibles");set("f-p","Feuilles de manioc");set("f-unit","botte");set("f-q","1.5");await w.publish();
   report("CAT-13 — famille, unité et quantité décimale conservées",w.pendingPhotoReview?.product.product==="Feuilles et plantes comestibles — Feuilles de manioc"&&w.pendingPhotoReview.product.unit==="botte"&&w.pendingPhotoReview.product.quantity===1.5);
   report("Sécurité complémentaire — aucune destination réelle",calls().every(x=>x.url.startsWith("https://mock.invalid/")));
+
+  // Série 3 : erreurs de service et affichage de toutes les unités.
+  fillValid();w.__mockMode="upload-error";beforeExtra=calls().length;await w.publish();
+  report("CAT-14 — erreur de téléversement affichée sans annonce",d.getElementById("f-err").textContent.includes("Erreur fictive de téléversement")&&!calls().some((x,i)=>i>=beforeExtra&&x.url.endsWith("/api/products")&&x.method==="POST"));
+  w.__mockMode="normal";
+  report("CAT-15 — comparaison originale/retouche présentée avant publication",!!d.getElementById("f-photo-review").querySelector('img[alt="Photo originale"]')&&!!d.getElementById("f-photo-review").querySelector('img[alt="Photo améliorée"]')&&!!w.pendingPhotoReview);
+  w.go("marche");w.__mockMode="products-kg";await w.loadApprovedProducts();
+  let rendered=d.getElementById("stock-list")?.textContent||"";
+  report("CAT-19 — annonce en kg affiche prix et quantité en kg",rendered.includes("/ kg")&&rendered.includes("5 kg disponibles"));
+  w.__mockMode="products-units";await w.loadApprovedProducts();
+  rendered=d.getElementById("stock-list")?.textContent||"";
+  report("CAT-21 — neuf unités d’annonces affichées sans conversion",["kg","botte","sac","panier","caisse","tas","pièce","litre","g"].every(u=>rendered.includes("/ "+u)));
+  w.__mockMode="products-empty";await w.loadApprovedProducts();
+  rendered=d.getElementById("stock-list")?.textContent||"";
+  report("CAT-22 — liste vide clairement signalée",rendered.includes("Aucun stock vérifié pour le moment"));
+  w.__mockMode="products-error";await w.loadApprovedProducts();
+  rendered=d.getElementById("stock-list")?.textContent||"";
+  report("CAT-23 — erreur API sans faux stock affiché",rendered.includes("Impossible de charger les annonces vérifiées.")&&!rendered.includes("Miel"));
+  w.__mockMode="normal";w.go("acheter");
+  let buyText=d.getElementById("app").textContent||"";
+  report("CAT-24 — achat multi-unités non raccordé clairement signalé",buyText.includes("Les annonces vérifiées du marché ne sont pas encore raccordées à la commande")&&buyText.includes("démonstration locale"));
+  report("CAT-25 — état vide d’achat sans promesse de commande réelle",buyText.includes("Aucun stock de démonstration disponible pour le moment"));
+  report("Sécurité série 3 — toutes les requêtes restent sur mock.invalid",calls().every(x=>x.url.startsWith("https://mock.invalid/")));
   const failed=results.filter(x=>!x.ok).length;
   $("status").textContent=failed===0?"Terminé : tous les tests exécutés ont réussi.":"Terminé : "+failed+" test(s) en échec.";
  }catch(error){
