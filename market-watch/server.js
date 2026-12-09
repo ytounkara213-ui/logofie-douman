@@ -24,6 +24,8 @@ const adminUserIds = new Set((process.env.ADMIN_USER_IDS || "").split(",").map(i
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
+// Render terminates TLS and forwards one trusted proxy hop to this service.
+app.set("trust proxy", 1);
 app.disable("x-powered-by");
 app.use(helmet());
 app.use(cors({
