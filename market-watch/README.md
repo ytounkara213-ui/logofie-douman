@@ -28,9 +28,12 @@ Prérequis : Node.js 20 ou supérieur et un projet Supabase.
 1. Dans Supabase, ouvrir le SQL Editor et exécuter `schema.sql`.
 2. Exécuter `review_submission_rpc.sql` pour sécuriser les validations et empêcher les doubles publications.
 3. Exécuter `admin_market_schema.sql` pour créer les tables privées des inscriptions, produits et transporteurs.
-4. Exécuter `finance_schema.sql` pour créer le suivi financier.
-5. Copier `.env.example` vers `.env`.
-6. Renseigner les variables :
+4. Exécuter `product_photo_storage_schema.sql` pour créer la table de suivi des photos privées.
+5. Exécuter `product_photo_listing_link.sql` pour relier les annonces aux photos validées. Cette étape met aussi à niveau une table `product_listings` déjà créée : elle ajoute `photo_asset_id` et rend `photo_url` nullable, comme l'attend l'API actuelle.
+6. Dans Supabase Storage, créer le bucket `market-product-photos` et le laisser **privé**. Ne créer aucune politique publique.
+7. Exécuter `finance_schema.sql` pour créer le suivi financier.
+8. Copier `.env.example` vers `.env`.
+9. Renseigner les variables :
    - `SUPABASE_URL`
    - `SUPABASE_ANON_KEY` (clé publique Supabase)
    - `SUPABASE_SERVICE_ROLE_KEY` (clé privée, serveur uniquement)
@@ -38,7 +41,7 @@ Prérequis : Node.js 20 ou supérieur et un projet Supabase.
    - `FRONTEND_ORIGIN` (origine autorisée de l'application)
 
    Créer le compte administrateur dans Supabase Authentication avec l'aide d'un adulte responsable, puis ajouter son UUID à `ADMIN_USER_IDS` dans les variables privées de l'hébergeur.
-7. Installer et lancer :
+10. Installer et lancer :
    ```bash
    npm install
    npm start
@@ -58,7 +61,7 @@ Ne jamais publier le fichier `.env` ni la clé service-role dans GitHub, dans l'
 
 ## Espace d'administration — inscriptions et annonces
 
-La migration `admin_market_schema.sql` crée les tables privées pour les inscriptions, les produits et les profils transporteurs. Elle fait partie de l'ordre d'installation indiqué plus haut.
+La migration `admin_market_schema.sql` crée les tables privées pour les inscriptions, les produits et les profils transporteurs. Pour que l'API actuelle puisse enregistrer et afficher les annonces avec photos privées, exécuter ensuite `product_photo_storage_schema.sql`, puis `product_photo_listing_link.sql`. Le second script utilise `ALTER TABLE` afin de corriger aussi les installations où `product_listings` existait déjà.
 
 Les formulaires serveur disponibles sont `POST /api/registrations`, `POST /api/products` et `POST /api/transporters`.
 3. L'administrateur peut consulter les demandes en attente via `GET /api/admin/market/queue`.
