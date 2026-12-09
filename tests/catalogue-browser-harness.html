@@ -76,7 +76,7 @@ async function run(){
   const categories=options("f-category").filter(x=>x!=="Choisir une famille");
   const expectedCategories=["Fruits","Légumes","Feuilles et plantes comestibles","Tubercules et racines","Céréales et légumineuses","Apiculture et produits de la ruche","Autres produits agricoles"];
   report("CAT-01 — 7 familles agricoles",categories.length===7&&expectedCategories.every(x=>categories.includes(x))&&categories.every(x=>expectedCategories.includes(x)));
-  report("CAT-02 — 10 unités de vente",["kg","g","litre","pot","botte","sac","panier","caisse","tas","pièce"].every(x=>options("f-unit").some(y=>y.includes(x))));
+  report("CAT-02 — 10 unités de vente",["kg","g","litre","pot","botte","sac","panier","caisse","tas","pièce"].every(x=>options("f-unit").some(y=>y.toLocaleLowerCase("fr-FR").includes(x))));
   const before=calls().length;
   await w.publish();
   report("CAT-03 — photo obligatoire",d.getElementById("f-err").textContent.includes("photo")&&calls().length===before);
