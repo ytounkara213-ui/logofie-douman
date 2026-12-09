@@ -54,6 +54,9 @@
 </div>
 <div class="row" style="margin-top:20px"><h3>Demandes à examiner</h3><button class="secondary" id="refreshQueue">Actualiser</button></div>
 <div id="queue"></div>
+<div class="row" style="margin-top:20px"><h3>Commandes des acheteurs</h3><button class="secondary" id="refreshOrders">Actualiser</button></div>
+<label for="orderStatusFilter">Afficher les commandes</label><select id="orderStatusFilter"><option value="pending">En attente</option><option value="accepted">Acceptées</option><option value="preparing">En préparation</option><option value="ready_for_pickup">Prêtes au départ</option><option value="in_transit">En route</option><option value="delivered">Livrées</option><option value="rejected">Refusées</option><option value="cancelled">Annulées</option></select>
+<div id="ordersQueue"></div>
 <div class="row" style="margin-top:20px"><h3>Relevés de prix en attente</h3><button class="secondary" id="refreshSubmissions">Actualiser</button></div>
 <div id="submissions"></div>
 </section>
