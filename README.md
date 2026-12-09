@@ -68,3 +68,8 @@ L'onglet **Gestion** présente une maquette visuelle avec des chiffres entièrem
 - Avant la première connexion, renseigner dans la page l'URL de l'API déployée, l'URL du projet Supabase et sa clé publique anon. Ces paramètres sont conservés dans le stockage local du navigateur.
 - Ne jamais saisir la clé `SUPABASE_SERVICE_ROLE_KEY` dans cette page. Elle reste uniquement dans les variables privées de l'hébergeur.
 - L'interface est créée, mais elle ne peut fonctionner avec les données réelles qu'après déploiement de l'API, configuration Supabase et autorisation du compte administrateur.
+
+
+## Commandes — branche de préparation
+
+La branche `feature/real-market-orders` prépare les demandes de commande multi-unités, la réservation atomique du stock, le suivi privé par jeton et la gestion des statuts dans l'administration. La migration `market-watch/orders_schema.sql` n'a pas été exécutée sur Supabase. Aucun paiement en ligne n'est intégré. La branche reste séparée de `main` et n'est pas déployée.
