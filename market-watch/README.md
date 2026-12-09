@@ -120,3 +120,7 @@ La migration `review_submission_rpc.sql` doit être exécutée après `schema.sq
 - Les URL d'aperçu et de consultation sont signées et temporaires ; aucun fichier original n'est publiquement accessible.
 - Le jeton de décision est un secret temporaire remis au navigateur de dépôt. Il ne constitue pas une vérification indépendante de la propriété du numéro de téléphone ; une vérification OTP/SMS sera nécessaire avant un déploiement à plus grande échelle.
 - Variables Render existantes requises : `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, et `FRONTEND_ORIGIN`. Ne jamais mettre la clé service-role dans le navigateur.
+
+
+### Suppression des photos refusées
+Lorsqu'un producteur refuse une photo, l'API enregistre d'abord la décision puis demande à Supabase Storage de supprimer les deux objets privés (original et version retouchée). Si Storage signale une erreur, l'API répond avec un statut 503 et une nouvelle soumission de la même décision relance le nettoyage. Les fichiers ne sont pas déclarés supprimés tant que Storage n'a pas confirmé l'opération. Les tests automatisés utilisent un stockage simulé ; une vérification réelle dans un environnement de test Supabase reste nécessaire avant toute mise en production.
