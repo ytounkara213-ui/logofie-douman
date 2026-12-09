@@ -6,6 +6,7 @@ on:
     paths:
       - "index.html"
       - "tests/**"
+      - "market-watch/**"
       - ".github/workflows/catalogue-tests.yml"
   workflow_dispatch:
 
@@ -45,3 +46,5 @@ jobs:
           exit 1
       - name: Exécuter les tests du catalogue
         run: node tests/catalogue-browser-runner.mjs
+      - name: Tester le nettoyage des photos côté backend (mock isolé)
+        run: npm test --prefix market-watch
