@@ -39,7 +39,7 @@ test("reports missing paths without calling Storage", async () => {
 test("surfaces Storage failures so cleanup can be retried", async () => {
   const storage = { remove: async () => ({ error: { message: "temporary outage" } }) };
   await assert.rejects(
-    removeRejectedPhotoFiles(storage, { producer_decision: "rejected", original_photo_path: "a", enhanced_photo_path: "b" }),
+    removeRejectedPhotoFiles(storage, { id: "123e4567-e89b-42d3-a456-426614174000", producer_decision: "rejected", original_photo_path: "123e4567-e89b-42d3-a456-426614174000/original.jpg", enhanced_photo_path: "123e4567-e89b-42d3-a456-426614174000/enhanced.webp" }),
     /temporary outage/
   );
 });
