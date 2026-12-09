@@ -38,7 +38,7 @@ app.use(cors({
     return callback(new Error("Origin not allowed"));
   },
   methods: ["GET", "POST", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization", "X-Producer-Name", "X-Producer-Phone", "X-Photo-Consent"]
+  allowedHeaders: ["Content-Type", "Authorization", "X-Producer-Name", "X-Producer-Phone", "X-Photo-Consent", "X-Order-Token"]
 }));
 app.use(express.json({ limit: "20kb" }));
 
