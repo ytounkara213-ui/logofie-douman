@@ -6,10 +6,13 @@ import { rateLimit } from "express-rate-limit";
 import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
 import { randomBytes, createHash, randomUUID } from "node:crypto";
-import { removeRejectedPhotoFiles } from "./photo-cleanup.js";
+import { removePhotoFiles, removeRejectedPhotoFiles } from "./photo-cleanup.js";
+import { isValidCatalogProduct, isValidProductUnit } from "./catalog-validation.js";
 import { getPhotoDecisionAction } from "./photo-decision.js";
 
 const app = express();
+// Render terminates TLS and forwards one trusted proxy hop.
+app.set("trust proxy", 1);
 const port = Number(process.env.PORT || 3000);
 const frontendOrigin = process.env.FRONTEND_ORIGIN;
 const allowedFrontendOrigins = new Set(["https://ytounkara213-ui.github.io"]);
@@ -258,6 +261,16 @@ const PHOTO_BUCKET = "market-product-photos";
 const PHOTO_MAX_BYTES = 5 * 1024 * 1024;
 const hashPhotoToken = token => createHash("sha256").update(token).digest("hex");
 
+async function cleanupUploadedPhotoFiles(storage, assetId, paths, context) {
+  try {
+    await removePhotoFiles(storage, assetId, paths);
+    return true;
+  } catch (error) {
+    console.error(`${context} cleanup:`, error?.message || error);
+    return false;
+  }
+}
+
 app.post("/api/product-photos", publicLimiter, ready,
   express.raw({ type: ["image/jpeg", "image/png", "image/webp"], limit: PHOTO_MAX_BYTES }),
   async (req, res) => {
@@ -301,20 +314,64 @@ app.post("/api/product-photos", publicLimiter, ready,
     }
 
     const storage = db.storage.from(PHOTO_BUCKET);
-    const originalUpload = await storage.upload(originalPath, req.body, {
-      contentType: `image/${metadata.format}`, upsert: false
-    });
-    if (originalUpload.error) {
-      console.error("original photo upload:", originalUpload.error.message);
-      return res.status(500).json({ error: "Impossible de conserver la photo originale." });
+    let originalUpload;
+    try {
+      originalUpload = await storage.upload(originalPath, req.body, {
+        contentType: `image/${metadata.format}`, upsert: false
+      });
+    } catch (uploadError) {
+      const cleaned = await cleanupUploadedPhotoFiles(storage, id, [originalPath], "original photo upload");
+      return res.status(cleaned ? 500 : 503).json({
+        error: cleaned ? "Impossible de conserver la photo originale." : "Échec de l'envoi original et nettoyage non confirmé. Réessayez plus tard."
+      });
     }
-    const enhancedUpload = await storage.upload(enhancedPath, enhanced, {
-      contentType: "image/webp", upsert: false
-    });
+    if (originalUpload.error) {
+      const cleaned = await cleanupUploadedPhotoFiles(storage, id, [originalPath], "original photo upload");
+      console.error("original photo upload:", originalUpload.error.message);
+      return res.status(cleaned ? 500 : 503).json({
+        error: cleaned ? "Impossible de conserver la photo originale." : "Échec de l'envoi original et nettoyage non confirmé. Réessayez plus tard."
+      });
+    }
+
+    let enhancedUpload;
+    try {
+      enhancedUpload = await storage.upload(enhancedPath, enhanced, {
+        contentType: "image/webp", upsert: false
+      });
+    } catch (uploadError) {
+      const cleaned = await cleanupUploadedPhotoFiles(storage, id, [originalPath, enhancedPath], "enhanced photo upload");
+      return res.status(cleaned ? 500 : 503).json({
+        error: cleaned ? "Impossible d'enregistrer la photo retouchée." : "Échec de l'envoi retouché et nettoyage non confirmé. Réessayez plus tard."
+      });
+    }
     if (enhancedUpload.error) {
-      await storage.remove([originalPath]);
+      const cleaned = await cleanupUploadedPhotoFiles(storage, id, [originalPath, enhancedPath], "enhanced photo upload");
       console.error("enhanced photo upload:", enhancedUpload.error.message);
-      return res.status(500).json({ error: "Impossible d'enregistrer la photo retouchée." });
+      return res.status(cleaned ? 500 : 503).json({
+        error: cleaned ? "Impossible d'enregistrer la photo retouchée." : "Échec de l'envoi retouché et nettoyage non confirmé. Réessayez plus tard."
+      });
+    }
+
+    // Generate previews before inserting the asset: no unreachable pending record is left behind.
+    let originalSigned;
+    let enhancedSigned;
+    try {
+      [originalSigned, enhancedSigned] = await Promise.all([
+        storage.createSignedUrl(originalPath, 900),
+        storage.createSignedUrl(enhancedPath, 900)
+      ]);
+    } catch (signError) {
+      const cleaned = await cleanupUploadedPhotoFiles(storage, id, [originalPath, enhancedPath], "photo preview");
+      return res.status(503).json({
+        error: cleaned ? "Aperçu temporaire indisponible. Aucune demande photo n'a été créée." : "Aperçu indisponible et nettoyage non confirmé. Réessayez plus tard."
+      });
+    }
+    if (originalSigned.error || enhancedSigned.error
+        || !originalSigned.data?.signedUrl || !enhancedSigned.data?.signedUrl) {
+      const cleaned = await cleanupUploadedPhotoFiles(storage, id, [originalPath, enhancedPath], "photo preview");
+      return res.status(503).json({
+        error: cleaned ? "Aperçu temporaire indisponible. Aucune demande photo n'a été créée." : "Aperçu indisponible et nettoyage non confirmé. Réessayez plus tard."
+      });
     }
 
     const { data, error } = await db.from("product_photo_assets").insert({
@@ -327,16 +384,11 @@ app.post("/api/product-photos", publicLimiter, ready,
     }).select("id,producer_decision,producer_decision_expires_at").single();
 
     if (error) {
-      await storage.remove([originalPath, enhancedPath]);
+      const cleaned = await cleanupUploadedPhotoFiles(storage, id, [originalPath, enhancedPath], "photo asset insert");
       console.error("photo asset insert:", error.message);
-      return res.status(500).json({ error: "Impossible d'enregistrer le suivi de la photo." });
-    }
-    const [originalSigned, enhancedSigned] = await Promise.all([
-      storage.createSignedUrl(originalPath, 900),
-      storage.createSignedUrl(enhancedPath, 900)
-    ]);
-    if (originalSigned.error || enhancedSigned.error) {
-      return res.status(500).json({ error: "Photos enregistrées, mais aperçu temporaire indisponible." });
+      return res.status(cleaned ? 500 : 503).json({
+        error: cleaned ? "Impossible d'enregistrer le suivi de la photo." : "Suivi photo indisponible et nettoyage non confirmé. Réessayez plus tard."
+      });
     }
     return res.status(201).json({
       message: "Photos originales et retouchées enregistrées en privé. Compare-les avant de décider.",
@@ -463,8 +515,9 @@ app.post("/api/products", publicLimiter, ready, async (req, res) => {
   const unit = cleanText(body.unit || "kg", 20);
   const price = Number(body.price);
   if (!product || !description || !producer || !validPhone(phone) || !locality
-      || !/^[0-9a-f-]{36}$/i.test(photoAssetId)
-      || !Number.isFinite(quantity) || quantity <= 0 || !unit
+      || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(photoAssetId)
+      || !isValidCatalogProduct(product) || !isValidProductUnit(unit)
+      || !Number.isFinite(quantity) || quantity <= 0
       || !Number.isFinite(price) || price <= 0) {
     return res.status(400).json({ error: "Informations du produit, photo validée, quantité, prix ou contact invalides." });
   }
@@ -495,6 +548,20 @@ app.post("/api/products", publicLimiter, ready, async (req, res) => {
     product, description, producer, phone, locality, photo_asset_id: photoAssetId,
     quantity, unit, price, status: "pending"
   }).select("id,status,created_at").single();
+  if (error?.code === "23505") {
+    // The unique index on photo_asset_id closes the race between parallel retries.
+    const { data: duplicate, error: duplicateError } = await db.from("product_listings")
+      .select("id,status,created_at")
+      .eq("photo_asset_id", photoAssetId)
+      .maybeSingle();
+    if (!duplicateError && duplicate) {
+      return res.status(200).json({
+        message: "Cette annonce a déjà été enregistrée et reste en attente de vérification.",
+        product: duplicate
+      });
+    }
+    return res.status(409).json({ error: "Cette photo est déjà associée à une annonce." });
+  }
   if (error) {
     console.error("product insert:", error.message);
     return res.status(500).json({ error: "Impossible d'enregistrer le produit." });
