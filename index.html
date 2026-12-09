@@ -129,10 +129,10 @@ function vMarche(){
 function vVendre(){
  return '<h2>Publier mon stock</h2><p class="muted">Tous les champs sont obligatoires. Une photo réelle du produit est nécessaire avant toute publication. Les annonces restent en attente de vérification.</p><div class="card">'+
  '<label for="f-photo">Photo du produit (obligatoire)</label><input id="f-photo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onchange="previewStockPhoto(this)"><div id="f-photo-preview" class="muted"></div><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input id="f-consent" type="checkbox" style="width:auto;min-height:0;margin-top:4px">J’autorise l’amélioration naturelle de ma photo. L’original sera conservé et je pourrai accepter ou refuser la retouche avant toute publication.</label><div id="f-photo-review"></div>'+
- '<label for="f-p">Nom du produit</label><input id="f-p" placeholder="Ex. : igname Kponan">'+
+ '<label for="f-category">Famille agricole</label><select id="f-category"><option value="">Choisir une famille</option><option>Fruits</option><option>Légumes</option><option>Feuilles et plantes comestibles</option><option>Tubercules et racines</option><option>Céréales et légumineuses</option><option>Apiculture et produits de la ruche</option><option>Autres produits agricoles</option></select><label for="f-p">Nom précis du produit</label><input id="f-p" placeholder="Ex. : mangue, gombo, feuilles de manioc, miel…">'+
  '<label for="f-desc">Description du produit</label><input id="f-desc" maxlength="300" placeholder="Qualité, récolte, variété, état…">'+
- '<label for="f-q">Quantité disponible (kg)</label><input id="f-q" type="number" inputmode="numeric" min="1">'+
- '<label for="f-pr">Prix indicatif par kilo (F CFA)</label><input id="f-pr" type="number" inputmode="numeric" min="1">'+
+ '<label for="f-q">Quantité disponible</label><input id="f-q" type="number" inputmode="decimal" min="0.01"><label for="f-unit">Unité de vente</label><select id="f-unit"><option value="kg">Kilogramme (kg)</option><option value="g">Gramme (g)</option><option value="litre">Litre</option><option value="pot">Pot</option><option value="botte">Botte</option><option value="sac">Sac</option><option value="panier">Panier</option><option value="caisse">Caisse</option><option value="tas">Tas</option><option value="pièce">Pièce</option> </select>'+
+ '<label for="f-pr">Prix indicatif par unité choisie (F CFA)</label><input id="f-pr" type="number" inputmode="numeric" min="1">'+
  '<label for="f-v">Village ou localité</label><input id="f-v" value="Aniassué">'+
  '<label for="f-w">Nom du producteur</label><input id="f-w">'+
  '<label for="f-t">Téléphone (WhatsApp)</label><input id="f-t" type="tel" inputmode="tel" placeholder="+225 …">'+
@@ -153,10 +153,10 @@ function previewStockPhoto(input){
 }
 async function publish(){
  var g=function(i){return document.getElementById(i).value.trim()};
- var p=g("f-p"),desc=g("f-desc"),q=Number(g("f-q")),pr=Number(g("f-pr")),v=g("f-v"),w=g("f-w"),tel=g("f-t"),err=document.getElementById("f-err");
+ var category=g("f-category"),p=g("f-p"),unit=g("f-unit"),desc=g("f-desc"),q=Number(g("f-q")),pr=Number(g("f-pr")),v=g("f-v"),w=g("f-w"),tel=g("f-t"),err=document.getElementById("f-err");
  if(!stockPhotoFile){err.textContent="Ajoute une photo réelle du produit avant de continuer.";return}
  if(!document.getElementById("f-consent").checked){err.textContent="Ton autorisation de retouche est nécessaire.";return}
- if(!p||!desc||!w||!v||!tel){err.textContent="Tous les champs sont obligatoires : produit, description, producteur, WhatsApp et localité.";return}
+ if(!category||!p||!unit||!desc||!w||!v||!tel){err.textContent="Tous les champs sont obligatoires : famille, produit, unité, description, producteur, WhatsApp et localité.";return}
  if(tel.replace(/\D/g,"").length<8){err.textContent="Vérifie le numéro WhatsApp.";return}
  if(!(q>0)||!(pr>0)){err.textContent="La quantité et le prix doivent être supérieurs à 0.";return}
  err.textContent="Envoi sécurisé de la photo et préparation de l’aperçu…";
@@ -166,7 +166,7 @@ async function publish(){
    "Content-Type":stockPhotoFile.type,"X-Producer-Name":w,"X-Producer-Phone":tel,"X-Photo-Consent":"true"
   },body:stockPhotoFile});
   const result=await uploaded.json();if(!uploaded.ok)throw new Error(result.error||"Envoi de la photo impossible.");
-  pendingPhotoReview={id:result.asset.id,token:result.decisionToken,product:{product:p,description:desc,quantity:q,price:pr,locality:v,producer:w,phone:tel}};
+  pendingPhotoReview={id:result.asset.id,token:result.decisionToken,product:{product:category+" — "+p,description:desc,quantity:q,unit:unit,price:pr,locality:v,producer:w,phone:tel}};
   document.getElementById("f-photo-review").innerHTML=
    '<div class="card"><h3>Comparer les deux photos</h3><p class="muted">La première est l’originale conservée. La seconde est une retouche naturelle. Rien ne sera publié sans ton accord.</p>'+
    '<p><strong>Photo originale</strong><img src="'+result.originalPreviewUrl+'" alt="Photo originale" style="width:100%;max-height:220px;object-fit:contain;border-radius:8px"></p>'+
@@ -187,7 +187,7 @@ async function acceptStockPhoto(){
   const p=pendingPhotoReview.product;
   const submission=await fetch(PHOTO_API+"/api/products",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
    product:p.product,description:p.description,producer:p.producer,phone:p.phone,locality:p.locality,
-   quantity:p.quantity,unit:"kg",price:p.price,photo_asset_id:pendingPhotoReview.id
+   quantity:p.quantity,unit:p.unit,price:p.price,photo_asset_id:pendingPhotoReview.id
   })});
   const saved=await submission.json();if(!submission.ok)throw new Error(saved.error||"Annonce non enregistrée.");
   pendingPhotoReview=null;stockPhotoFile=null;
