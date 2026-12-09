@@ -253,8 +253,8 @@ function vAcheter(){
  '<label for="b-locality">Localité de livraison ou de retrait</label><input id="b-locality" value="Aniassué" maxlength="100">'+
  '<label for="b-notes">Précisions (facultatif)</label><input id="b-notes" maxlength="500" placeholder="Lieu de retrait ou demande particulière">'+
  '<div class="sum" id="b-sum">Montant des produits : '+F(product.price)+'</div><div class="err" id="b-err" role="status"></div>'+
- '<button class="btn block" id="b-submit" onclick="order()">Envoyer la demande au producteur</button><button class="btn ghost block" onclick="pick=null;go(\'acheter\')">Retour aux produits</button></div>'+
- '<p class="muted">Aucun paiement n’est collecté dans l’application. La demande réserve temporairement la quantité disponible en attendant la réponse du producteur. Le code de suivi est conservé sur cet appareil.</p>';
+ '<button class="btn block" id="b-submit" onclick="order()">Envoyer la demande de commande</button><button class="btn ghost block" onclick="pick=null;go(\'acheter\')">Retour aux produits</button></div>'+
+ '<p class="muted">Aucun paiement n’est collecté dans l’application. La demande est enregistrée dans l’administration et réserve temporairement le stock. Le producteur n’est pas notifié automatiquement : l’équipe doit traiter la demande. Le code de suivi est conservé sur cet appareil.</p>';
 }
 function updateOrderEstimate(){
  var product=approvedProducts.find(function(x){return x.id===pick}),q=Number(document.getElementById("b-q")?.value||0),sum=document.getElementById("b-sum");
@@ -274,7 +274,7 @@ async function order(){
   var data=await response.json();if(!response.ok)throw new Error(data.error||"Demande de commande impossible.");
   trackedOrders.unshift({id:data.order.id,token:data.tracking_token,product:data.order.product,quantity:data.order.quantity,unit:data.order.unit,total:data.order.goods_total,status:data.order.status,created_at:data.order.created_at});
   if(!saveTrackedOrders()){trackedOrders.shift();throw new Error("La commande a été créée, mais le code de suivi n’a pas pu être conservé. Note immédiatement l’identifiant : "+data.order.id)}
-  toast("Demande envoyée. Stock réservé en attente de réponse.");
+  toast("Demande enregistrée. Stock réservé en attente de traitement.");
   go("commandes");
  }catch(e){err.textContent=e.message||"Erreur de connexion au serveur."}
  finally{if(button)button.disabled=false}
