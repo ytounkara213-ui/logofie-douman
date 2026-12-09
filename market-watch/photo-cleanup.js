@@ -27,6 +27,25 @@ export async function removePhotoFiles(storage, assetId, paths) {
   return paths;
 }
 
+export async function removePhotoFilesWithRetry(storage, assetId, paths, { attempts = 3, delayMs = 100 } = {}) {
+  if (!Number.isInteger(attempts) || attempts < 1 || attempts > 5
+      || !Number.isFinite(delayMs) || delayMs < 0) {
+    throw new Error("Photo cleanup retry options are invalid.");
+  }
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await removePhotoFiles(storage, assetId, paths);
+    } catch (error) {
+      lastError = error;
+      if (attempt < attempts && delayMs > 0) {
+        await new Promise(resolve => setTimeout(resolve, delayMs * attempt));
+      }
+    }
+  }
+  throw lastError;
+}
+
 export async function removeRejectedPhotoFiles(storage, asset) {
   if (asset?.producer_decision !== "rejected") {
     throw new Error("Only rejected photo assets can be removed.");
