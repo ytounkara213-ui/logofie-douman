@@ -5,9 +5,14 @@ import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
 import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
-import { randomBytes, createHash, randomUUID } from "node:crypto";
+import { randomBytes, createHash, randomUUID, timingSafeEqual } from "node:crypto";
+import { removePhotoFilesWithRetry, removeRejectedPhotoFiles } from "./photo-cleanup.js";
+import { isValidCatalogProduct, isValidProductUnit } from "./catalog-validation.js";
+import { getPhotoDecisionAction } from "./photo-decision.js";
 
 const app = express();
+// Render terminates TLS and forwards one trusted proxy hop.
+app.set("trust proxy", 1);
 const port = Number(process.env.PORT || 3000);
 const frontendOrigin = process.env.FRONTEND_ORIGIN;
 const allowedFrontendOrigins = new Set(["https://ytounkara213-ui.github.io"]);
@@ -51,11 +56,25 @@ const adminLimiter = rateLimit({
 });
 
 const configured = Boolean(supabaseUrl && supabaseServiceKey);
-const db = configured
+let db = configured
   ? createClient(supabaseUrl, supabaseServiceKey, {
       auth: { persistSession: false, autoRefreshToken: false }
     })
   : null;
+
+// Injection réservée aux tests HTTP locaux ; aucune configuration de production ne change.
+export function setDatabaseForTests(testDatabase) {
+  if (process.env.NODE_ENV !== "test") {
+    throw new Error("Database injection is available only in test mode.");
+  }
+  if (!testDatabase || typeof testDatabase.from !== "function" || !testDatabase.storage) {
+    throw new TypeError("A database mock with from() and storage is required.");
+  }
+  db = testDatabase;
+}
+
+export { app };
+
 const authClient = supabaseUrl && supabaseAnonKey
   ? createClient(supabaseUrl, supabaseAnonKey, {
       auth: { persistSession: false, autoRefreshToken: false }
@@ -241,6 +260,21 @@ app.post("/api/registrations", publicLimiter, ready, async (req, res) => {
 const PHOTO_BUCKET = "market-product-photos";
 const PHOTO_MAX_BYTES = 5 * 1024 * 1024;
 const hashPhotoToken = token => createHash("sha256").update(token).digest("hex");
+function photoTokenMatches(token, expectedHash) {
+  const actual = Buffer.from(hashPhotoToken(token), "hex");
+  const expected = Buffer.from(String(expectedHash || ""), "hex");
+  return actual.length === expected.length && timingSafeEqual(actual, expected);
+}
+
+async function cleanupUploadedPhotoFiles(storage, assetId, paths, context) {
+  try {
+    await removePhotoFilesWithRetry(storage, assetId, paths, { attempts: 3, delayMs: 150 });
+    return true;
+  } catch (error) {
+    console.error(`${context} cleanup:`, error?.message || error);
+    return false;
+  }
+}
 
 app.post("/api/product-photos", publicLimiter, ready,
   express.raw({ type: ["image/jpeg", "image/png", "image/webp"], limit: PHOTO_MAX_BYTES }),
@@ -285,20 +319,64 @@ app.post("/api/product-photos", publicLimiter, ready,
     }
 
     const storage = db.storage.from(PHOTO_BUCKET);
-    const originalUpload = await storage.upload(originalPath, req.body, {
-      contentType: `image/${metadata.format}`, upsert: false
-    });
-    if (originalUpload.error) {
-      console.error("original photo upload:", originalUpload.error.message);
-      return res.status(500).json({ error: "Impossible de conserver la photo originale." });
+    let originalUpload;
+    try {
+      originalUpload = await storage.upload(originalPath, req.body, {
+        contentType: `image/${metadata.format}`, upsert: false
+      });
+    } catch (uploadError) {
+      const cleaned = await cleanupUploadedPhotoFiles(storage, id, [originalPath], "original photo upload");
+      return res.status(cleaned ? 500 : 503).json({
+        error: cleaned ? "Impossible de conserver la photo originale." : "Échec de l'envoi original et nettoyage non confirmé. Réessayez plus tard."
+      });
     }
-    const enhancedUpload = await storage.upload(enhancedPath, enhanced, {
-      contentType: "image/webp", upsert: false
-    });
+    if (originalUpload.error) {
+      const cleaned = await cleanupUploadedPhotoFiles(storage, id, [originalPath], "original photo upload");
+      console.error("original photo upload:", originalUpload.error.message);
+      return res.status(cleaned ? 500 : 503).json({
+        error: cleaned ? "Impossible de conserver la photo originale." : "Échec de l'envoi original et nettoyage non confirmé. Réessayez plus tard."
+      });
+    }
+
+    let enhancedUpload;
+    try {
+      enhancedUpload = await storage.upload(enhancedPath, enhanced, {
+        contentType: "image/webp", upsert: false
+      });
+    } catch (uploadError) {
+      const cleaned = await cleanupUploadedPhotoFiles(storage, id, [originalPath, enhancedPath], "enhanced photo upload");
+      return res.status(cleaned ? 500 : 503).json({
+        error: cleaned ? "Impossible d'enregistrer la photo retouchée." : "Échec de l'envoi retouché et nettoyage non confirmé. Réessayez plus tard."
+      });
+    }
     if (enhancedUpload.error) {
-      await storage.remove([originalPath]);
+      const cleaned = await cleanupUploadedPhotoFiles(storage, id, [originalPath, enhancedPath], "enhanced photo upload");
       console.error("enhanced photo upload:", enhancedUpload.error.message);
-      return res.status(500).json({ error: "Impossible d'enregistrer la photo retouchée." });
+      return res.status(cleaned ? 500 : 503).json({
+        error: cleaned ? "Impossible d'enregistrer la photo retouchée." : "Échec de l'envoi retouché et nettoyage non confirmé. Réessayez plus tard."
+      });
+    }
+
+    // Generate previews before inserting the asset: no unreachable pending record is left behind.
+    let originalSigned;
+    let enhancedSigned;
+    try {
+      [originalSigned, enhancedSigned] = await Promise.all([
+        storage.createSignedUrl(originalPath, 900),
+        storage.createSignedUrl(enhancedPath, 900)
+      ]);
+    } catch (signError) {
+      const cleaned = await cleanupUploadedPhotoFiles(storage, id, [originalPath, enhancedPath], "photo preview");
+      return res.status(503).json({
+        error: cleaned ? "Aperçu temporaire indisponible. Aucune demande photo n'a été créée." : "Aperçu indisponible et nettoyage non confirmé. Réessayez plus tard."
+      });
+    }
+    if (originalSigned.error || enhancedSigned.error
+        || !originalSigned.data?.signedUrl || !enhancedSigned.data?.signedUrl) {
+      const cleaned = await cleanupUploadedPhotoFiles(storage, id, [originalPath, enhancedPath], "photo preview");
+      return res.status(503).json({
+        error: cleaned ? "Aperçu temporaire indisponible. Aucune demande photo n'a été créée." : "Aperçu indisponible et nettoyage non confirmé. Réessayez plus tard."
+      });
     }
 
     const { data, error } = await db.from("product_photo_assets").insert({
@@ -311,16 +389,11 @@ app.post("/api/product-photos", publicLimiter, ready,
     }).select("id,producer_decision,producer_decision_expires_at").single();
 
     if (error) {
-      await storage.remove([originalPath, enhancedPath]);
+      const cleaned = await cleanupUploadedPhotoFiles(storage, id, [originalPath, enhancedPath], "photo asset insert");
       console.error("photo asset insert:", error.message);
-      return res.status(500).json({ error: "Impossible d'enregistrer le suivi de la photo." });
-    }
-    const [originalSigned, enhancedSigned] = await Promise.all([
-      storage.createSignedUrl(originalPath, 900),
-      storage.createSignedUrl(enhancedPath, 900)
-    ]);
-    if (originalSigned.error || enhancedSigned.error) {
-      return res.status(500).json({ error: "Photos enregistrées, mais aperçu temporaire indisponible." });
+      return res.status(cleaned ? 500 : 503).json({
+        error: cleaned ? "Impossible d'enregistrer le suivi de la photo." : "Suivi photo indisponible et nettoyage non confirmé. Réessayez plus tard."
+      });
     }
     return res.status(201).json({
       message: "Photos originales et retouchées enregistrées en privé. Compare-les avant de décider.",
@@ -340,24 +413,44 @@ app.post("/api/product-photos/:id/decision", publicLimiter, ready, async (req, r
     return res.status(400).json({ error: "Décision ou jeton invalide." });
   }
   const { data: asset, error: readError } = await db.from("product_photo_assets")
-    .select("id,producer_decision_token_hash,producer_decision_expires_at,producer_decision")
+    .select("id,original_photo_path,enhanced_photo_path,producer_decision_token_hash,producer_decision_expires_at,producer_decision")
     .eq("id", id).maybeSingle();
   if (readError || !asset) return res.status(404).json({ error: "Dossier photo introuvable." });
-  const tokenMatches = hashPhotoToken(token) === asset.producer_decision_token_hash;
-  const tokenIsValid = new Date(asset.producer_decision_expires_at).getTime() >= Date.now();
-  if (!tokenMatches || !tokenIsValid) {
-    return res.status(403).json({ error: "Lien de validation expiré ou invalide." });
+  const action = getPhotoDecisionAction({
+    asset,
+    decision,
+    tokenMatches: photoTokenMatches(token, asset.producer_decision_token_hash)
+  });
+  if (action === "invalid_token") {
+    return res.status(403).json({ error: "Lien de validation invalide." });
   }
-  // Allow a safe retry if the producer's decision was saved but the listing request failed.
-  if (asset.producer_decision === decision) {
+  // A recorded rejection can be retried with its secret token even after the
+  // original decision window expires, so a temporary Storage outage cannot
+  // leave rejected files permanently stranded.
+  if (action === "retry_rejection") {
+    try {
+      await removeRejectedPhotoFiles(db.storage.from(PHOTO_BUCKET), asset);
+    } catch (cleanupError) {
+      console.error("rejected photo cleanup retry:", cleanupError?.message || cleanupError);
+      return res.status(503).json({
+        error: "Refus enregistré, mais suppression des photos non confirmée. Réessayez la décision."
+      });
+    }
     return res.json({
-      message: decision === "accepted"
-        ? "Accord du producteur déjà enregistré. L'annonce peut être soumise à la vérification administrative."
-        : "Refus du producteur déjà enregistré.",
+      message: "Refus déjà enregistré et fichiers photo supprimés du stockage privé.",
       asset: { id: asset.id, producer_decision: asset.producer_decision }
     });
   }
-  if (asset.producer_decision !== "pending") {
+  if (action === "expired") {
+    return res.status(403).json({ error: "Lien de validation expiré ou invalide." });
+  }
+  if (action === "already_decided") {
+    return res.json({
+      message: "Accord du producteur déjà enregistré. L'annonce peut être soumise à la vérification administrative.",
+      asset: { id: asset.id, producer_decision: asset.producer_decision }
+    });
+  }
+  if (action === "conflict") {
     return res.status(403).json({ error: "Cette photo a déjà reçu une décision différente." });
   }
   const { data, error } = await db.from("product_photo_assets").update({
@@ -366,10 +459,20 @@ app.post("/api/product-photos/:id/decision", publicLimiter, ready, async (req, r
   }).eq("id", id).eq("producer_decision", "pending")
     .select("id,producer_decision,producer_decided_at").maybeSingle();
   if (error || !data) return res.status(409).json({ error: "Cette photo a déjà été traitée." });
+  if (decision === "rejected") {
+    try {
+      await removeRejectedPhotoFiles(db.storage.from(PHOTO_BUCKET), { ...asset, ...data });
+    } catch (cleanupError) {
+      console.error("rejected photo cleanup:", cleanupError?.message || cleanupError);
+      return res.status(503).json({
+        error: "Refus enregistré, mais suppression des photos non confirmée. Réessayez la décision."
+      });
+    }
+  }
   return res.json({
     message: decision === "accepted"
       ? "Photo retouchée acceptée par le producteur. L'annonce peut être soumise à la vérification administrative."
-      : "Photo retouchée refusée. L'annonce ne pourra pas être publiée avec cette photo.",
+      : "Photo retouchée refusée et fichiers supprimés du stockage privé. L'annonce ne pourra pas être publiée avec cette photo.",
     asset: data
   });
 });
@@ -417,8 +520,9 @@ app.post("/api/products", publicLimiter, ready, async (req, res) => {
   const unit = cleanText(body.unit || "kg", 20);
   const price = Number(body.price);
   if (!product || !description || !producer || !validPhone(phone) || !locality
-      || !/^[0-9a-f-]{36}$/i.test(photoAssetId)
-      || !Number.isFinite(quantity) || quantity <= 0 || !unit
+      || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(photoAssetId)
+      || !isValidCatalogProduct(product) || !isValidProductUnit(unit)
+      || !Number.isFinite(quantity) || quantity <= 0
       || !Number.isFinite(price) || price <= 0) {
     return res.status(400).json({ error: "Informations du produit, photo validée, quantité, prix ou contact invalides." });
   }
@@ -449,6 +553,20 @@ app.post("/api/products", publicLimiter, ready, async (req, res) => {
     product, description, producer, phone, locality, photo_asset_id: photoAssetId,
     quantity, unit, price, status: "pending"
   }).select("id,status,created_at").single();
+  if (error?.code === "23505") {
+    // The unique index on photo_asset_id closes the race between parallel retries.
+    const { data: duplicate, error: duplicateError } = await db.from("product_listings")
+      .select("id,status,created_at")
+      .eq("photo_asset_id", photoAssetId)
+      .maybeSingle();
+    if (!duplicateError && duplicate) {
+      return res.status(200).json({
+        message: "Cette annonce a déjà été enregistrée et reste en attente de vérification.",
+        product: duplicate
+      });
+    }
+    return res.status(409).json({ error: "Cette photo est déjà associée à une annonce." });
+  }
   if (error) {
     console.error("product insert:", error.message);
     return res.status(500).json({ error: "Impossible d'enregistrer le produit." });
@@ -667,8 +785,10 @@ app.use((err, _req, res, _next) => {
   return res.status(500).json({ error: "Erreur serveur." });
 });
 
-app.listen(port, () => {
-  console.log(`LOGOFIE MARKET WATCH API listening on port ${port}`);
-  if (!configured) console.warn("Configuration incomplète : renseigner SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY.");
-  if (!authClient || adminUserIds.size === 0) console.warn("Authentification administrateur non configurée : vérifier SUPABASE_ANON_KEY et ADMIN_USER_IDS.");
-});
+if (process.env.NODE_ENV !== "test") {
+  app.listen(port, () => {
+    console.log(`LOGOFIE MARKET WATCH API listening on port ${port}`);
+    if (!configured) console.warn("Configuration incomplète : renseigner SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY.");
+    if (!authClient || adminUserIds.size === 0) console.warn("Authentification administrateur non configurée : vérifier SUPABASE_ANON_KEY et ADMIN_USER_IDS.");
+  });
+}

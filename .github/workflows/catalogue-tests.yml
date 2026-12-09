@@ -1,0 +1,52 @@
+name: Tests fonctionnels du catalogue agricole
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "tests/**"
+      - "market-watch/**"
+      - ".github/workflows/catalogue-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalogue-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-tests:
+    name: Tests navigateur isolés (sans Render ni Supabase)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Installer Playwright
+        run: npm install --no-save --no-package-lock playwright
+      - name: Installer Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Démarrer le serveur local
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/catalogue-http.log 2>&1 &
+          for i in {1..20}; do
+            if curl --silent --fail http://127.0.0.1:8000/index.html >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/catalogue-http.log
+          exit 1
+      - name: Exécuter les tests du catalogue
+        run: node tests/catalogue-browser-runner.mjs
+      - name: Installer les dépendances API pour les tests HTTP isolés
+        run: npm install --prefix market-watch --no-package-lock
+      - name: Exécuter les tests backend (helpers et routes HTTP simulées)
+        run: npm test --prefix market-watch

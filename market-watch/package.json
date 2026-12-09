@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "test": "node --test ../tests/photo-cleanup.test.mjs ../tests/photo-decision.test.mjs ../tests/photo-decision-http.test.mjs ../tests/catalog-validation.test.mjs"
   },
   "engines": {
     "node": ">=20"
