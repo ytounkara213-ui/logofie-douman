@@ -49,6 +49,7 @@ async function run(){
     let body=null;
     if(options&&typeof options.body==="string"){try{body=JSON.parse(options.body)}catch(e){}}
     window.__testCalls.push({url:target,method,body});
+    if(window.__mockMode==="upload-delay"&&target.endsWith("/api/product-photos"))await new Promise(resolve=>setTimeout(resolve,300));
     let data=null,ok=true,status=200;
     if(target.endsWith("/api/products")&&method==="GET"){
       if(window.__mockMode==="products-error"){ok=false;status=503;data={error:"Indisponibilité fictive"}}
@@ -141,6 +142,14 @@ async function run(){
   report("CAT-14 — erreur de téléversement affichée sans annonce",d.getElementById("f-err").textContent.includes("Erreur fictive de téléversement")&&!calls().some((x,i)=>i>=beforeExtra&&x.url.endsWith("/api/products")&&x.method==="POST"));
   w.__mockMode="normal";
   report("CAT-15 — comparaison originale/retouche présentée avant publication",!!d.getElementById("f-photo-review").querySelector('img[alt="Photo originale"]')&&!!d.getElementById("f-photo-review").querySelector('img[alt="Photo améliorée"]')&&!!w.pendingPhotoReview);
+
+  fillValid();w.__mockMode="upload-delay";
+  const submitButton=d.querySelector('button[onclick="publish()"]'),uploadCountBefore=calls().filter(x=>x.url.endsWith("/api/product-photos")&&x.method==="POST").length;
+  submitButton.click();submitButton.click();await wait(50);
+  const uploadCountDuring=calls().filter(x=>x.url.endsWith("/api/product-photos")&&x.method==="POST").length;
+  const disabledDuring=submitButton.disabled;
+  await wait(350);w.__mockMode="normal";
+  report("CAT-18 — double appui : un seul téléversement et bouton désactivé",uploadCountDuring-uploadCountBefore===1&&disabledDuring&&!!w.pendingPhotoReview);
   w.go("marche");w.__mockMode="products-kg";await w.loadApprovedProducts();
   let rendered=d.getElementById("stock-list")?.textContent||"";
   report("CAT-19 — annonce en kg affiche prix et quantité en kg",rendered.includes("/ kg")&&rendered.includes("5 kg disponibles"));
