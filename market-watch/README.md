@@ -28,10 +28,12 @@ Prérequis : Node.js 20 ou supérieur et un projet Supabase.
 1. Dans Supabase, ouvrir le SQL Editor et exécuter `schema.sql`.
 2. Exécuter `review_submission_rpc.sql` pour sécuriser les validations et empêcher les doubles publications.
 3. Exécuter `admin_market_schema.sql` pour créer les tables privées des inscriptions, produits et transporteurs.
-4. Exécuter `finance_schema.sql` pour créer le suivi financier.
-5. Exécuter `orders_schema.sql` pour activer les commandes, la réservation atomique du stock et les transitions de statut.
-6. Copier `.env.example` vers `.env`.
-7. Renseigner les variables :
+4. Exécuter `product_photo_storage_schema.sql` pour créer le registre privé des photos.
+5. Exécuter `product_photo_listing_link.sql` pour relier les annonces aux photos privées.
+6. Exécuter `finance_schema.sql` pour créer le suivi financier.
+7. Exécuter `orders_schema.sql` pour activer les commandes et la réservation atomique du stock.
+8. Copier `.env.example` vers `.env`.
+9. Renseigner les variables :
    - `SUPABASE_URL`
    - `SUPABASE_ANON_KEY` (clé publique Supabase)
    - `SUPABASE_SERVICE_ROLE_KEY` (clé privée, serveur uniquement)
@@ -39,7 +41,7 @@ Prérequis : Node.js 20 ou supérieur et un projet Supabase.
    - `FRONTEND_ORIGIN` (origine autorisée de l'application)
 
    Créer le compte administrateur dans Supabase Authentication avec l'aide d'un adulte responsable, puis ajouter son UUID à `ADMIN_USER_IDS` dans les variables privées de l'hébergeur.
-8. Installer et lancer :
+10. Installer et lancer :
    ```bash
    npm install
    npm start
