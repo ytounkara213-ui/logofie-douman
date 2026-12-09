@@ -555,7 +555,7 @@ app.get("/api/orders/:id", publicLimiter, ready, async (req, res) => {
 
 app.get("/api/products", ready, async (_req, res) => {
   const { data, error } = await db.from("product_listings")
-    .select("id,product,description,producer,locality,photo_asset_id,quantity,unit,price,created_at")
+    .select("id,product,description,producer,locality,photo_asset_id,quantity,quantity_remaining,unit,price,created_at")
     .eq("status", "approved")
     .order("created_at", { ascending: false })
     .limit(100);
@@ -578,7 +578,7 @@ app.get("/api/products", ready, async (_req, res) => {
     if (!asset || asset.producer_decision !== "accepted") return null;
     const signed = await db.storage.from(PHOTO_BUCKET).createSignedUrl(asset.enhanced_photo_path, 3600);
     if (signed.error) return null;
-    return { ...product, photo_url: signed.data.signedUrl };
+    return { ...product, available_quantity: product.quantity_remaining, photo_url: signed.data.signedUrl };
   }));
   return res.json({ products: visible.filter(Boolean) });
 });
