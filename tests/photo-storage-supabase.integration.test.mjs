@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createClient } from "../market-watch/node_modules/@supabase/supabase-js";
+import { createRequire } from "node:module";
+const require = createRequire(new URL("../market-watch/package.json", import.meta.url));
+const { createClient } = require("@supabase/supabase-js");
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
