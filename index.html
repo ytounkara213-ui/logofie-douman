@@ -139,9 +139,17 @@ function vVendre(){
  '<div class="err" id="f-err"></div>'+
  '<button class="btn block" onclick="publish()">Soumettre mon stock pour validation</button></div>';
 }
-var stockPhotoFile=null,pendingPhotoReview=null;
+var stockPhotoFile=null,pendingPhotoReview=null,stockPhotoBusy=false,photoDecisionBusy=false;
 var PHOTO_API="https://logofie-douman.onrender.com";
+function trustedPhotoPreviewUrl(value){
+ try{
+  var url=new URL(String(value||""));
+  if(url.protocol!=="https:"||url.hostname!=="xfrwnljycevxvhgcppqn.supabase.co"||url.username||url.password||(url.port&&url.port!=="443")||!url.pathname.startsWith("/storage/v1/object/sign/"))return null;
+  return url.href;
+ }catch(error){return null}
+}
 function previewStockPhoto(input){
+ if(stockPhotoBusy||pendingPhotoReview)return;
  var file=input.files&&input.files[0],preview=document.getElementById("f-photo-preview");
  stockPhotoFile=file||null;pendingPhotoReview=null;
  document.getElementById("f-photo-review").innerHTML="";
@@ -152,6 +160,7 @@ function previewStockPhoto(input){
  preview.innerHTML='<img src="'+url+'" alt="Photo originale" style="width:100%;max-height:180px;object-fit:contain;border-radius:8px"><p class="muted">Photo originale prête à être envoyée en privé.</p>';
 }
 async function publish(){
+ if(stockPhotoBusy||pendingPhotoReview){var existingError=document.getElementById("f-err");if(existingError)existingError.textContent="Une photo est déjà en cours de traitement. Termine ou refuse la comparaison avant de recommencer.";return}
  var g=function(i){return document.getElementById(i).value.trim()};
  var category=g("f-category"),p=g("f-p"),unit=g("f-unit"),desc=g("f-desc"),q=Number(g("f-q")),pr=Number(g("f-pr")),v=g("f-v"),w=g("f-w"),tel=g("f-t"),err=document.getElementById("f-err");
  if(!stockPhotoFile){err.textContent="Ajoute une photo réelle du produit avant de continuer.";return}
@@ -160,51 +169,68 @@ async function publish(){
  if(tel.replace(/\D/g,"").length<8){err.textContent="Vérifie le numéro WhatsApp.";return}
  if(!(q>0)||!(pr>0)){err.textContent="La quantité et le prix doivent être supérieurs à 0.";return}
  err.textContent="Envoi sécurisé de la photo et préparation de l’aperçu…";
- var button=document.querySelector('button[onclick="publish()"]');if(button)button.disabled=true;
+ var button=document.querySelector('button[onclick="publish()"]'),photoInput=document.getElementById("f-photo");stockPhotoBusy=true;if(button)button.disabled=true;
  try{
   const uploaded=await fetch(PHOTO_API+"/api/product-photos",{method:"POST",headers:{
    "Content-Type":stockPhotoFile.type,"X-Producer-Name":w,"X-Producer-Phone":tel,"X-Photo-Consent":"true"
   },body:stockPhotoFile});
   const result=await uploaded.json();if(!uploaded.ok)throw new Error(result.error||"Envoi de la photo impossible.");
-  pendingPhotoReview={id:result.asset.id,token:result.decisionToken,product:{product:category+" — "+p,description:desc,quantity:q,unit:unit,price:pr,locality:v,producer:w,phone:tel}};
-  document.getElementById("f-photo-review").innerHTML=
-   '<div class="card"><h3>Comparer les deux photos</h3><p class="muted">La première est l’originale conservée. La seconde est une retouche naturelle. Rien ne sera publié sans ton accord.</p>'+
-   '<p><strong>Photo originale</strong><img src="'+result.originalPreviewUrl+'" alt="Photo originale" style="width:100%;max-height:220px;object-fit:contain;border-radius:8px"></p>'+
-   '<p><strong>Photo améliorée</strong><img src="'+result.enhancedPreviewUrl+'" alt="Photo améliorée" style="width:100%;max-height:220px;object-fit:contain;border-radius:8px"></p>'+
-   '<button class="btn block" onclick="acceptStockPhoto()">J’accepte la photo améliorée</button>'+
-   '<button class="btn ghost block" onclick="rejectStockPhoto()">Je refuse cette retouche</button></div>';
+  var originalPreview=trustedPhotoPreviewUrl(result.originalPreviewUrl),enhancedPreview=trustedPhotoPreviewUrl(result.enhancedPreviewUrl);
+  if(!originalPreview||!enhancedPreview)throw new Error("Les aperçus reçus ne proviennent pas du stockage photo sécurisé.");
+  pendingPhotoReview={id:result.asset.id,token:result.decisionToken,decision:"pending",product:{product:category+" — "+p,description:desc,quantity:q,unit:unit,price:pr,locality:v,producer:w,phone:tel}};
+  if(photoInput)photoInput.disabled=true;
+  var review=document.getElementById("f-photo-review");review.textContent="";
+  var card=document.createElement("div");card.className="card";
+  var heading=document.createElement("h3");heading.textContent="Comparer les deux photos";card.appendChild(heading);
+  var explanation=document.createElement("p");explanation.className="muted";explanation.textContent="La première est l’originale conservée. La seconde est une retouche naturelle. Rien ne sera publié sans ton accord.";card.appendChild(explanation);
+  [[ "Photo originale",originalPreview,"Photo originale" ],[ "Photo améliorée",enhancedPreview,"Photo améliorée" ]].forEach(function(item){
+   var paragraph=document.createElement("p"),label=document.createElement("strong"),image=document.createElement("img");
+   label.textContent=item[0];image.alt=item[2];image.src=item[1];image.style.width="100%";image.style.maxHeight="220px";image.style.objectFit="contain";image.style.borderRadius="8px";
+   paragraph.appendChild(label);paragraph.appendChild(image);card.appendChild(paragraph);
+  });
+  var accept=document.createElement("button");accept.type="button";accept.id="f-photo-accept";accept.className="btn block";accept.textContent="J’accepte la photo améliorée";accept.onclick=acceptStockPhoto;
+  var reject=document.createElement("button");reject.type="button";reject.id="f-photo-reject";reject.className="btn ghost block";reject.textContent="Je refuse cette retouche";reject.onclick=rejectStockPhoto;
+  card.appendChild(accept);card.appendChild(reject);review.appendChild(card);
   err.textContent="Compare les photos ci-dessous avant de choisir.";
  }catch(error){err.textContent=error.message||"Erreur de connexion au serveur."}
- finally{if(button)button.disabled=false}
+ finally{stockPhotoBusy=false;if(button)button.disabled=!!pendingPhotoReview}
 }
 async function acceptStockPhoto(){
- if(!pendingPhotoReview)return;
- const err=document.getElementById("f-err");
+ if(!pendingPhotoReview||photoDecisionBusy||pendingPhotoReview.decision==="rejected")return;
+ const review=pendingPhotoReview,err=document.getElementById("f-err"),accept=document.getElementById("f-photo-accept"),reject=document.getElementById("f-photo-reject");
+ photoDecisionBusy=true;if(accept)accept.disabled=true;if(reject)reject.disabled=true;
  try{
   err.textContent="Enregistrement de ton accord…";
-  const decision=await fetch(PHOTO_API+"/api/product-photos/"+pendingPhotoReview.id+"/decision",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({decision_token:pendingPhotoReview.token,decision:"accepted"})});
-  const decisionData=await decision.json();if(!decision.ok)throw new Error(decisionData.error||"Validation impossible.");
-  const p=pendingPhotoReview.product;
+  if(review.decision!=="accepted"){
+   const decision=await fetch(PHOTO_API+"/api/product-photos/"+review.id+"/decision",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({decision_token:review.token,decision:"accepted"})});
+   const decisionData=await decision.json();if(!decision.ok)throw new Error(decisionData.error||"Validation impossible.");
+   review.decision="accepted";
+  }
+  const p=review.product;
   const submission=await fetch(PHOTO_API+"/api/products",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
    product:p.product,description:p.description,producer:p.producer,phone:p.phone,locality:p.locality,
-   quantity:p.quantity,unit:p.unit,price:p.price,photo_asset_id:pendingPhotoReview.id
+   quantity:p.quantity,unit:p.unit,price:p.price,photo_asset_id:review.id
   })});
   const saved=await submission.json();if(!submission.ok)throw new Error(saved.error||"Annonce non enregistrée.");
   pendingPhotoReview=null;stockPhotoFile=null;
   toast("Photo acceptée. Annonce transmise à l’équipe pour vérification.");
   go("marche");
  }catch(error){err.textContent=error.message||"Impossible d’enregistrer l’annonce."}
+ finally{photoDecisionBusy=false;if(pendingPhotoReview){var acceptAgain=document.getElementById("f-photo-accept"),rejectAgain=document.getElementById("f-photo-reject");if(acceptAgain)acceptAgain.disabled=false;if(rejectAgain)rejectAgain.disabled=pendingPhotoReview.decision==="accepted"}}
 }
 async function rejectStockPhoto(){
- if(!pendingPhotoReview)return;
- const err=document.getElementById("f-err");
+ if(!pendingPhotoReview||photoDecisionBusy||pendingPhotoReview.decision==="accepted")return;
+ const review=pendingPhotoReview,err=document.getElementById("f-err"),accept=document.getElementById("f-photo-accept"),reject=document.getElementById("f-photo-reject");
+ photoDecisionBusy=true;if(accept)accept.disabled=true;if(reject)reject.disabled=true;
  try{
-  const response=await fetch(PHOTO_API+"/api/product-photos/"+pendingPhotoReview.id+"/decision",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({decision_token:pendingPhotoReview.token,decision:"rejected"})});
+  const response=await fetch(PHOTO_API+"/api/product-photos/"+review.id+"/decision",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({decision_token:review.token,decision:"rejected"})});
   const data=await response.json();if(!response.ok)throw new Error(data.error||"Refus impossible.");
-  pendingPhotoReview=null;stockPhotoFile=null;document.getElementById("f-photo").value="";
+  pendingPhotoReview=null;stockPhotoFile=null;document.getElementById("f-photo").value="";document.getElementById("f-photo").disabled=false;
+  var publishButton=document.querySelector('button[onclick="publish()"]');if(publishButton)publishButton.disabled=false;
   document.getElementById("f-photo-preview").textContent="Retouche refusée. Choisis une nouvelle photo pour recommencer.";
-  document.getElementById("f-photo-review").innerHTML="";err.textContent="Aucune annonce n’a été envoyée.";
+  document.getElementById("f-photo-review").textContent="";err.textContent="Aucune annonce n’a été envoyée.";
  }catch(error){err.textContent=error.message||"Impossible d’enregistrer le refus."}
+ finally{photoDecisionBusy=false;if(pendingPhotoReview){var acceptAgain=document.getElementById("f-photo-accept"),rejectAgain=document.getElementById("f-photo-reject");if(acceptAgain)acceptAgain.disabled=false;if(rejectAgain)rejectAgain.disabled=false}}
 }
 
 function buy(id){pick=id;go("acheter")}
