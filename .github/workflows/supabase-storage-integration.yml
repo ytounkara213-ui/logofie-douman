@@ -82,7 +82,7 @@ jobs:
           SQL
 
           psql "$LOCAL_SUPABASE_DB_URL" -v ON_ERROR_STOP=1 <<'SQL'
-          do $
+          do $verify$
           begin
             if not exists (
               select 1
@@ -124,7 +124,7 @@ jobs:
               raise exception 'Missing foreign key for product_listings.photo_asset_id';
             end if;
           end
-          $;
+          $verify$;
           SQL
 
       - name: Installer les dépendances API
