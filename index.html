@@ -124,7 +124,7 @@ function vMarche(){
  return cta()+'<section class="slate"><h2>Prix de référence, par kilo</h2><small>Prix à la consommation (F CFA/kg)</small>'+
  '<div class="scroll"><table><tr><th>Produit</th><th>Aniassué*</th><th>Abidjan</th></tr>'+rows+'</table></div>'+
  '<small class="price-note">* Aniassué : référence régionale d’Abengourou, et non relevé direct du village. Source : OCPV, semaine du 02 au 08 novembre 2026. Ces prix sont des prix à la consommation, pas des prix garantis aux producteurs. À actualiser dès réception d’un nouveau relevé.</small></section>'+
- '<h2>Stocks disponibles vérifiés</h2><div id="stock-list"><div class="empty">Chargement des annonces vérifiées…</div></div>';
+ '<h2>Stocks disponibles vérifiés</h2><p class="muted">Les annonces affichent leur propre unité de vente (kg, pot, botte, sac, panier, caisse, tas, pièce, litre ou gramme). La consultation est disponible ; la commande de ces annonces multi-unités n’est pas encore raccordée.</p><div id="stock-list"><div class="empty">Chargement des annonces vérifiées…</div></div>';
 }
 function vVendre(){
  return '<h2>Publier mon stock</h2><p class="muted">Tous les champs sont obligatoires. Une photo réelle du produit est nécessaire avant toute publication. Les annonces restent en attente de vérification.</p><div class="card">'+
@@ -210,11 +210,11 @@ async function rejectStockPhoto(){
 function buy(id){pick=id;go("acheter")}
 function vAcheter(){
  var av=S.stocks.filter(function(s){return s.q>0&&s.status==="approved"});
- if(!av.length)return '<h2>Acheter en gros</h2><div class="empty">Aucun stock disponible pour le moment.</div>';
+ if(!av.length)return '<h2>Acheter en gros</h2><p class="muted">Les annonces vérifiées du marché ne sont pas encore raccordées à la commande. Cet espace d’achat en kg reste une démonstration locale.</p><div class="empty">Aucun stock de démonstration disponible pour le moment.</div>';
  if(!av.some(function(s){return s.id===pick}))pick=av[0].id;
  var opts=av.map(function(s){return '<option value="'+s.id+'"'+(s.id===pick?" selected":"")+'>'+esc(s.p)+" · "+esc(s.v)+" · "+F(s.pr)+"/kg ("+s.q+" kg)</option>"}).join("");
  var dest=Object.keys(TRANSPORT).map(function(c){return "<option>"+c+"</option>"}).join("");
- return '<h2>Acheter en gros</h2><div class="card">'+
+ return '<h2>Acheter en gros</h2><p class="muted">Cet écran reste une simulation locale distincte des annonces vérifiées. Il utilise uniquement les stocks de démonstration exprimés en kilogrammes ; aucune commande réelle n’est transmise au producteur.</p><div class="card">'+
  '<label for="b-s">Produit</label><select id="b-s" onchange="pick=+this.value;calc()">'+opts+'</select>'+
  '<label for="b-q">Quantité (kg)</label><input id="b-q" type="number" inputmode="numeric" min="1" value="500" oninput="calc()">'+
  '<label for="b-d">Ville de livraison</label><select id="b-d" onchange="calc()">'+dest+'</select>'+
