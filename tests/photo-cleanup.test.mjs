@@ -1,18 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { removeRejectedPhotoFiles } from "../market-watch/photo-cleanup.js";
+import { removePhotoFiles, removeRejectedPhotoFiles } from "../market-watch/photo-cleanup.js";
 
 test("removes original and enhanced files for a rejected photo", async () => {
   let removed;
   const storage = { remove: async paths => { removed = paths; return { data: paths, error: null }; } };
   const asset = {
     producer_decision: "rejected",
-    original_photo_path: "asset-1/original.jpg",
-    enhanced_photo_path: "asset-1/enhanced.webp"
+    original_photo_path: "123e4567-e89b-42d3-a456-426614174000/original.jpg",
+    enhanced_photo_path: "123e4567-e89b-42d3-a456-426614174000/enhanced.webp"
   };
 
   const result = await removeRejectedPhotoFiles(storage, asset);
-  assert.deepEqual(result, ["asset-1/original.jpg", "asset-1/enhanced.webp"]);
+  assert.deepEqual(result, ["123e4567-e89b-42d3-a456-426614174000/original.jpg", "123e4567-e89b-42d3-a456-426614174000/enhanced.webp"]);
   assert.deepEqual(removed, result);
 });
 
@@ -20,7 +20,7 @@ test("does not remove files for an accepted photo", async () => {
   let called = false;
   const storage = { remove: async () => { called = true; return { error: null }; } };
   await assert.rejects(
-    removeRejectedPhotoFiles(storage, { producer_decision: "accepted", original_photo_path: "a", enhanced_photo_path: "b" }),
+    removeRejectedPhotoFiles(storage, { id: "123e4567-e89b-42d3-a456-426614174000", producer_decision: "accepted", original_photo_path: "a", enhanced_photo_path: "b" }),
     /Only rejected/
   );
   assert.equal(called, false);
@@ -30,7 +30,7 @@ test("reports missing paths without calling Storage", async () => {
   let called = false;
   const storage = { remove: async () => { called = true; return { error: null }; } };
   await assert.rejects(
-    removeRejectedPhotoFiles(storage, { producer_decision: "rejected", original_photo_path: "a", enhanced_photo_path: "" }),
+    removeRejectedPhotoFiles(storage, { id: "123e4567-e89b-42d3-a456-426614174000", producer_decision: "rejected", original_photo_path: "a", enhanced_photo_path: "" }),
     /missing a storage path/
   );
   assert.equal(called, false);
@@ -42,4 +42,32 @@ test("surfaces Storage failures so cleanup can be retried", async () => {
     removeRejectedPhotoFiles(storage, { producer_decision: "rejected", original_photo_path: "a", enhanced_photo_path: "b" }),
     /temporary outage/
   );
+});
+
+test("refuses paths that point outside the asset folder", async () => {
+  let called = false;
+  const storage = { remove: async () => { called = true; return { error: null }; } };
+  await assert.rejects(
+    removePhotoFiles(storage, "123e4567-e89b-42d3-a456-426614174000", [
+      "123e4567-e89b-42d3-a456-426614174001/original.jpg"
+    ]),
+    /does not belong to this asset/
+  );
+  assert.equal(called, false);
+});
+
+test("refuses traversal and malformed asset identifiers", async () => {
+  let called = false;
+  const storage = { remove: async () => { called = true; return { error: null }; } };
+  await assert.rejects(
+    removePhotoFiles(storage, "not-a-uuid", ["not-a-uuid/original.jpg"]),
+    /invalid identifier/
+  );
+  await assert.rejects(
+    removePhotoFiles(storage, "123e4567-e89b-42d3-a456-426614174000", [
+      "123e4567-e89b-42d3-a456-426614174000/../other/original.jpg"
+    ]),
+    /does not belong to this asset/
+  );
+  assert.equal(called, false);
 });
