@@ -6,6 +6,8 @@ const supabaseUrl = process.env.SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 assert.ok(supabaseUrl, "SUPABASE_URL is required for the local Storage integration test");
 assert.ok(serviceKey, "SUPABASE_SERVICE_ROLE_KEY is required for the local Storage integration test");
+const supabaseHost = new URL(supabaseUrl).hostname;
+assert.ok(["127.0.0.1", "localhost"].includes(supabaseHost), "Integration tests are allowed only against local Supabase; remote projects are forbidden.");
 
 const { app } = await import("../market-watch/server.js");
 const admin = createClient(supabaseUrl, serviceKey, {
