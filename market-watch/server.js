@@ -5,8 +5,8 @@ import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
 import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
-import { randomBytes, createHash, randomUUID } from "node:crypto";
-import { removePhotoFiles, removeRejectedPhotoFiles } from "./photo-cleanup.js";
+import { randomBytes, createHash, randomUUID, timingSafeEqual } from "node:crypto";
+import { removePhotoFilesWithRetry, removeRejectedPhotoFiles } from "./photo-cleanup.js";
 import { isValidCatalogProduct, isValidProductUnit } from "./catalog-validation.js";
 import { getPhotoDecisionAction } from "./photo-decision.js";
 
@@ -260,10 +260,15 @@ app.post("/api/registrations", publicLimiter, ready, async (req, res) => {
 const PHOTO_BUCKET = "market-product-photos";
 const PHOTO_MAX_BYTES = 5 * 1024 * 1024;
 const hashPhotoToken = token => createHash("sha256").update(token).digest("hex");
+function photoTokenMatches(token, expectedHash) {
+  const actual = Buffer.from(hashPhotoToken(token), "hex");
+  const expected = Buffer.from(String(expectedHash || ""), "hex");
+  return actual.length === expected.length && timingSafeEqual(actual, expected);
+}
 
 async function cleanupUploadedPhotoFiles(storage, assetId, paths, context) {
   try {
-    await removePhotoFiles(storage, assetId, paths);
+    await removePhotoFilesWithRetry(storage, assetId, paths, { attempts: 3, delayMs: 150 });
     return true;
   } catch (error) {
     console.error(`${context} cleanup:`, error?.message || error);
@@ -414,7 +419,7 @@ app.post("/api/product-photos/:id/decision", publicLimiter, ready, async (req, r
   const action = getPhotoDecisionAction({
     asset,
     decision,
-    tokenMatches: hashPhotoToken(token) === asset.producer_decision_token_hash
+    tokenMatches: photoTokenMatches(token, asset.producer_decision_token_hash)
   });
   if (action === "invalid_token") {
     return res.status(403).json({ error: "Lien de validation invalide." });
