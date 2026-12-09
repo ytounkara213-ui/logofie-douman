@@ -7,6 +7,7 @@ import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
 import { randomBytes, createHash, randomUUID } from "node:crypto";
 import { removeRejectedPhotoFiles } from "./photo-cleanup.js";
+import { getPhotoDecisionAction } from "./photo-decision.js";
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
@@ -344,42 +345,41 @@ app.post("/api/product-photos/:id/decision", publicLimiter, ready, async (req, r
     .select("id,original_photo_path,enhanced_photo_path,producer_decision_token_hash,producer_decision_expires_at,producer_decision")
     .eq("id", id).maybeSingle();
   if (readError || !asset) return res.status(404).json({ error: "Dossier photo introuvable." });
-  const tokenMatches = hashPhotoToken(token) === asset.producer_decision_token_hash;
-  const tokenIsValid = new Date(asset.producer_decision_expires_at).getTime() >= Date.now();
-  if (!tokenMatches) {
+  const action = getPhotoDecisionAction({
+    asset,
+    decision,
+    tokenMatches: hashPhotoToken(token) === asset.producer_decision_token_hash
+  });
+  if (action === "invalid_token") {
     return res.status(403).json({ error: "Lien de validation invalide." });
   }
   // A recorded rejection can be retried with its secret token even after the
   // original decision window expires, so a temporary Storage outage cannot
   // leave rejected files permanently stranded.
-  if (asset.producer_decision === "rejected" && decision === "rejected") {
-    if (decision === "rejected") {
-      try {
-        await removeRejectedPhotoFiles(db.storage.from(PHOTO_BUCKET), asset);
-      } catch (cleanupError) {
-        console.error("rejected photo cleanup retry:", cleanupError?.message || cleanupError);
-        return res.status(503).json({
-          error: "Refus enregistré, mais suppression des photos non confirmée. Réessayez la décision."
-        });
-      }
+  if (action === "retry_rejection") {
+    try {
+      await removeRejectedPhotoFiles(db.storage.from(PHOTO_BUCKET), asset);
+    } catch (cleanupError) {
+      console.error("rejected photo cleanup retry:", cleanupError?.message || cleanupError);
+      return res.status(503).json({
+        error: "Refus enregistré, mais suppression des photos non confirmée. Réessayez la décision."
+      });
     }
     return res.json({
-      message: decision === "accepted"
-        ? "Accord du producteur déjà enregistré. L'annonce peut être soumise à la vérification administrative."
-        : "Refus déjà enregistré et fichiers photo supprimés du stockage privé.",
+      message: "Refus déjà enregistré et fichiers photo supprimés du stockage privé.",
       asset: { id: asset.id, producer_decision: asset.producer_decision }
     });
   }
-  if (!tokenIsValid) {
+  if (action === "expired") {
     return res.status(403).json({ error: "Lien de validation expiré ou invalide." });
   }
-  if (asset.producer_decision === decision) {
+  if (action === "already_decided") {
     return res.json({
       message: "Accord du producteur déjà enregistré. L'annonce peut être soumise à la vérification administrative.",
       asset: { id: asset.id, producer_decision: asset.producer_decision }
     });
   }
-  if (asset.producer_decision !== "pending") {
+  if (action === "conflict") {
     return res.status(403).json({ error: "Cette photo a déjà reçu une décision différente." });
   }
   const { data, error } = await db.from("product_photo_assets").update({
