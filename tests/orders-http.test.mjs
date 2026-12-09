@@ -1,5 +1,6 @@
 import test, { before, after } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 
 process.env.NODE_ENV = "test";
 const { app, setDatabaseForTests } = await import("../market-watch/server.js");
@@ -50,7 +51,7 @@ function reset(error = null) {
     unit_price: 3500, goods_total: 7000, delivery_locality: "Aniassué",
     status: "pending", status_note: null, created_at: "2026-12-09T00:00:00.000Z",
     updated_at: "2026-12-09T00:00:00.000Z",
-    tracking_token_hash: "not-the-plaintext-token"
+    tracking_token_hash: createHash("sha256").update(trackingToken).digest("hex")
   };
   setDatabaseForTests(makeDatabase());
 }
@@ -123,6 +124,9 @@ test("GET /api/orders/:id returns only the order protected by its tracking token
   const response = await fetch(baseUrl + "/api/orders/" + orderId, {
     headers: { "x-order-token": trackingToken }
   });
-  assert.equal(response.status, 404);
+  assert.equal(response.status, 200);
   assert.equal(lookupCount, 1);
+  const body = await response.json();
+  assert.equal(body.order.id, orderId);
+  assert.equal(body.order.tracking_token_hash, undefined);
 });
