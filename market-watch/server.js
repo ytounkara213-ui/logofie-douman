@@ -47,7 +47,12 @@ const adminLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 60,
   standardHeaders: "draft-8",
-  legacyHeaders: false
+  legacyHeaders: false,
+  // req.adminUserId is assigned only after Supabase verifies the bearer token
+  // and the user ID passes the administrator allowlist.
+  keyGenerator: req => req.adminUserId
+    ? `admin:${req.adminUserId}`
+    : "admin:unverified"
 });
 
 const configured = Boolean(supabaseUrl && supabaseServiceKey);
@@ -171,7 +176,7 @@ app.get("/api/prices", ready, async (req, res) => {
   return res.json({ prices: data || [] });
 });
 
-app.get("/api/admin/submissions", adminLimiter, requireAdmin, ready, async (req, res) => {
+app.get("/api/admin/submissions", requireAdmin, adminLimiter, ready, async (req, res) => {
   const status = ["pending", "approved", "rejected"].includes(req.query.status)
     ? req.query.status : "pending";
   const { data, error } = await db.from("market_submissions")
@@ -186,7 +191,7 @@ app.get("/api/admin/submissions", adminLimiter, requireAdmin, ready, async (req,
   return res.json({ submissions: data || [] });
 });
 
-app.post("/api/admin/submissions/:id/decision", adminLimiter, requireAdmin, ready, async (req, res) => {
+app.post("/api/admin/submissions/:id/decision", requireAdmin, adminLimiter, ready, async (req, res) => {
   const id = cleanText(req.params.id, 50);
   const decision = req.body?.decision;
   const reviewNote = cleanText(req.body?.review_note, 500);
@@ -493,7 +498,7 @@ app.get("/api/transporters", publicLimiter, ready, async (_req, res) => {
   return res.json({ transporters: data || [] });
 });
 
-app.get("/api/admin/market/queue", adminLimiter, requireAdmin, ready, async (_req, res) => {
+app.get("/api/admin/market/queue", requireAdmin, adminLimiter, ready, async (_req, res) => {
   const tables = [
     ["registrations", "partner_registrations"],
     ["products", "product_listings"],
@@ -530,7 +535,7 @@ app.get("/api/admin/market/queue", adminLimiter, requireAdmin, ready, async (_re
   return res.json({ queue, note: "Données personnelles visibles uniquement dans cet endpoint administrateur protégé." });
 });
 
-app.post("/api/admin/market/:resource/:id/decision", adminLimiter, requireAdmin, ready, async (req, res) => {
+app.post("/api/admin/market/:resource/:id/decision", requireAdmin, adminLimiter, ready, async (req, res) => {
   const tables = {
     registrations: "partner_registrations",
     products: "product_listings",
@@ -569,7 +574,7 @@ app.post("/api/admin/market/:resource/:id/decision", adminLimiter, requireAdmin,
   return res.json({ message: decision === "approve" ? "Demande validée." : "Demande refusée.", item: data });
 });
 
-app.get("/api/admin/finance/summary", adminLimiter, requireAdmin, ready, async (_req, res) => {
+app.get("/api/admin/finance/summary", requireAdmin, adminLimiter, ready, async (_req, res) => {
   const { data, error } = await db.from("finance_entries")
     .select("entry_type,gross_amount,commission_amount,status")
     .order("transaction_date", { ascending: false })
@@ -613,7 +618,7 @@ app.get("/api/admin/finance/summary", adminLimiter, requireAdmin, ready, async (
   });
 });
 
-app.post("/api/admin/finance/entries", adminLimiter, requireAdmin, ready, async (req, res) => {
+app.post("/api/admin/finance/entries", requireAdmin, adminLimiter, ready, async (req, res) => {
   const body = req.body || {};
   const entryType = body.entry_type;
   const label = cleanText(body.label, 120);
