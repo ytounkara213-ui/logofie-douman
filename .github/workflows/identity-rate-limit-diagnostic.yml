@@ -1,0 +1,28 @@
+name: Authenticated identity rate-limit diagnostic
+
+on:
+  push:
+    branches:
+      - diagnostic/identity-rate-limit
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  identity-limit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: market-watch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Test authenticated identity buckets without proxy trust
+        run: node identity-rate-limit-diagnostic.js
+      - name: Ensure production server is unchanged
+        run: git diff --exit-code -- server.js package.json package-lock.json
