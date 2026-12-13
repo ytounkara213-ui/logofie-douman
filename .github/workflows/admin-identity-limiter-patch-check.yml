@@ -1,0 +1,28 @@
+name: Isolated admin identity limiter patch check
+
+on:
+  push:
+    branches:
+      - diagnostic/admin-identity-limiter-patch
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: market-watch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install test dependencies without changing manifests
+        run: npm install --no-save --package-lock=false express express-rate-limit
+      - name: Verify actual server patch and identity-isolated buckets
+        run: node admin-identity-limiter-patch-check.js
+      - name: Confirm production manifests are unchanged
+        run: git diff --exit-code -- server.js package.json package-lock.json
