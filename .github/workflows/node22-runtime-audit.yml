@@ -1,0 +1,38 @@
+name: Node 22 runtime and dependency audit
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - diagnostic/node22-runtime-audit
+    paths:
+      - "market-watch/package.json"
+      - "market-watch/package-lock.json"
+      - "market-watch/proxy-ip-diagnostic.js"
+      - ".github/workflows/node22-runtime-audit.yml"
+permissions:
+  contents: read
+jobs:
+  node22-runtime-audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: market-watch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: market-watch/package-lock.json
+      - name: Install exact locked dependencies
+        run: npm ci
+      - name: Verify resolved dependency tree
+        run: npm ls --depth=0
+      - name: Re-run isolated Express IP diagnostic
+        run: node proxy-ip-diagnostic.js
+      - name: Audit production dependencies
+        continue-on-error: true
+        run: npm audit --omit=dev
+      - name: Audit all dependencies
+        continue-on-error: true
+        run: npm audit
