@@ -1,0 +1,28 @@
+name: Express proxy IP diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - diagnostic/express-ip-rate-limit
+    paths:
+      - "market-watch/proxy-ip-diagnostic.js"
+      - "market-watch/package.json"
+      - "market-watch/package-lock.json"
+      - ".github/workflows/proxy-ip-diagnostic.yml"
+permissions:
+  contents: read
+jobs:
+  proxy-ip-diagnostic:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: market-watch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: market-watch/package-lock.json
+      - run: npm ci
+      - run: node proxy-ip-diagnostic.js
