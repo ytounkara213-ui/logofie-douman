@@ -1,0 +1,71 @@
+name: Sharp 0.35.6 compatibility (isolated)
+
+on:
+  push:
+    branches:
+      - diagnostic/sharp-0356-compat
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sharp-compat:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: market-watch
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: market-watch/package-lock.json
+      - name: Install locked baseline
+        run: npm ci
+      - name: Install candidate Sharp without changing tracked manifests
+        run: npm install --no-save --package-lock=false sharp@0.35.6
+      - name: Confirm candidate version
+        run: |
+          node -e "const p=require('./node_modules/sharp/package.json'); if(p.version !== '0.35.6') process.exit(1); console.log('sharp', p.version)"
+      - name: Exercise JPEG, PNG, WebP input and enhancement pipeline
+        run: |
+          node --input-type=module <<'NODE'
+          import sharp from "sharp";
+
+          const source = Buffer.from(
+            '<svg width="640" height="480"><rect width="640" height="480" fill="#1b2a49"/><circle cx="320" cy="240" r="100" fill="#f4d35e"/></svg>'
+          );
+
+          const png = await sharp(source).png().toBuffer();
+          const fixtures = {
+            jpeg: await sharp(png).jpeg().toBuffer(),
+            png,
+            webp: await sharp(png).webp().toBuffer()
+          };
+
+          for (const [format, input] of Object.entries(fixtures)) {
+            const metadata = await sharp(input, { limitInputPixels: 40000000 }).metadata();
+            if (metadata.format !== format) throw new Error(`Unexpected input format: ${format} / ${metadata.format}`);
+            if (metadata.width !== 640 || metadata.height !== 480) throw new Error(`Unexpected dimensions for ${format}`);
+
+            const enhanced = await sharp(input, { limitInputPixels: 40000000 })
+              .rotate()
+              .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
+              .modulate({ brightness: 1.025, saturation: 1.035 })
+              .sharpen({ sigma: 0.55 })
+              .webp({ quality: 86, effort: 4 })
+              .toBuffer();
+
+            const output = await sharp(enhanced).metadata();
+            if (output.format !== "webp" || !output.width || !output.height) {
+              throw new Error(`Invalid enhanced output for ${format}`);
+            }
+            console.log(`PASS ${format} -> webp ${output.width}x${output.height}`);
+          }
+          NODE
+      - name: Confirm tracked manifests stayed unchanged
+        run: git -C .. diff --exit-code -- package.json package-lock.json
