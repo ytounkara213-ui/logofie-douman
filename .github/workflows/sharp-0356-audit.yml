@@ -1,0 +1,41 @@
+name: Sharp 0.35.6 isolated security audit
+
+on:
+  push:
+    branches:
+      - diagnostic/sharp-0356-audit
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-candidate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: market-watch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build temporary candidate lockfile outside repository
+        run: |
+          set -e
+          TMP_DIR="$(mktemp -d)"
+          echo "AUDIT_TMP_DIR=$TMP_DIR" >> "$GITHUB_ENV"
+          cp package.json "$TMP_DIR/package.json"
+          cp package-lock.json "$TMP_DIR/package-lock.json"
+          cd "$TMP_DIR"
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund sharp@0.35.6
+      - name: Install candidate dependencies from temporary lockfile
+        run: npm ci --prefix "$AUDIT_TMP_DIR" --no-audit --no-fund
+      - name: Verify installed Sharp version and dependency tree
+        run: |
+          node -e "const p=require(process.env.AUDIT_TMP_DIR + '/node_modules/sharp/package.json'); console.log('sharp candidate:',p.version); if(p.version!=='0.35.6') process.exit(1)"
+          npm ls --prefix "$AUDIT_TMP_DIR" --depth=0
+      - name: Audit candidate production dependencies
+        run: npm audit --prefix "$AUDIT_TMP_DIR" --omit=dev
+      - name: Ensure repository manifests were not changed
+        run: git diff --exit-code -- market-watch/package.json market-watch/package-lock.json
