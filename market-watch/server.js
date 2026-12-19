@@ -425,7 +425,11 @@ app.post("/api/products", publicLimiter, ready, async (req, res) => {
   const { data: asset, error: assetError } = await db.from("product_photo_assets")
     .select("id,producer_name,producer_phone,producer_decision")
     .eq("id", photoAssetId).maybeSingle();
-  if (assetError || !asset || asset.producer_decision !== "accepted"
+  if (assetError) {
+    console.error("product photo lookup:", assetError.message);
+    return res.status(500).json({ error: "Impossible de vérifier la photo du produit." });
+  }
+  if (!asset || asset.producer_decision !== "accepted"
       || asset.producer_name.toLowerCase() !== producer.toLowerCase()
       || asset.producer_phone.replace(/\D/g, "") !== phone.replace(/\D/g, "")) {
     return res.status(403).json({ error: "La photo doit être acceptée par le producteur avant de soumettre l'annonce." });
