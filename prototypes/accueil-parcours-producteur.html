@@ -90,9 +90,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 </div>
 <div id="recap" class="card" hidden>
 <h2>Vérifie ton annonce</h2>
-<div id="recapText" class="summary"></div>
+<img id="recapPhoto" class="photo" alt="Photo du produit à vérifier" hidden><div id="recapText" class="summary"></div>
 <p class="muted">Dans la vraie application, la photo sera envoyée en privé. Tu pourras comparer l’original et la version préparée. L’annonce restera en attente de vérification.</p>
-<button class="btn" type="button" onclick="finishPreview()">J’AI COMPRIS</button>
+<button class="btn secondary" type="button" onclick="editPreview()">MODIFIER MON ANNONCE</button>
+<button class="btn" type="button" onclick="finishPreview()">TERMINER L’APERÇU</button>
 </div>
 <button class="btn secondary" type="button" onclick="backHome()">RETOURNER À L’ACCUEIL</button>
 </section>
@@ -107,7 +108,7 @@ let step=1,photoUrl=null;
 let currentAudio="Étape 1. Parlons de ton produit. Écris le nom du produit que tu veux vendre et dis-nous un peu comment il est.";
 const $=id=>document.getElementById(id);
 function speak(text){if(!('speechSynthesis'in window)){alert("La lecture audio n’est pas disponible sur ce téléphone.");return}speechSynthesis.cancel();const msg=new SpeechSynthesisUtterance(text);msg.lang="fr-FR";msg.rate=.88;speechSynthesis.speak(msg)}
-function startProducer(){$('home').hidden=true;$('other').hidden=true;$('producer').hidden=false;step=1;renderStep()}
+function startProducer(){$('home').hidden=true;$('other').hidden=true;$('producer').hidden=false;$('recap').hidden=true;$('next').hidden=false;$('back').hidden=false;step=1;renderStep()}
 function showOther(name){$('home').hidden=true;$('producer').hidden=true;$('other').hidden=false;$('otherTitle').textContent="Espace "+name}
 function backHome(){speechSynthesis?.cancel?.();$('producer').hidden=true;$('other').hidden=true;$('home').hidden=false}
 function renderStep(){
@@ -137,10 +138,12 @@ function previousStep(){if(step>1){step--;renderStep()}}
 $('photo').addEventListener('change',e=>{const file=e.target.files[0];if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=file?URL.createObjectURL(file):null;$('photoPreview').hidden=!file;if(file)$('photoPreview').src=photoUrl});
 function showRecap(){
  $('step1').hidden=$('step2').hidden=$('step3').hidden=$('step4').hidden=true;$('stepCount').textContent='RÉCAPITULATIF';$('stepHeading').textContent='Vérifie les informations';$('stepHelp').textContent='Voici ce que tu as renseigné.';$('next').hidden=true;$('back').hidden=true;
+ $('recapPhoto').src=photoUrl||'';$('recapPhoto').hidden=!photoUrl;
  $('recapText').textContent='Produit : '+$('product').value+'\nDescription : '+$('description').value+'\nQuantité : '+$('quantity').value+' kg\nPrix : '+Number($('price').value).toLocaleString('fr-FR')+' F CFA/kg\nLocalité : '+$('locality').value+'\nProducteur : '+$('producerName').value+'\nWhatsApp : '+$('phone').value;
  $('recap').hidden=false;
 }
-function finishPreview(){alert("Aperçu terminé. Aucune donnée n’a été envoyée.");backHome();$('recap').hidden=true;$('next').hidden=false;step=1;renderStep()}
+function editPreview(){$('recap').hidden=true;$('next').hidden=false;$('back').hidden=false;step=1;renderStep();$('stepHeading').textContent='Modifie ton annonce';}
+function finishPreview(){alert("Aperçu terminé. Aucune donnée n’a été envoyée.");backHome();$('recap').hidden=true;$('next').hidden=false;$('back').hidden=false;step=1;renderStep();}
 </script>
 </body>
 </html>
