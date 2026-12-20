@@ -153,6 +153,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <input id="driverName" placeholder="Exemple : Transporteur A" autocomplete="off">
 <label for="driverPhone">Numéro fictif de démonstration</label>
 <input id="driverPhone" type="tel" inputmode="tel" placeholder="Exemple : 00000000" autocomplete="off">
+<button class="btn secondary" type="button" onclick="fillTransporterExamples()">REMPLIR LES EXEMPLES POUR MOI</button>
+<p class="muted">Tu peux appuyer sur ce bouton : les six cases seront remplies automatiquement avec des données fictives.</p>
 <p id="transportError" class="err" role="alert"></p>
 <button class="btn" type="button" onclick="previewTransporter()">VOIR MON OFFRE</button>
 </div>
@@ -179,6 +181,7 @@ function speak(text){if(!('speechSynthesis'in window)){alert("La lecture audio n
 function startProducer(){$('home').hidden=true;$('other').hidden=true;$('producer').hidden=false;$('recap').hidden=true;$('next').hidden=false;$('back').hidden=false;step=1;renderStep()}
 function showOther(name){$('home').hidden=true;$('producer').hidden=true;$('buyer').hidden=true;$('transporter').hidden=true;$('other').hidden=false;$('otherTitle').textContent="Espace "+name}
 function showTransporter(){$('home').hidden=true;$('producer').hidden=true;$('buyer').hidden=true;$('other').hidden=true;$('transporter').hidden=false;$('transporterForm').hidden=false;$('transporterRecap').hidden=true;$('transportError').textContent='';}
+function fillTransporterExamples(){$("vehicle").value="Camionnette";$("capacity").value="500 kg";$("departure").value="Aniassué";$("destination").value="Abengourou";$("driverName").value="Chiaka Traoré";$("driverPhone").value="07859690";$("transportError").textContent="Les six exemples fictifs sont remplis. Appuie maintenant sur VOIR MON OFFRE.";}
 function previewTransporter(){const fields=['vehicle','capacity','departure','destination','driverName','driverPhone'];if(fields.some(id=>!$(id).value.trim())){$('transportError').textContent='Complète les six champs avec des exemples fictifs.';return}if($('driverPhone').value.replace(/\D/g,'').length<8){$('transportError').textContent='Utilise un numéro fictif de démonstration d’au moins 8 chiffres.';return}$('transportError').textContent='';$('transporterSummary').textContent='Moyen de transport : '+$('vehicle').value+'\nCapacité : '+$('capacity').value+'\nDépart : '+$('departure').value+'\nDestination : '+$('destination').value+'\nNom : '+$('driverName').value+'\nTéléphone fictif : '+$('driverPhone').value;$('transporterForm').hidden=true;$('transporterRecap').hidden=false;}
 function editTransporter(){$('transporterRecap').hidden=true;$('transporterForm').hidden=false;}
 function resetTransporter(){['vehicle','capacity','departure','destination','driverName','driverPhone'].forEach(id=>$(id).value='');$('transporterRecap').hidden=true;$('transporterForm').hidden=false;$('transportError').textContent='';}
