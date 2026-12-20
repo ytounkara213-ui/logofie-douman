@@ -29,6 +29,17 @@ input[type=file]{font-size:15px;padding:9px}
 .err{color:var(--red);font-weight:700;min-height:24px;margin-top:8px}
 .photo{display:block;max-width:100%;max-height:220px;object-fit:contain;margin:12px auto;border-radius:12px}.photo-meta{font-size:14px;color:var(--muted);overflow-wrap:anywhere;margin:8px 0}.photo-actions{margin-top:8px}
 .summary{padding:12px;background:var(--panel2);border-radius:12px;overflow-wrap:anywhere;white-space:pre-line}
+.buyer-filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.filter{background:var(--panel2);border:1px solid var(--gold);color:var(--ink);border-radius:22px;padding:9px 13px;font-weight:750}
+.filter.active{background:var(--gold);color:#17213a}
+.buyer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.product-art{height:88px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;font-size:48px}
+.product-card h3{font-size:18px;line-height:1.25;margin:9px 0 4px;color:var(--gold)}
+.product-card p{font-size:14px;margin:3px 0;color:var(--muted)}
+.product-card .product-price{font-size:16px;color:var(--ink);font-weight:800}
+.product-card button{width:100%;margin-top:8px;border:0;border-radius:10px;padding:10px;background:var(--gold);color:#17213a;font-weight:800}
+@media(max-width:360px){.buyer-grid{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 :focus-visible{outline:3px solid white;outline-offset:3px}
@@ -47,7 +58,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <p>Tu veux faire quoi aujourd’hui ?</p>
 <button class="btn secondary" type="button" onclick="speak('Bienvenue sur Logofié Douman. Choisis ton activité. Si tu produis des produits agricoles, appuie sur Producteur. Si tu veux acheter, appuie sur Acheteur. Si tu transportes des marchandises, appuie sur Transporteur.')">🔊 ÉCOUTER LES EXPLICATIONS</button>
 <button class="choice" type="button" onclick="startProducer()"><span class="emoji">🌾</span><span>PRODUCTEUR<small>Je veux proposer mes produits.</small></span></button>
-<button class="choice" type="button" onclick="showOther('Acheteur')"><span class="emoji">🛒</span><span>ACHETEUR<small>Je veux trouver des produits.</small></span></button>
+<button class="choice" type="button" onclick="showBuyer()"><span class="emoji">🛒</span><span>ACHETEUR<small>Je veux trouver des produits.</small></span></button>
 <button class="choice" type="button" onclick="showOther('Transporteur')"><span class="emoji">🚚</span><span>TRANSPORTEUR<small>Je veux proposer mes services.</small></span></button>
 </section>
 <section id="producer" hidden>
@@ -100,6 +111,30 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 </div>
 <button class="btn secondary" type="button" onclick="backHome()">RETOURNER À L’ACCUEIL</button>
 </section>
+<section id="buyer" hidden>
+<h2>Espace Acheteur</h2>
+<p>Recherche les produits proposés dans les villages et les villes.</p>
+<div class="notice"><strong>ANNONCES DE DÉMONSTRATION</strong><br>Les produits, prix, localités et vendeurs ci-dessous sont fictifs. Aucune commande ni prise de contact réelle n’est effectuée.</div>
+<label for="buyerSearch">Quel produit tu recherches ?</label>
+<input id="buyerSearch" type="search" placeholder="Exemple : igname, manioc, maïs">
+<div class="buyer-filters" aria-label="Catégories">
+<button class="filter active" type="button" data-category="Tous" onclick="filterBuyer('Tous')">TOUS</button>
+<button class="filter" type="button" data-category="Vivriers" onclick="filterBuyer('Vivriers')">VIVRIERS</button>
+<button class="filter" type="button" data-category="Fruits" onclick="filterBuyer('Fruits')">FRUITS</button>
+</div>
+<p id="buyerCount" class="muted" aria-live="polite"></p>
+<div id="buyerProducts" class="buyer-grid"></div>
+<div id="buyerDetail" class="card" hidden aria-live="polite">
+<h2 id="detailName"></h2><p id="detailDescription"></p>
+<p><strong>Prix :</strong> <span id="detailPrice"></span></p>
+<p><strong>Localité :</strong> <span id="detailPlace"></span></p>
+<p><strong>Vendeur :</strong> <span id="detailSeller"></span></p>
+<p class="muted">Coordonnées fictives pour cette démonstration. La mise en relation sera ajoutée plus tard.</p>
+<button class="btn secondary" type="button" onclick="closeBuyerDetail()">RETOUR AUX PRODUITS</button>
+</div>
+<p id="buyerEmpty" class="muted" hidden>Aucun produit ne correspond à ta recherche. Essaie un autre nom.</p>
+<button class="btn secondary" type="button" onclick="backHome()">RETOURNER À L’ACCUEIL</button>
+</section>
 <section id="other" hidden class="card">
 <h2 id="otherTitle"></h2><p>Cette partie sera raccordée après le nouvel accueil et le parcours producteur.</p>
 <button class="btn secondary" type="button" onclick="backHome()">RETOURNER À L’ACCUEIL</button>
@@ -112,8 +147,20 @@ let currentAudio="Étape 1. Parlons de ton produit. Écris le nom du produit que
 const $=id=>document.getElementById(id);
 function speak(text){if(!('speechSynthesis'in window)){alert("La lecture audio n’est pas disponible sur ce téléphone.");return}speechSynthesis.cancel();const msg=new SpeechSynthesisUtterance(text);msg.lang="fr-FR";msg.rate=.88;speechSynthesis.speak(msg)}
 function startProducer(){$('home').hidden=true;$('other').hidden=true;$('producer').hidden=false;$('recap').hidden=true;$('next').hidden=false;$('back').hidden=false;step=1;renderStep()}
-function showOther(name){$('home').hidden=true;$('producer').hidden=true;$('other').hidden=false;$('otherTitle').textContent="Espace "+name}
-function backHome(){if('speechSynthesis' in window)window.speechSynthesis.cancel();$('producer').hidden=true;$('other').hidden=true;$('home').hidden=false}
+function showOther(name){$('home').hidden=true;$('producer').hidden=true;$('buyer').hidden=true;$('other').hidden=false;$('otherTitle').textContent="Espace "+name}
+const demoProducts=[
+ {id:1,name:"Igname Kponan",category:"Vivriers",emoji:"🍠",price:500,unit:"kg",place:"Aniassué",seller:"Khadija (exemple)",description:"Igname de qualité, récolte locale. Annonce fictive de démonstration."},
+ {id:2,name:"Manioc frais",category:"Vivriers",emoji:"🌿",price:300,unit:"kg",place:"Abengourou",seller:"Mamadou (exemple)",description:"Manioc frais proposé à titre d’exemple. Annonce fictive."},
+ {id:3,name:"Bananes plantain",category:"Fruits",emoji:"🍌",price:700,unit:"régime",place:"Aniassué",seller:"Aminata (exemple)",description:"Bananes plantain mûres ou vertes. Annonce fictive."},
+ {id:4,name:"Maïs jaune",category:"Vivriers",emoji:"🌽",price:400,unit:"kg",place:"Agou",seller:"Yao (exemple)",description:"Maïs jaune sec. Annonce fictive de démonstration."}
+];
+let buyerCategory="Tous";
+function showBuyer(){$('home').hidden=true;$('producer').hidden=true;$('other').hidden=true;$('buyer').hidden=false;$('buyerSearch').value="";buyerCategory="Tous";document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.category==="Tous"));renderBuyer()}
+function filterBuyer(category){buyerCategory=category;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.category===category));renderBuyer()}
+function renderBuyer(){const term=$('buyerSearch').value.trim().toLocaleLowerCase('fr');const matches=demoProducts.filter(p=>(buyerCategory==="Tous"||p.category===buyerCategory)&&(p.name+" "+p.place).toLocaleLowerCase('fr').includes(term));$('buyerProducts').innerHTML=matches.map(p=>'<article class="product-card"><div class="product-art" aria-hidden="true">'+p.emoji+'</div><h3>'+p.name+'</h3><p class="product-price">'+p.price.toLocaleString('fr-FR')+' F CFA / '+p.unit+'</p><p>📍 '+p.place+'</p><button type="button" onclick="openBuyerDetail('+p.id+')">VOIR LE PRODUIT</button></article>').join('');$('buyerCount').textContent=matches.length+' produit(s) trouvé(s) — exemples fictifs';$('buyerEmpty').hidden=matches.length!==0}
+function openBuyerDetail(id){const p=demoProducts.find(x=>x.id===id);if(!p)return;$('detailName').textContent=p.emoji+' '+p.name;$('detailDescription').textContent=p.description;$('detailPrice').textContent=p.price.toLocaleString('fr-FR')+' F CFA / '+p.unit;$('detailPlace').textContent=p.place;$('detailSeller').textContent=p.seller;$('buyerDetail').hidden=false;$('buyerDetail').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeBuyerDetail(){$('buyerDetail').hidden=true}
+function backHome(){if('speechSynthesis' in window)window.speechSynthesis.cancel();$('producer').hidden=true;$('buyer').hidden=true;$('other').hidden=true;$('home').hidden=false}
 function renderStep(){
  for(let i=1;i<=4;i++)$('step'+i).hidden=i!==step;
  $('stepCount').textContent='ÉTAPE '+step+' SUR 4';
@@ -138,7 +185,7 @@ function validStep(){
 }
 function formatCFA(value){return Number(value||0).toLocaleString('fr-FR')+' F CFA'}
 function updateTotal(){const q=Number($('quantity').value),p=Number($('price').value);$('totalPreview').textContent=q>0&&p>0?formatCFA(q*p)+' ('+q.toLocaleString('fr-FR')+' kg × '+formatCFA(p)+'/kg)':'Renseigne la quantité et le prix pour voir le total.'}
-$('quantity').addEventListener('input',updateTotal);$('price').addEventListener('input',updateTotal);
+$('quantity').addEventListener('input',updateTotal);$('price').addEventListener('input',updateTotal);$('buyerSearch').addEventListener('input',renderBuyer);
 function nextStep(){const error=validStep();if(error){$('error').textContent=error;return}if(step<4){step++;renderStep();speak(currentAudio)}else{showRecap()}}
 function previousStep(){if(step>1){step--;renderStep()}}
 $('photo').addEventListener('change',e=>{const file=e.target.files[0];if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=file?URL.createObjectURL(file):null;$('photoPreview').hidden=!file;$('removePhoto').hidden=!file;if(file){$('photoPreview').src=photoUrl;$('photoInfo').textContent='Photo choisie : '+file.name+' — '+(file.size/1024/1024).toFixed(2)+' Mo. Elle reste sur ce téléphone.'}else{$('photoPreview').removeAttribute('src');$('photoInfo').textContent='Aucune photo sélectionnée.';$('consent').checked=false}});
