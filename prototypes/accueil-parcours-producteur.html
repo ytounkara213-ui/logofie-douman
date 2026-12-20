@@ -28,7 +28,7 @@ input[type=file]{font-size:15px;padding:9px}
 .step-title{font-size:15px;color:var(--muted);font-weight:700}
 .err{color:var(--red);font-weight:700;min-height:24px;margin-top:8px}
 .photo{display:block;max-width:100%;max-height:220px;object-fit:contain;margin:12px auto;border-radius:12px}
-.summary{padding:12px;background:var(--panel2);border-radius:12px;overflow-wrap:anywhere}
+.summary{padding:12px;background:var(--panel2);border-radius:12px;overflow-wrap:anywhere;white-space:pre-line}
 [hidden]{display:none!important}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 :focus-visible{outline:3px solid white;outline-offset:3px}
@@ -37,7 +37,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <body>
 <div class="wrap">
 <header>
-<img class="logo" src="../logo-logofie.svg" alt="Logo LOGÔFIÉ DOUMAN">
+<svg class="logo" aria-label="Logo LOGÔFIÉ DOUMAN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 667" role="img" aria-labelledby="t d"><title id="t">Lôgôfié Douman</title><desc id="d">Un panier de produits locaux, un téléphone, un repère et une route reliant le village à la ville.</desc><rect width="1000" height="667" rx="28" fill="#fff"/><path d="M28 320Q250 12 510 80T970 320V470H28Z" fill="#eaf5fb"/><path d="M35 350Q260 50 520 105T965 345" fill="none" stroke="#1b2a49" stroke-width="22"/><path d="M42 365Q280 70 525 125T950 365" fill="none" stroke="#f4c400" stroke-width="8"/><path d="M500 330Q660 220 900 300" fill="none" stroke="#1b2a49" stroke-width="34" stroke-linecap="round"/><path d="M500 330Q660 220 900 300" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="24 22"/><g fill="#1b2a49"><path d="M770 160h34v110h-34zM815 125h42v145h-42zM865 175h35v95h-35z"/></g><path d="M780 155h14v-26h14v26h12v-42h15v42h13v-18h14v18h14v115H780z" fill="#1b2a49"/><path d="M820 95c-48 0-74 38-74 78 0 54 74 124 74 124s74-70 74-124c0-40-26-78-74-78z" fill="#1b2a49" stroke="#f4c400" stroke-width="8"/><circle cx="820" cy="171" r="28" fill="#f4c400"/><g transform="translate(70 90) rotate(-8 125 160)"><rect x="0" y="0" width="230" height="330" rx="30" fill="#1b2a49"/><rect x="12" y="14" width="206" height="300" rx="22" fill="#fff"/><path d="M70 100h100l-8 65H82zM58 100h130M85 165l-8 20m91-20 8 20" fill="none" stroke="#1b2a49" stroke-width="9" stroke-linecap="round"/><circle cx="91" cy="198" r="10" fill="#1b2a49"/><circle cx="165" cy="198" r="10" fill="#1b2a49"/><path d="M48 224h130" stroke="#2e7d4f" stroke-width="8"/><text x="115" y="260" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#1b2a49">MARCHÉ</text><text x="115" y="286" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#1b2a49">DIGITAL</text></g><g transform="translate(345 265)"><path d="M0 100Q60 30 140 100L130 210H12Z" fill="#b8752b" stroke="#8a4c1e" stroke-width="10"/><path d="M-5 100H145" stroke="#8a4c1e" stroke-width="15"/><g fill="#2e7d4f"><path d="M28 70q-18-58 22-65q30 25-22 65M65 68q-8-65 35-67q23 34-35 67"/></g><g fill="#e54b3f"><circle cx="86" cy="76" r="35"/><circle cx="125" cy="88" r="28"/></g><path d="M5 110q70 40 135 0M8 140q65 38 128 0M12 170q60 35 120 0" fill="none" stroke="#f1b35e" stroke-width="9"/></g><rect x="22" y="475" width="956" height="112" rx="30" fill="#1b2a49" stroke="#f4c400" stroke-width="10"/><text x="500" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="76" font-weight="900" fill="#fff">LÔGÔFIÉ <tspan fill="#f4c400">DOUMAN</tspan></text><path d="M100 595H900" stroke="#2e7d4f" stroke-width="15"/><text x="500" y="638" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-style="italic" font-weight="bold" fill="#2e7d4f">Du village à la ville, le bon marché</text></svg>
 <h1>Du village à la ville</h1>
 <p class="muted">Le bon marché, simplement.</p>
 </header>
@@ -110,7 +110,7 @@ const $=id=>document.getElementById(id);
 function speak(text){if(!('speechSynthesis'in window)){alert("La lecture audio n’est pas disponible sur ce téléphone.");return}speechSynthesis.cancel();const msg=new SpeechSynthesisUtterance(text);msg.lang="fr-FR";msg.rate=.88;speechSynthesis.speak(msg)}
 function startProducer(){$('home').hidden=true;$('other').hidden=true;$('producer').hidden=false;$('recap').hidden=true;$('next').hidden=false;$('back').hidden=false;step=1;renderStep()}
 function showOther(name){$('home').hidden=true;$('producer').hidden=true;$('other').hidden=false;$('otherTitle').textContent="Espace "+name}
-function backHome(){speechSynthesis?.cancel?.();$('producer').hidden=true;$('other').hidden=true;$('home').hidden=false}
+function backHome(){if('speechSynthesis' in window)window.speechSynthesis.cancel();$('producer').hidden=true;$('other').hidden=true;$('home').hidden=false}
 function renderStep(){
  for(let i=1;i<=4;i++)$('step'+i).hidden=i!==step;
  $('stepCount').textContent='ÉTAPE '+step+' SUR 4';
