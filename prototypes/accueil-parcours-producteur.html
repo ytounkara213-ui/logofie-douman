@@ -27,7 +27,7 @@ input[type=file]{font-size:15px;padding:9px}
 .progress{display:flex;gap:6px;margin:18px 0}.progress span{height:8px;flex:1;border-radius:9px;background:var(--line)}.progress span.on{background:var(--gold)}
 .step-title{font-size:15px;color:var(--muted);font-weight:700}
 .err{color:var(--red);font-weight:700;min-height:24px;margin-top:8px}
-.photo{display:block;max-width:100%;max-height:220px;object-fit:contain;margin:12px auto;border-radius:12px}
+.photo{display:block;max-width:100%;max-height:220px;object-fit:contain;margin:12px auto;border-radius:12px}.photo-meta{font-size:14px;color:var(--muted);overflow-wrap:anywhere;margin:8px 0}.photo-actions{margin-top:8px}
 .summary{padding:12px;background:var(--panel2);border-radius:12px;overflow-wrap:anywhere;white-space:pre-line}
 [hidden]{display:none!important}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
@@ -67,7 +67,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
 <p class="muted">Photo acceptée : JPG, PNG ou WebP. Maximum 5 Mo.</p>
 <img id="photoPreview" class="photo" alt="Aperçu de ta photo" hidden>
-<label class="check"><input id="consent" type="checkbox"><span>J’accepte que ma photo soit préparée pour l’annonce. Je pourrai vérifier le résultat avant toute publication.</span></label>
+<p id="photoInfo" class="photo-meta" aria-live="polite">Aucune photo sélectionnée.</p>
+<button id="removePhoto" class="btn secondary photo-actions" type="button" onclick="removePhoto()" hidden>RETIRER LA PHOTO</button>
+<label class="check"><input id="consent" type="checkbox"><span>J’accepte la préparation de cette photo pour l’annonce. Pour cet aperçu, elle reste sur ce téléphone et n’est envoyée à aucun serveur.</span></label>
 </div>
 <div id="step3" hidden>
 <label for="quantity">Combien tu as ? (en kilos)</label>
@@ -91,7 +93,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <div id="recap" class="card" hidden>
 <h2>Vérifie ton annonce</h2>
 <img id="recapPhoto" class="photo" alt="Photo du produit à vérifier" hidden><div id="recapText" class="summary"></div>
-<p class="muted">Dans la vraie application, la photo sera envoyée en privé. Tu pourras comparer l’original et la version préparée. L’annonce restera en attente de vérification.</p>
+<p class="muted">APERÇU SEULEMENT : la photo reste dans cette page sur ton téléphone. Rien n’est envoyé ni publié. Dans la future application, un envoi sécurisé et une vérification avant publication devront être développés et testés.</p>
 <button class="btn secondary" type="button" onclick="editPreview()">MODIFIER MON ANNONCE</button>
 <button class="btn" type="button" onclick="finishPreview()">TERMINER L’APERÇU</button>
 </div>
@@ -135,7 +137,8 @@ function validStep(){
 }
 function nextStep(){const error=validStep();if(error){$('error').textContent=error;return}if(step<4){step++;renderStep();speak(currentAudio)}else{showRecap()}}
 function previousStep(){if(step>1){step--;renderStep()}}
-$('photo').addEventListener('change',e=>{const file=e.target.files[0];if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=file?URL.createObjectURL(file):null;$('photoPreview').hidden=!file;if(file)$('photoPreview').src=photoUrl});
+$('photo').addEventListener('change',e=>{const file=e.target.files[0];if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=file?URL.createObjectURL(file):null;$('photoPreview').hidden=!file;$('removePhoto').hidden=!file;if(file){$('photoPreview').src=photoUrl;$('photoInfo').textContent='Photo choisie : '+file.name+' — '+(file.size/1024/1024).toFixed(2)+' Mo. Elle reste sur ce téléphone.'}else{$('photoPreview').removeAttribute('src');$('photoInfo').textContent='Aucune photo sélectionnée.';$('consent').checked=false}});
+function removePhoto(){if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=null;$('photo').value='';$('photoPreview').removeAttribute('src');$('photoPreview').hidden=true;$('photoInfo').textContent='Aucune photo sélectionnée.';$('removePhoto').hidden=true;$('consent').checked=false}
 function showRecap(){
  $('step1').hidden=$('step2').hidden=$('step3').hidden=$('step4').hidden=true;$('stepCount').textContent='RÉCAPITULATIF';$('stepHeading').textContent='Vérifie les informations';$('stepHelp').textContent='Voici ce que tu as renseigné.';$('next').hidden=true;$('back').hidden=true;
  $('recapPhoto').src=photoUrl||'';$('recapPhoto').hidden=!photoUrl;
