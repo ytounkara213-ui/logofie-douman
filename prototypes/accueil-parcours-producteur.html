@@ -76,6 +76,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <input id="quantity" type="number" inputmode="numeric" min="1" placeholder="Exemple : 100">
 <label for="price">À combien tu vends le kilo ? (en F CFA)</label>
 <input id="price" type="number" inputmode="numeric" min="1" placeholder="Exemple : 500">
+<div class="summary" style="margin-top:14px" aria-live="polite"><strong>PRIX TOTAL ESTIMÉ</strong><br><span id="totalPreview">Renseigne la quantité et le prix pour voir le total.</span></div>
 </div>
 <div id="step4" hidden>
 <label for="locality">Tu es dans quel village ou quelle ville ?</label>
@@ -135,6 +136,9 @@ function validStep(){
  if(step===4&&(!$('locality').value.trim()||!$('producerName').value.trim()||$('phone').value.replace(/\D/g,'').length<8))return "Vérifie le village, ton nom et ton numéro WhatsApp.";
  return "";
 }
+function formatCFA(value){return Number(value||0).toLocaleString('fr-FR')+' F CFA'}
+function updateTotal(){const q=Number($('quantity').value),p=Number($('price').value);$('totalPreview').textContent=q>0&&p>0?formatCFA(q*p)+' ('+q.toLocaleString('fr-FR')+' kg × '+formatCFA(p)+'/kg)':'Renseigne la quantité et le prix pour voir le total.'}
+$('quantity').addEventListener('input',updateTotal);$('price').addEventListener('input',updateTotal);
 function nextStep(){const error=validStep();if(error){$('error').textContent=error;return}if(step<4){step++;renderStep();speak(currentAudio)}else{showRecap()}}
 function previousStep(){if(step>1){step--;renderStep()}}
 $('photo').addEventListener('change',e=>{const file=e.target.files[0];if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=file?URL.createObjectURL(file):null;$('photoPreview').hidden=!file;$('removePhoto').hidden=!file;if(file){$('photoPreview').src=photoUrl;$('photoInfo').textContent='Photo choisie : '+file.name+' — '+(file.size/1024/1024).toFixed(2)+' Mo. Elle reste sur ce téléphone.'}else{$('photoPreview').removeAttribute('src');$('photoInfo').textContent='Aucune photo sélectionnée.';$('consent').checked=false}});
@@ -142,7 +146,7 @@ function removePhoto(){if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=null;$
 function showRecap(){
  $('step1').hidden=$('step2').hidden=$('step3').hidden=$('step4').hidden=true;$('stepCount').textContent='RÉCAPITULATIF';$('stepHeading').textContent='Vérifie les informations';$('stepHelp').textContent='Voici ce que tu as renseigné.';$('next').hidden=true;$('back').hidden=true;
  $('recapPhoto').src=photoUrl||'';$('recapPhoto').hidden=!photoUrl;
- $('recapText').textContent='Produit : '+$('product').value+'\nDescription : '+$('description').value+'\nQuantité : '+$('quantity').value+' kg\nPrix : '+Number($('price').value).toLocaleString('fr-FR')+' F CFA/kg\nLocalité : '+$('locality').value+'\nProducteur : '+$('producerName').value+'\nWhatsApp : '+$('phone').value;
+ $('recapText').textContent='Produit : '+$('product').value+'\nDescription : '+$('description').value+'\nQuantité : '+$('quantity').value+' kg\nPrix : '+Number($('price').value).toLocaleString('fr-FR')+' F CFA/kg\nPrix total estimé : '+formatCFA(Number($('quantity').value)*Number($('price').value))+'\nLocalité : '+$('locality').value+'\nProducteur : '+$('producerName').value+'\nWhatsApp : '+$('phone').value;
  $('recap').hidden=false;
 }
 function editPreview(){$('recap').hidden=true;$('next').hidden=false;$('back').hidden=false;step=1;renderStep();$('stepHeading').textContent='Modifie ton annonce';}
