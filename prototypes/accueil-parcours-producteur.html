@@ -59,7 +59,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <button class="btn secondary" type="button" onclick="speak('Bienvenue sur Logofié Douman. Choisis ton activité. Si tu produis des produits agricoles, appuie sur Producteur. Si tu veux acheter, appuie sur Acheteur. Si tu transportes des marchandises, appuie sur Transporteur.')">🔊 ÉCOUTER LES EXPLICATIONS</button>
 <button class="choice" type="button" onclick="startProducer()"><span class="emoji">🌾</span><span>PRODUCTEUR<small>Je veux proposer mes produits.</small></span></button>
 <button class="choice" type="button" onclick="showBuyer()"><span class="emoji">🛒</span><span>ACHETEUR<small>Je veux trouver des produits.</small></span></button>
-<button class="choice" type="button" onclick="showOther('Transporteur')"><span class="emoji">🚚</span><span>TRANSPORTEUR<small>Je veux proposer mes services.</small></span></button>
+<button class="choice" type="button" onclick="showTransporter()"><span class="emoji">🚚</span><span>TRANSPORTEUR<small>Je veux proposer mes services.</small></span></button>
 </section>
 <section id="producer" hidden>
 <div class="progress" aria-label="Progression"><span></span><span></span><span></span><span></span></div>
@@ -136,6 +136,35 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <p id="buyerEmpty" class="muted" hidden>Aucun produit ne correspond à ta recherche. Essaie un autre nom.</p>
 <button class="btn secondary" type="button" onclick="backHome()">RETOURNER À L’ACCUEIL</button>
 </section>
+<section id="transporter" hidden>
+<h2>Espace Transporteur</h2>
+<p>Présente ton service pour aider à transporter les produits entre les villages et les villes.</p>
+<div class="notice"><strong>APERÇU DE DÉMONSTRATION</strong><br>Ce formulaire reste sur ce téléphone. N’inscris pas de vraies coordonnées : utilise des exemples fictifs. Rien n’est envoyé ni publié.</div>
+<div id="transporterForm" class="card">
+<label for="vehicle">Quel moyen de transport utilises-tu ?</label>
+<select id="vehicle"><option value="">Choisis un moyen de transport</option><option>Tricycle</option><option>Camionnette</option><option>Camion</option><option>Moto</option><option>Autre</option></select>
+<label for="capacity">Quelle quantité peux-tu transporter ?</label>
+<input id="capacity" placeholder="Exemple : 500 kg" autocomplete="off">
+<label for="departure">Où peux-tu prendre les produits ?</label>
+<input id="departure" placeholder="Exemple : Aniassué" autocomplete="off">
+<label for="destination">Jusqu’où peux-tu livrer ?</label>
+<input id="destination" placeholder="Exemple : Abengourou" autocomplete="off">
+<label for="driverName">Nom de démonstration</label>
+<input id="driverName" placeholder="Exemple : Transporteur A" autocomplete="off">
+<label for="driverPhone">Numéro fictif de démonstration</label>
+<input id="driverPhone" type="tel" inputmode="tel" placeholder="Exemple : 00000000" autocomplete="off">
+<p id="transportError" class="err" role="alert"></p>
+<button class="btn" type="button" onclick="previewTransporter()">VOIR MON OFFRE</button>
+</div>
+<div id="transporterRecap" class="card" hidden>
+<h2>Vérifie ton offre de transport</h2>
+<div id="transporterSummary" class="summary"></div>
+<p class="muted">Aperçu fictif uniquement. Aucune offre n’est enregistrée, envoyée ou publiée.</p>
+<button class="btn secondary" type="button" onclick="editTransporter()">MODIFIER MON OFFRE</button>
+<button class="btn" type="button" onclick="resetTransporter()">TERMINER L’APERÇU</button>
+</div>
+<button class="btn secondary" type="button" onclick="backHome()">RETOURNER À L’ACCUEIL</button>
+</section>
 <section id="other" hidden class="card">
 <h2 id="otherTitle"></h2><p>Cette partie sera raccordée après le nouvel accueil et le parcours producteur.</p>
 <button class="btn secondary" type="button" onclick="backHome()">RETOURNER À L’ACCUEIL</button>
@@ -148,7 +177,11 @@ let currentAudio="Étape 1. Parlons de ton produit. Écris le nom du produit que
 const $=id=>document.getElementById(id);
 function speak(text){if(!('speechSynthesis'in window)){alert("La lecture audio n’est pas disponible sur ce téléphone.");return}speechSynthesis.cancel();const msg=new SpeechSynthesisUtterance(text);msg.lang="fr-FR";msg.rate=.88;speechSynthesis.speak(msg)}
 function startProducer(){$('home').hidden=true;$('other').hidden=true;$('producer').hidden=false;$('recap').hidden=true;$('next').hidden=false;$('back').hidden=false;step=1;renderStep()}
-function showOther(name){$('home').hidden=true;$('producer').hidden=true;$('buyer').hidden=true;$('other').hidden=false;$('otherTitle').textContent="Espace "+name}
+function showOther(name){$('home').hidden=true;$('producer').hidden=true;$('buyer').hidden=true;$('transporter').hidden=true;$('other').hidden=false;$('otherTitle').textContent="Espace "+name}
+function showTransporter(){$('home').hidden=true;$('producer').hidden=true;$('buyer').hidden=true;$('other').hidden=true;$('transporter').hidden=false;$('transporterForm').hidden=false;$('transporterRecap').hidden=true;$('transportError').textContent='';}
+function previewTransporter(){const fields=['vehicle','capacity','departure','destination','driverName','driverPhone'];if(fields.some(id=>!$(id).value.trim())){$('transportError').textContent='Complète les six champs avec des exemples fictifs.';return}if($('driverPhone').value.replace(/\D/g,'').length<8){$('transportError').textContent='Utilise un numéro fictif de démonstration d’au moins 8 chiffres.';return}$('transportError').textContent='';$('transporterSummary').textContent='Moyen de transport : '+$('vehicle').value+'\nCapacité : '+$('capacity').value+'\nDépart : '+$('departure').value+'\nDestination : '+$('destination').value+'\nNom : '+$('driverName').value+'\nTéléphone fictif : '+$('driverPhone').value;$('transporterForm').hidden=true;$('transporterRecap').hidden=false;}
+function editTransporter(){$('transporterRecap').hidden=true;$('transporterForm').hidden=false;}
+function resetTransporter(){['vehicle','capacity','departure','destination','driverName','driverPhone'].forEach(id=>$(id).value='');$('transporterRecap').hidden=true;$('transporterForm').hidden=false;$('transportError').textContent='';}
 const demoProducts=[
  {id:1,name:"Igname Kponan",category:"Vivriers",emoji:"🍠",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Yam_tuber_in_Illorin,_Kwara_state.jpg?width=900",price:500,unit:"kg",place:"Aniassué",seller:"Khadija (exemple)",description:"Igname de qualité, récolte locale. Annonce fictive de démonstration."},
  {id:2,name:"Manioc frais",category:"Vivriers",emoji:"🌿",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Cassava_tuber.jpg?width=900",price:300,unit:"kg",place:"Abengourou",seller:"Mamadou (exemple)",description:"Manioc frais proposé à titre d’exemple. Annonce fictive."},
@@ -161,7 +194,7 @@ function filterBuyer(category){buyerCategory=category;document.querySelectorAll(
 function renderBuyer(){$('buyerDetail').hidden=true;const term=$('buyerSearch').value.trim().toLocaleLowerCase('fr');const matches=demoProducts.filter(p=>(buyerCategory==="Tous"||p.category===buyerCategory)&&(p.name+" "+p.place).toLocaleLowerCase('fr').includes(term));$('buyerProducts').innerHTML=matches.map(p=>'<article class="product-card"><div class="product-art"><img src="'+p.image+'" alt="Photo illustrative : '+p.name+'" loading="lazy" onerror="this.hidden=true;this.parentElement.textContent=\'Photo indisponible\'"></div><h3>'+p.name+'</h3><p class="product-price">'+p.price.toLocaleString('fr-FR')+' F CFA / '+p.unit+'</p><p>📍 '+p.place+'</p><button type="button" onclick="openBuyerDetail('+p.id+')">VOIR LE PRODUIT</button></article>').join('');$('buyerCount').textContent=matches.length+' produit(s) trouvé(s) — exemples fictifs';$('buyerEmpty').hidden=matches.length!==0}
 function openBuyerDetail(id){const p=demoProducts.find(x=>x.id===id);if(!p)return;$('detailImage').src=p.image;$('detailImage').alt="Photo illustrative : "+p.name;$('detailImage').hidden=false;$('detailName').textContent=p.emoji+' '+p.name;$('detailDescription').textContent=p.description;$('detailPrice').textContent=p.price.toLocaleString('fr-FR')+' F CFA / '+p.unit;$('detailPlace').textContent=p.place;$('detailSeller').textContent=p.seller;$('buyerDetail').hidden=false;$('buyerDetail').scrollIntoView({behavior:'smooth',block:'start'})}
 function closeBuyerDetail(){$('buyerDetail').hidden=true}
-function backHome(){if('speechSynthesis' in window)window.speechSynthesis.cancel();$('producer').hidden=true;$('buyer').hidden=true;$('other').hidden=true;$('home').hidden=false}
+function backHome(){if('speechSynthesis' in window)window.speechSynthesis.cancel();$('producer').hidden=true;$('buyer').hidden=true;$('transporter').hidden=true;$('other').hidden=true;$('home').hidden=false}
 function renderStep(){
  for(let i=1;i<=4;i++)$('step'+i).hidden=i!==step;
  $('stepCount').textContent='ÉTAPE '+step+' SUR 4';
