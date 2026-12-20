@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b36">
+<title>LOGÔFIÉ DOUMAN — aperçu du nouvel accueil</title>
+<style>
+:root{color-scheme:dark;--bg:#101b36;--panel:#182746;--panel2:#203353;--gold:#f4d35e;--ink:#fff8df;--muted:#d2d9e7;--line:#52617c;--green:#2e7d4f;--red:#ffb4ab}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:620px;margin:auto;padding:18px 16px 40px}
+header{text-align:center;padding:18px 0 22px;border-bottom:2px solid var(--gold)}
+.logo{width:min(100%,320px);height:auto}h1,h2{line-height:1.2}h1{font-size:28px;margin:12px 0 4px;color:var(--gold)}h2{font-size:24px;margin:8px 0 12px;color:var(--gold)}
+p{margin:8px 0}.muted{color:var(--muted);font-size:16px}
+.notice{background:#352f20;border:1px solid var(--gold);border-radius:14px;padding:12px;margin:16px 0;font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.choice{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--panel);color:var(--ink);border:2px solid var(--gold);border-radius:16px;padding:16px;margin:12px 0;min-height:82px;font-size:20px;font-weight:750}
+.choice .emoji{font-size:32px}.choice small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+button{font:inherit;cursor:pointer}.btn{display:block;width:100%;border:0;border-radius:13px;padding:14px 18px;min-height:54px;margin-top:12px;background:var(--gold);color:#17213a;font-weight:800;font-size:18px}
+.btn.secondary{background:transparent;border:2px solid var(--gold);color:var(--gold)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input,textarea{width:100%;background:#fff;color:#17213a;border:2px solid var(--gold);border-radius:11px;padding:13px;font:18px system-ui;min-height:52px}
+textarea{min-height:90px;resize:vertical}
+input[type=file]{font-size:15px;padding:9px}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:16px;font-weight:500}.check input{width:24px;min-height:24px;height:24px;flex:none;margin:3px 0 0}
+.progress{display:flex;gap:6px;margin:18px 0}.progress span{height:8px;flex:1;border-radius:9px;background:var(--line)}.progress span.on{background:var(--gold)}
+.step-title{font-size:15px;color:var(--muted);font-weight:700}
+.err{color:var(--red);font-weight:700;min-height:24px;margin-top:8px}
+.photo{display:block;max-width:100%;max-height:220px;object-fit:contain;margin:12px auto;border-radius:12px}
+.summary{padding:12px;background:var(--panel2);border-radius:12px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="../logo-logofie.svg" alt="Logo LOGÔFIÉ DOUMAN">
+<h1>Du village à la ville</h1>
+<p class="muted">Le bon marché, simplement.</p>
+</header>
+<div class="notice"><strong>APERÇU DE TRAVAIL</strong><br>Cette page sert à tester les écrans. Elle n’envoie aucune photo, inscription ou annonce au serveur.</div>
+<section id="home">
+<h2>Bienvenue !</h2>
+<p>Tu veux faire quoi aujourd’hui ?</p>
+<button class="btn secondary" type="button" onclick="speak('Bienvenue sur Logofié Douman. Choisis ton activité. Si tu produis des produits agricoles, appuie sur Producteur. Si tu veux acheter, appuie sur Acheteur. Si tu transportes des marchandises, appuie sur Transporteur.')">🔊 ÉCOUTER LES EXPLICATIONS</button>
+<button class="choice" type="button" onclick="startProducer()"><span class="emoji">🌾</span><span>PRODUCTEUR<small>Je veux proposer mes produits.</small></span></button>
+<button class="choice" type="button" onclick="showOther('Acheteur')"><span class="emoji">🛒</span><span>ACHETEUR<small>Je veux trouver des produits.</small></span></button>
+<button class="choice" type="button" onclick="showOther('Transporteur')"><span class="emoji">🚚</span><span>TRANSPORTEUR<small>Je veux proposer mes services.</small></span></button>
+</section>
+<section id="producer" hidden>
+<div class="progress" aria-label="Progression"><span></span><span></span><span></span><span></span></div>
+<div class="step-title" id="stepCount">ÉTAPE 1 SUR 4</div>
+<h2 id="stepHeading">Parlons de ton produit</h2>
+<p class="muted" id="stepHelp">On va avancer doucement, une chose à la fois.</p>
+<div class="card">
+<div id="step1">
+<label for="product">Quel produit tu veux vendre ?</label>
+<input id="product" placeholder="Exemple : igname, manioc, maïs" autocomplete="off">
+<label for="description">Dis-nous un peu comment est ton produit.</label>
+<textarea id="description" placeholder="Exemple : igname Kponan, bonne qualité"></textarea>
+</div>
+<div id="step2" hidden>
+<label for="photo">Ajoute une photo de ton produit.</label>
+<input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+<p class="muted">Photo acceptée : JPG, PNG ou WebP. Maximum 5 Mo.</p>
+<img id="photoPreview" class="photo" alt="Aperçu de ta photo" hidden>
+<label class="check"><input id="consent" type="checkbox"><span>J’accepte que ma photo soit préparée pour l’annonce. Je pourrai vérifier le résultat avant toute publication.</span></label>
+</div>
+<div id="step3" hidden>
+<label for="quantity">Combien tu as ? (en kilos)</label>
+<input id="quantity" type="number" inputmode="numeric" min="1" placeholder="Exemple : 100">
+<label for="price">À combien tu vends le kilo ? (en F CFA)</label>
+<input id="price" type="number" inputmode="numeric" min="1" placeholder="Exemple : 500">
+</div>
+<div id="step4" hidden>
+<label for="locality">Tu es dans quel village ou quelle ville ?</label>
+<input id="locality" value="Aniassué">
+<label for="producerName">Comment tu t’appelles ?</label>
+<input id="producerName" autocomplete="name">
+<label for="phone">Quel est ton numéro WhatsApp ?</label>
+<input id="phone" type="tel" inputmode="tel" placeholder="+225 …" autocomplete="tel">
+</div>
+<div id="error" class="err" role="alert"></div>
+<button class="btn" id="next" type="button" onclick="nextStep()">CONTINUER</button>
+<button class="btn secondary" id="back" type="button" onclick="previousStep()">RETOUR</button>
+<button class="btn secondary" type="button" onclick="speak(currentAudio)">🔊 ÉCOUTER CETTE ÉTAPE</button>
+</div>
+<div id="recap" class="card" hidden>
+<h2>Vérifie ton annonce</h2>
+<div id="recapText" class="summary"></div>
+<p class="muted">Dans la vraie application, la photo sera envoyée en privé. Tu pourras comparer l’original et la version préparée. L’annonce restera en attente de vérification.</p>
+<button class="btn" type="button" onclick="finishPreview()">J’AI COMPRIS</button>
+</div>
+<button class="btn secondary" type="button" onclick="backHome()">RETOURNER À L’ACCUEIL</button>
+</section>
+<section id="other" hidden class="card">
+<h2 id="otherTitle"></h2><p>Cette partie sera raccordée après le nouvel accueil et le parcours producteur.</p>
+<button class="btn secondary" type="button" onclick="backHome()">RETOURNER À L’ACCUEIL</button>
+</section>
+<footer>LOGÔFIÉ DOUMAN · Version d’essai non connectée</footer>
+</div>
+<script>
+let step=1,photoUrl=null;
+let currentAudio="Étape 1. Parlons de ton produit. Écris le nom du produit que tu veux vendre et dis-nous un peu comment il est.";
+const $=id=>document.getElementById(id);
+function speak(text){if(!('speechSynthesis'in window)){alert("La lecture audio n’est pas disponible sur ce téléphone.");return}speechSynthesis.cancel();const msg=new SpeechSynthesisUtterance(text);msg.lang="fr-FR";msg.rate=.88;speechSynthesis.speak(msg)}
+function startProducer(){$('home').hidden=true;$('other').hidden=true;$('producer').hidden=false;step=1;renderStep()}
+function showOther(name){$('home').hidden=true;$('producer').hidden=true;$('other').hidden=false;$('otherTitle').textContent="Espace "+name}
+function backHome(){speechSynthesis?.cancel?.();$('producer').hidden=true;$('other').hidden=true;$('home').hidden=false}
+function renderStep(){
+ for(let i=1;i<=4;i++)$('step'+i).hidden=i!==step;
+ $('stepCount').textContent='ÉTAPE '+step+' SUR 4';
+ $('stepHeading').textContent=['','Parlons de ton produit','Ajoute une photo','Combien tu veux vendre ?','Comment te joindre ?'][step];
+ const audio=[
+ '',
+ 'Étape 1. Quel produit tu veux vendre ? Écris son nom. Ensuite, dis-nous un peu comment est ton produit.',
+ 'Étape 2. Ajoute une photo de ton produit. Coche la case pour autoriser la préparation de la photo. Tu pourras vérifier le résultat avant publication.',
+ 'Étape 3. Dis-nous combien de kilos tu as et combien tu demandes pour un kilo. Les prix sont en francs CFA.',
+ 'Étape 4. Écris ton village, ton nom et ton numéro WhatsApp. Ton numéro ne sera pas affiché publiquement.'
+ ];
+ currentAudio=audio[step];$('stepHelp').textContent=['','Écris le nom du produit et quelques mots pour le décrire.','Choisis une photo dans ton téléphone.','Écris la quantité et le prix en francs CFA.','Ces informations servent à te contacter pour vérifier ton annonce.'][step];
+ document.querySelectorAll('.progress span').forEach((el,i)=>el.classList.toggle('on',i<step));
+ $('back').hidden=step===1;$('next').textContent=step===4?'VOIR MON ANNONCE':'CONTINUER';$('error').textContent='';
+}
+function validStep(){
+ if(step===1&&(!$('product').value.trim()||!$('description').value.trim()))return "Écris le nom du produit et une petite description.";
+ if(step===2){const f=$('photo').files[0];if(!f)return "Choisis une photo de ton produit.";if(!['image/jpeg','image/png','image/webp'].includes(f.type))return "Choisis une photo JPG, PNG ou WebP.";if(f.size>5*1024*1024)return "La photo doit faire 5 Mo maximum.";if(!$('consent').checked)return "Coche la case si tu acceptes la préparation de la photo."}
+ if(step===3&&(!(Number($('quantity').value)>0)||!(Number($('price').value)>0)))return "Écris une quantité et un prix supérieurs à zéro.";
+ if(step===4&&(!$('locality').value.trim()||!$('producerName').value.trim()||$('phone').value.replace(/\D/g,'').length<8))return "Vérifie le village, ton nom et ton numéro WhatsApp.";
+ return "";
+}
+function nextStep(){const error=validStep();if(error){$('error').textContent=error;return}if(step<4){step++;renderStep();speak(currentAudio)}else{showRecap()}}
+function previousStep(){if(step>1){step--;renderStep()}}
+$('photo').addEventListener('change',e=>{const file=e.target.files[0];if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=file?URL.createObjectURL(file):null;$('photoPreview').hidden=!file;if(file)$('photoPreview').src=photoUrl});
+function showRecap(){
+ $('step1').hidden=$('step2').hidden=$('step3').hidden=$('step4').hidden=true;$('stepCount').textContent='RÉCAPITULATIF';$('stepHeading').textContent='Vérifie les informations';$('stepHelp').textContent='Voici ce que tu as renseigné.';$('next').hidden=true;$('back').hidden=true;
+ $('recapText').textContent='Produit : '+$('product').value+'\nDescription : '+$('description').value+'\nQuantité : '+$('quantity').value+' kg\nPrix : '+Number($('price').value).toLocaleString('fr-FR')+' F CFA/kg\nLocalité : '+$('locality').value+'\nProducteur : '+$('producerName').value+'\nWhatsApp : '+$('phone').value;
+ $('recap').hidden=false;
+}
+function finishPreview(){alert("Aperçu terminé. Aucune donnée n’a été envoyée.");backHome();$('recap').hidden=true;$('next').hidden=false;step=1;renderStep()}
+</script>
+</body>
+</html>
