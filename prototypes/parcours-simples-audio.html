@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b36">
+<title>LOGÔFIÉ DOUMAN — parcours faciles</title>
+<style>
+:root{color-scheme:dark;--bg:#101b36;--panel:#1b2b4b;--panel2:#263b60;--gold:#f4d35e;--ink:#fff8df;--muted:#d7deeb;--line:#667895}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,sans-serif}
+main{max-width:650px;margin:auto;padding:16px}header{text-align:center;padding:12px 4px 20px;border-bottom:2px solid var(--gold)}
+h1,h2{color:var(--gold);line-height:1.2}h1{font-size:27px;margin:8px}h2{font-size:23px}.muted{color:var(--muted);font-size:16px}
+.notice,.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.notice{border-color:var(--gold);font-size:15px}
+button,input,select{font:inherit}button{cursor:pointer}
+.choice,.action,.tile{width:100%;min-height:84px;border:2px solid var(--gold);border-radius:17px;background:var(--panel);color:var(--ink);padding:14px;margin:9px 0;text-align:left;display:flex;align-items:center;gap:14px;font-weight:800}
+.emoji{font-size:38px;flex:none}.choice small,.tile small{display:block;color:var(--muted);font-size:14px;font-weight:500}
+.action{background:var(--gold);color:#17213a;justify-content:center;text-align:center;min-height:58px}
+.action.secondary{background:transparent;color:var(--gold)}
+.tile{min-height:75px;background:var(--panel2)}
+input,select{width:100%;padding:14px;border:2px solid var(--gold);border-radius:12px;background:#fff;color:#17213a;min-height:54px;margin:7px 0 14px}
+label{font-weight:700;display:block;margin-top:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row button{justify-content:center;text-align:center;flex-direction:column}
+[hidden]{display:none!important}.status{min-height:24px;color:var(--gold);font-size:15px}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin:24px 0}
+</style>
+</head>
+<body><main>
+<header>
+<div aria-hidden="true" style="font-size:48px">🌾 🛒 🚚</div>
+<h1>LOGÔFIÉ DOUMAN</h1>
+<p class="muted">Du village à la ville, le bon marché.</p>
+<p class="muted">Une étape à la fois. Tu peux écouter les explications.</p>
+</header>
+<div class="notice"><strong>APERÇU DE TEST — rien n'est envoyé.</strong><br>Les informations restent dans cette page. N'utilise pas de vrais numéros ni de données personnelles.</div>
+<section id="home">
+<h2>Que veux-tu faire ?</h2>
+<button class="action secondary" onclick="say('Bienvenue. Choisis une image pour continuer. Tu peux écouter les explications à chaque étape.')">🔊 ÉCOUTER</button>
+<button class="choice" onclick="openFlow('producer')"><span class="emoji">🌾</span><span>Je veux vendre mes produits<small>Producteur ou productrice</small></span></button>
+<button class="choice" onclick="openFlow('buyer')"><span class="emoji">🛒</span><span>Je veux acheter<small>Trouver un produit</small></span></button>
+<button class="choice" onclick="openFlow('transport')"><span class="emoji">🚚</span><span>Je veux transporter<small>Proposer un transport</small></span></button>
+</section>
+<section id="producer" hidden>
+<h2>🌾 Vendre un produit</h2>
+<p class="muted">Choisis l'image de ton produit. Tu n'as pas besoin d'écrire son nom dans cette démonstration.</p>
+<button class="action secondary" onclick="say('Choisis le produit que tu veux vendre. Appuie sur son image.')">🔊 ÉCOUTER L'EXPLICATION</button>
+<div class="row">
+<button class="tile" onclick="choose('Igname','🍠')"><span class="emoji">🍠</span>Igname</button>
+<button class="tile" onclick="choose('Manioc','🥔')"><span class="emoji">🥔</span>Manioc</button>
+<button class="tile" onclick="choose('Maïs','🌽')"><span class="emoji">🌽</span>Maïs</button>
+<button class="tile" onclick="choose('Riz','🍚')"><span class="emoji">🍚</span>Riz</button>
+<button class="tile" onclick="choose('Banane plantain','🍌')"><span class="emoji">🍌</span>Banane</button>
+<button class="tile" onclick="choose('Autre produit','🧺')"><span class="emoji">🧺</span>Autre</button>
+</div>
+<div class="panel">
+<p id="productChosen">Aucun produit choisi.</p>
+<label for="qty">Quantité (kg) — exemple de test</label><input id="qty" type="number" min="1" inputmode="numeric" placeholder="Ex. 50">
+<label for="price">Prix total (F CFA) — exemple de test</label><input id="price" type="number" min="1" inputmode="numeric" placeholder="Ex. 15000">
+<label for="place">Village ou ville — exemple fictif</label><input id="place" placeholder="Ex. Aniassué">
+<button class="action" onclick="producerRecap()">🔊 ÉCOUTER ET VÉRIFIER</button>
+<div id="producerResult" class="status" aria-live="polite"></div>
+</div>
+</section>
+<section id="buyer" hidden>
+<h2>🛒 Trouver un produit</h2>
+<p class="muted">Appuie sur un produit pour entendre son nom et son prix de démonstration.</p>
+<button class="action secondary" onclick="say('Choisis le produit que tu recherches. Appuie sur son image pour écouter son prix.')">🔊 ÉCOUTER L'EXPLICATION</button>
+<div class="row">
+<button class="tile" onclick="say('Igname. Prix de démonstration : 500 francs CFA le kilo.')"><span class="emoji">🍠</span>Igname<small>500 F CFA / kg</small></button>
+<button class="tile" onclick="say('Manioc. Prix de démonstration : 300 francs CFA le kilo.')"><span class="emoji">🥔</span>Manioc<small>300 F CFA / kg</small></button>
+<button class="tile" onclick="say('Maïs. Prix de démonstration : 400 francs CFA le kilo.')"><span class="emoji">🌽</span>Maïs<small>400 F CFA / kg</small></button>
+<button class="tile" onclick="say('Banane plantain. Prix de démonstration : 600 francs CFA le kilo.')"><span class="emoji">🍌</span>Banane<small>600 F CFA / kg</small></button>
+</div>
+<p class="notice">Produits et prix fictifs. Aucun vendeur réel et aucune commande ne sont disponibles dans cet aperçu.</p>
+</section>
+<section id="transport" hidden>
+<h2>🚚 Proposer un transport</h2>
+<p class="muted">Choisis le véhicule avec une image.</p>
+<button class="action secondary" onclick="say('Choisis le véhicule que tu utilises pour transporter les produits.')">🔊 ÉCOUTER L'EXPLICATION</button>
+<div class="row">
+<button class="tile" onclick="vehicle('Moto','🏍️')"><span class="emoji">🏍️</span>Moto</button>
+<button class="tile" onclick="vehicle('Tricycle','🛺')"><span class="emoji">🛺</span>Tricycle</button>
+<button class="tile" onclick="vehicle('Camionnette','🚐')"><span class="emoji">🚐</span>Camionnette</button>
+<button class="tile" onclick="vehicle('Camion','🚚')"><span class="emoji">🚚</span>Camion</button>
+</div>
+<div class="panel">
+<p id="vehicleChosen">Aucun véhicule choisi.</p>
+<label for="from">Départ — exemple fictif</label><input id="from" placeholder="Ex. Aniassué">
+<label for="to">Destination — exemple fictif</label><input id="to" placeholder="Ex. Abengourou">
+<button class="action" onclick="transportRecap()">🔊 ÉCOUTER ET VÉRIFIER</button>
+<div id="transportResult" class="status" aria-live="polite"></div>
+</div>
+</section>
+<div id="language" class="notice">
+<strong>Langues</strong><br>Français : explications audio simples disponibles si ton téléphone les prend en charge.<br>Dioula ivoirien : prévu, mais les enregistrements doivent encore être préparés et validés par des locuteurs. Aucun faux audio dioula n'est utilisé.
+</div>
+<button class="action secondary" onclick="home()">⌂ ACCUEIL</button>
+<footer>Prototype local de démonstration • Aucun envoi • Aucun compte • Aucune publication</footer>
+</main>
+<script>
+let product='',vehicleName='';
+function say(text){
+  const status=document.querySelector('.status');
+  if(!('speechSynthesis' in window)){if(status)status.textContent='La lecture audio n’est pas disponible sur ce navigateur.';return;}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=.88;
+  u.onerror=()=>{if(status)status.textContent='Lecture audio indisponible. Tu peux continuer avec les images.'};
+  window.speechSynthesis.speak(u);
+}
+function hideAll(){['home','producer','buyer','transport'].forEach(id=>document.getElementById(id).hidden=true)}
+function openFlow(id){hideAll();document.getElementById(id).hidden=false;const prompts={producer:'Tu veux vendre un produit. Choisis son image.',buyer:'Tu veux acheter. Choisis le produit que tu cherches.',transport:'Tu proposes un transport. Choisis ton véhicule.'};say(prompts[id])}
+function home(){window.speechSynthesis?.cancel();hideAll();document.getElementById('home').hidden=false}
+function choose(name,emoji){product=name;document.getElementById('productChosen').textContent=emoji+' '+name+' choisi';say(name+' choisi. Tu peux maintenant indiquer la quantité, le prix total et le village.')}
+function vehicle(name,emoji){vehicleName=name;document.getElementById('vehicleChosen').textContent=emoji+' '+name+' choisi';say(name+' choisi. Indique le départ et la destination.')}
+function producerRecap(){
+ const qty=document.getElementById('qty').value,price=document.getElementById('price').value,place=document.getElementById('place').value.trim();
+ if(!product||!qty||!price||!place){document.getElementById('producerResult').textContent='Il manque une information. Écoute les explications et complète les champs.';say('Il manque une information. Vérifie le produit, la quantité, le prix et le village.');return}
+ const msg='Récapitulatif de démonstration. Produit : '+product+'. Quantité : '+qty+' kilos. Prix total : '+price+' francs CFA. Localité : '+place+'. Rien ne sera envoyé.';
+ document.getElementById('producerResult').textContent=msg;say(msg);
+}
+function transportRecap(){
+ const from=document.getElementById('from').value.trim(),to=document.getElementById('to').value.trim();
+ if(!vehicleName||!from||!to){document.getElementById('transportResult').textContent='Il manque une information. Vérifie le véhicule, le départ et la destination.';say('Il manque une information. Vérifie le véhicule, le départ et la destination.');return}
+ const msg='Récapitulatif de démonstration. Véhicule : '+vehicleName+'. Départ : '+from+'. Destination : '+to+'. Rien ne sera envoyé.';
+ document.getElementById('transportResult').textContent=msg;say(msg);
+}
+</script>
+</body></html>
