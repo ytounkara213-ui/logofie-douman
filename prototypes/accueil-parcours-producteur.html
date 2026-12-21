@@ -16,6 +16,8 @@ p{margin:8px 0}.muted{color:var(--muted);font-size:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
 .choice{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--panel);color:var(--ink);border:2px solid var(--gold);border-radius:16px;padding:16px;margin:12px 0;min-height:82px;font-size:20px;font-weight:750}
 .choice .emoji{font-size:32px}.choice small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+.quick-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.quick-choice{min-height:66px;border:1px solid var(--gold);border-radius:12px;background:var(--panel2);color:var(--ink);font-weight:750;padding:10px}.quick-choice span{display:block;font-size:25px}.quick-choice:focus-visible{outline:3px solid white;outline-offset:3px}
+.voice-help{margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
 button{font:inherit;cursor:pointer}.btn{display:block;width:100%;border:0;border-radius:13px;padding:14px 18px;min-height:54px;margin-top:12px;background:var(--gold);color:#17213a;font-weight:800;font-size:18px}
 .btn.secondary{background:transparent;border:2px solid var(--gold);color:var(--gold)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
@@ -69,7 +71,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <div class="card">
 <div id="step1">
 <label for="product">Quel produit tu veux vendre ?</label>
-<input id="product" placeholder="Exemple : igname, manioc, maïs" autocomplete="off">
+<div class="quick-choices" aria-label="Choix rapides de produits">
+<button class="quick-choice" type="button" onclick="chooseProducerProduct('Igname')"><span>🍠</span>Igname</button>
+<button class="quick-choice" type="button" onclick="chooseProducerProduct('Manioc')"><span>🌿</span>Manioc</button>
+<button class="quick-choice" type="button" onclick="chooseProducerProduct('Maïs')"><span>🌽</span>Maïs</button>
+<button class="quick-choice" type="button" onclick="chooseProducerProduct('Banane plantain')"><span>🍌</span>Banane plantain</button>
+</div>
+<input id="product" placeholder="Ou écris le nom du produit" autocomplete="off">
 <label for="description">Dis-nous un peu comment est ton produit.</label>
 <textarea id="description" placeholder="Exemple : igname Kponan, bonne qualité"></textarea>
 </div>
@@ -117,6 +125,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <div class="notice"><strong>ANNONCES DE DÉMONSTRATION</strong><br>Les produits, prix, localités et vendeurs ci-dessous sont fictifs. Aucune commande ni prise de contact réelle n’est effectuée.</div>
 <label for="buyerSearch">Quel produit tu recherches ?</label>
 <input id="buyerSearch" type="search" placeholder="Exemple : igname, manioc, maïs">
+<div class="voice-help"><button class="btn secondary" type="button" onclick="speakBuyerGuide()">🔊 ÉCOUTER COMMENT CHERCHER</button></div>
 <div class="buyer-filters" aria-label="Catégories">
 <button class="filter active" type="button" data-category="Tous" onclick="filterBuyer('Tous')">TOUS</button>
 <button class="filter" type="button" data-category="Vivriers" onclick="filterBuyer('Vivriers')">VIVRIERS</button>
@@ -126,7 +135,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <div id="buyerProducts" class="buyer-grid"></div>
 <div id="buyerDetail" class="card" hidden aria-live="polite">
 <img id="detailImage" class="buyer-detail-image" alt="" hidden>
-<h2 id="detailName"></h2><p id="detailDescription"></p>
+<h2 id="detailName"></h2><button class="btn secondary" type="button" onclick="speakBuyerProduct(buyerSelectedProductId)">🔊 ÉCOUTER CE PRODUIT</button><p id="detailDescription"></p>
 <p><strong>Prix :</strong> <span id="detailPrice"></span></p>
 <p><strong>Localité :</strong> <span id="detailPlace"></span></p>
 <p><strong>Vendeur :</strong> <span id="detailSeller"></span></p>
@@ -141,7 +150,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <p>Présente ton service pour aider à transporter les produits entre les villages et les villes.</p>
 <div class="notice"><strong>APERÇU DE DÉMONSTRATION</strong><br>Ce formulaire reste sur ce téléphone. N’inscris pas de vraies coordonnées : utilise des exemples fictifs. Rien n’est envoyé ni publié.</div>
 <div id="transporterForm" class="card">
+<div class="voice-help"><button class="btn secondary" type="button" onclick="speakTransporterGuide()">🔊 ÉCOUTER LES CONSIGNES</button></div>
 <label for="vehicle">Quel moyen de transport utilises-tu ?</label>
+<div class="quick-choices" aria-label="Choix illustrés du véhicule">
+<button class="quick-choice" type="button" onclick="selectVehicle('Moto')"><span>🏍️</span>Moto</button>
+<button class="quick-choice" type="button" onclick="selectVehicle('Tricycle')"><span>🛺</span>Tricycle</button>
+<button class="quick-choice" type="button" onclick="selectVehicle('Camionnette')"><span>🚐</span>Camionnette</button>
+<button class="quick-choice" type="button" onclick="selectVehicle('Camion')"><span>🚚</span>Camion</button>
+</div>
 <select id="vehicle"><option value="">Choisis un moyen de transport</option><option>Tricycle</option><option>Camionnette</option><option>Camion</option><option>Moto</option><option>Autre</option></select>
 <label for="capacity">Quelle quantité peux-tu transporter ?</label>
 <input id="capacity" placeholder="Exemple : 500 kg" autocomplete="off">
@@ -157,6 +173,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <p class="muted">Tu peux appuyer sur ce bouton : les six cases seront remplies automatiquement avec des données fictives.</p>
 <p id="transportError" class="err" role="alert"></p>
 <button class="btn" type="button" onclick="previewTransporter()">VOIR MON OFFRE</button>
+<button class="btn secondary" type="button" onclick="speakTransporterSummary()">🔊 ÉCOUTER MON RÉCAPITULATIF</button>
 </div>
 <div id="transporterRecap" class="card" hidden>
 <h2>Vérifie ton offre de transport</h2>
@@ -192,10 +209,17 @@ const demoProducts=[
  {id:4,name:"Maïs jaune",category:"Vivriers",emoji:"🌽",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Maize_-_Corn.jpg?width=900",price:400,unit:"kg",place:"Agou",seller:"Yao (exemple)",description:"Maïs jaune sec. Annonce fictive de démonstration."}
 ];
 let buyerCategory="Tous";
+let buyerSelectedProductId=null;
+function chooseProducerProduct(name){$("product").value=name;$("product").focus();speak("Tu as choisi "+name+". Tu peux maintenant ajouter quelques mots pour décrire ton produit.");}
+function speakBuyerGuide(){speak("Dans l’espace acheteur, tu peux chercher un produit en écrivant son nom, ou choisir une catégorie. Appuie sur écouter pour entendre le nom, le prix et la localité.");}
+function speakBuyerProduct(id){const p=demoProducts.find(x=>x.id===Number(id));if(!p)return;speak(p.name+". Prix : "+p.price.toLocaleString("fr-FR")+" francs CFA par "+p.unit+". Localité : "+p.place+". "+p.description);}
+function selectVehicle(value){$("vehicle").value=value;speak("Moyen de transport choisi : "+value+".");}
+function speakTransporterGuide(){speak("Présente ton moyen de transport, sa capacité, ton lieu de départ, ta destination, ton nom et un numéro fictif pour cet aperçu. Tu peux écouter le récapitulatif avant de terminer.");}
+function speakTransporterSummary(){const fields=["vehicle","capacity","departure","destination","driverName","driverPhone"];if(fields.some(id=>!$(id).value.trim())){speak("Remplis les informations avant d’écouter le récapitulatif.");return;}speak("Voici ton offre. Moyen de transport : "+$("vehicle").value+". Capacité : "+$("capacity").value+". Départ : "+$("departure").value+". Destination : "+$("destination").value+". Nom : "+$("driverName").value+". Numéro fictif : "+$("driverPhone").value+".");}
 function showBuyer(){$('home').hidden=true;$('producer').hidden=true;$('other').hidden=true;$('buyer').hidden=false;$('buyerSearch').value="";buyerCategory="Tous";document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.category==="Tous"));renderBuyer()}
 function filterBuyer(category){buyerCategory=category;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.category===category));renderBuyer()}
-function renderBuyer(){$('buyerDetail').hidden=true;const term=$('buyerSearch').value.trim().toLocaleLowerCase('fr');const matches=demoProducts.filter(p=>(buyerCategory==="Tous"||p.category===buyerCategory)&&(p.name+" "+p.place).toLocaleLowerCase('fr').includes(term));$('buyerProducts').innerHTML=matches.map(p=>'<article class="product-card"><div class="product-art"><img src="'+p.image+'" alt="Photo illustrative : '+p.name+'" loading="lazy" onerror="this.hidden=true;this.parentElement.textContent=\'Photo indisponible\'"></div><h3>'+p.name+'</h3><p class="product-price">'+p.price.toLocaleString('fr-FR')+' F CFA / '+p.unit+'</p><p>📍 '+p.place+'</p><button type="button" onclick="openBuyerDetail('+p.id+')">VOIR LE PRODUIT</button></article>').join('');$('buyerCount').textContent=matches.length+' produit(s) trouvé(s) — exemples fictifs';$('buyerEmpty').hidden=matches.length!==0}
-function openBuyerDetail(id){const p=demoProducts.find(x=>x.id===id);if(!p)return;$('detailImage').src=p.image;$('detailImage').alt="Photo illustrative : "+p.name;$('detailImage').hidden=false;$('detailName').textContent=p.emoji+' '+p.name;$('detailDescription').textContent=p.description;$('detailPrice').textContent=p.price.toLocaleString('fr-FR')+' F CFA / '+p.unit;$('detailPlace').textContent=p.place;$('detailSeller').textContent=p.seller;$('buyerDetail').hidden=false;$('buyerDetail').scrollIntoView({behavior:'smooth',block:'start'})}
+function renderBuyer(){$('buyerDetail').hidden=true;const term=$('buyerSearch').value.trim().toLocaleLowerCase('fr');const matches=demoProducts.filter(p=>(buyerCategory==="Tous"||p.category===buyerCategory)&&(p.name+" "+p.place).toLocaleLowerCase('fr').includes(term));$('buyerProducts').innerHTML=matches.map(p=>'<article class="product-card"><div class="product-art"><img src="'+p.image+'" alt="Photo illustrative : '+p.name+'" loading="lazy" onerror="this.hidden=true;this.parentElement.textContent=\'Photo indisponible\'"></div><h3>'+p.name+'</h3><p class="product-price">'+p.price.toLocaleString('fr-FR')+' F CFA / '+p.unit+'</p><p>📍 '+p.place+'</p><button type="button" onclick="speakBuyerProduct('+p.id+')">🔊 ÉCOUTER</button><button type="button" onclick="openBuyerDetail('+p.id+')">VOIR LE PRODUIT</button></article>').join('');$('buyerCount').textContent=matches.length+' produit(s) trouvé(s) — exemples fictifs';$('buyerEmpty').hidden=matches.length!==0}
+function openBuyerDetail(id){const p=demoProducts.find(x=>x.id===id);if(!p)return;buyerSelectedProductId=id;$('detailImage').src=p.image;$('detailImage').alt="Photo illustrative : "+p.name;$('detailImage').hidden=false;$('detailName').textContent=p.emoji+' '+p.name;$('detailDescription').textContent=p.description;$('detailPrice').textContent=p.price.toLocaleString('fr-FR')+' F CFA / '+p.unit;$('detailPlace').textContent=p.place;$('detailSeller').textContent=p.seller;$('buyerDetail').hidden=false;$('buyerDetail').scrollIntoView({behavior:'smooth',block:'start'})}
 function closeBuyerDetail(){$('buyerDetail').hidden=true}
 function clearProducerDraft(){if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=null;['product','description','photo','quantity','price','producerName','phone'].forEach(id=>$(id).value='');$('locality').value='';$('consent').checked=false;$('photoPreview').removeAttribute('src');$('photoPreview').hidden=true;$('photoInfo').textContent='Aucune photo sélectionnée.';$('removePhoto').hidden=true;$('recapPhoto').removeAttribute('src');$('recapPhoto').hidden=true;$('recap').hidden=true;$('next').hidden=false;$('back').hidden=false;step=1;updateTotal();renderStep()}
 function backHome(){if('speechSynthesis'in window)window.speechSynthesis.cancel();if(!$('producer').hidden)clearProducerDraft();$('producer').hidden=true;$('buyer').hidden=true;$('transporter').hidden=true;$('other').hidden=true;$('home').hidden=false}
