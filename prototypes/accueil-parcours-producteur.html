@@ -80,7 +80,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <img id="photoPreview" class="photo" alt="Aperçu de ta photo" hidden>
 <p id="photoInfo" class="photo-meta" aria-live="polite">Aucune photo sélectionnée.</p>
 <button id="removePhoto" class="btn secondary photo-actions" type="button" onclick="removePhoto()" hidden>RETIRER LA PHOTO</button>
-<label class="check"><input id="consent" type="checkbox"><span>J’accepte la préparation de cette photo pour l’annonce. Pour cet aperçu, elle reste sur ce téléphone et n’est envoyée à aucun serveur.</span></label>
+<label class="check"><input id="consent" type="checkbox"><span>J’accepte que cette photo soit affichée dans l’aperçu de mon annonce. Elle reste sur ce téléphone et n’est envoyée à aucun serveur.</span></label>
 </div>
 <div id="step3" hidden>
 <label for="quantity">Combien tu as ? (en kilos)</label>
@@ -197,7 +197,8 @@ function filterBuyer(category){buyerCategory=category;document.querySelectorAll(
 function renderBuyer(){$('buyerDetail').hidden=true;const term=$('buyerSearch').value.trim().toLocaleLowerCase('fr');const matches=demoProducts.filter(p=>(buyerCategory==="Tous"||p.category===buyerCategory)&&(p.name+" "+p.place).toLocaleLowerCase('fr').includes(term));$('buyerProducts').innerHTML=matches.map(p=>'<article class="product-card"><div class="product-art"><img src="'+p.image+'" alt="Photo illustrative : '+p.name+'" loading="lazy" onerror="this.hidden=true;this.parentElement.textContent=\'Photo indisponible\'"></div><h3>'+p.name+'</h3><p class="product-price">'+p.price.toLocaleString('fr-FR')+' F CFA / '+p.unit+'</p><p>📍 '+p.place+'</p><button type="button" onclick="openBuyerDetail('+p.id+')">VOIR LE PRODUIT</button></article>').join('');$('buyerCount').textContent=matches.length+' produit(s) trouvé(s) — exemples fictifs';$('buyerEmpty').hidden=matches.length!==0}
 function openBuyerDetail(id){const p=demoProducts.find(x=>x.id===id);if(!p)return;$('detailImage').src=p.image;$('detailImage').alt="Photo illustrative : "+p.name;$('detailImage').hidden=false;$('detailName').textContent=p.emoji+' '+p.name;$('detailDescription').textContent=p.description;$('detailPrice').textContent=p.price.toLocaleString('fr-FR')+' F CFA / '+p.unit;$('detailPlace').textContent=p.place;$('detailSeller').textContent=p.seller;$('buyerDetail').hidden=false;$('buyerDetail').scrollIntoView({behavior:'smooth',block:'start'})}
 function closeBuyerDetail(){$('buyerDetail').hidden=true}
-function backHome(){if('speechSynthesis' in window)window.speechSynthesis.cancel();$('producer').hidden=true;$('buyer').hidden=true;$('transporter').hidden=true;$('other').hidden=true;$('home').hidden=false}
+function clearProducerDraft(){if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=null;['product','description','photo','quantity','price','producerName','phone'].forEach(id=>$(id).value='');$('locality').value='';$('consent').checked=false;$('photoPreview').removeAttribute('src');$('photoPreview').hidden=true;$('photoInfo').textContent='Aucune photo sélectionnée.';$('removePhoto').hidden=true;$('recapPhoto').removeAttribute('src');$('recapPhoto').hidden=true;$('recap').hidden=true;$('next').hidden=false;$('back').hidden=false;step=1;updateTotal();renderStep()}
+function backHome(){if('speechSynthesis'in window)window.speechSynthesis.cancel();if(!$('producer').hidden)clearProducerDraft();$('producer').hidden=true;$('buyer').hidden=true;$('transporter').hidden=true;$('other').hidden=true;$('home').hidden=false}
 function renderStep(){
  for(let i=1;i<=4;i++)$('step'+i).hidden=i!==step;
  $('stepCount').textContent='ÉTAPE '+step+' SUR 4';
@@ -205,7 +206,7 @@ function renderStep(){
  const audio=[
  '',
  'Étape 1. Quel produit tu veux vendre ? Écris son nom. Ensuite, dis-nous un peu comment est ton produit.',
- 'Étape 2. Ajoute une photo de ton produit. Coche la case pour autoriser la préparation de la photo. Tu pourras vérifier le résultat avant publication.',
+ 'Étape 2. Ajoute une photo de ton produit. Coche la case si tu acceptes d’afficher la photo dans l’aperçu de ton annonce. Tu pourras vérifier le résultat avant publication.',
  'Étape 3. Dis-nous combien de kilos tu as et combien tu demandes pour un kilo. Les prix sont en francs CFA.',
  'Étape 4. Écris ton village, ton nom et ton numéro WhatsApp. Ton numéro ne sera pas affiché publiquement.'
  ];
@@ -234,7 +235,7 @@ function showRecap(){
  $('recap').hidden=false;
 }
 function editPreview(){$('recap').hidden=true;$('next').hidden=false;$('back').hidden=false;step=1;renderStep();$('stepHeading').textContent='Modifie ton annonce';}
-function finishPreview(){alert("Aperçu terminé. Aucune donnée n’a été envoyée.");backHome();$('recap').hidden=true;$('next').hidden=false;$('back').hidden=false;step=1;renderStep();}
+function finishPreview(){alert("Aperçu terminé. Les informations saisies ont été effacées de ce formulaire. Aucune donnée n’a été envoyée.");backHome();}
 </script>
 </body>
 </html>
