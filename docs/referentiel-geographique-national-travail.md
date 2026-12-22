@@ -2237,3 +2237,73 @@ Code 03604. Synthèse imprimée : 9 campements ; 981 ménages ; noyau 3 555 ; en
 **Fin de la séquence du sommaire consacrée au département de Sakassou, pages 77 à 93.** Les pages 94 et suivantes appartiennent à la suite du document et ne sont pas engagées ici.
 
 Aucune intervention sur la production, Supabase ou la branche principale.
+
+
+## 24. Préparation de l’audit complet des anomalies — 22/12/2026
+
+### 24.1 Inventaire du registre existant — lecture seule
+
+L'inventaire des identifiants d'anomalies uniques présents dans le présent document a été effectué sans modifier les transcriptions ni les valeurs sources. Il recense **143 identifiants** répartis comme suit :
+
+| Groupe | Identifiants | Nombre |
+|---|---|---:|
+| Bouaké | BOA-01 à BOA-80 | 80 |
+| Dibri-Asrikro | DIB-01 à DIB-14 | 14 |
+| Sakassou | SAK-01 à SAK-26 | 26 |
+| Gbêkê — synthèse régionale | GBK-01 | 1 |
+| Agnéby-Tiassa | AGN-01 à AGN-03 | 3 |
+| Tchologo | TCH-01 à TCH-07 | 7 |
+| Béoumi | BEO-01 à BEO-12 | 12 |
+| **Total** | | **143** |
+
+Cet inventaire compte les identifiants distincts, et non les occurrences de leurs mentions dans le document. Les répétitions d'un même identifiant dans les journaux d'avancement ne créent pas de nouvelles anomalies.
+
+### 24.2 Ordre de vérification retenu
+
+La vérification sera conduite dans cet ordre, en respectant les pages imprimées et le sommaire de chaque répertoire :
+
+1. **Bouaké : BOA-01 à BOA-80**, en commençant par les premières pages concernées, puis en avançant jusqu'à la page 57.
+2. **Dibri-Asrikro : DIB-01 à DIB-14**, pages 83–84.
+3. **Sakassou : SAK-01 à SAK-26**, pages 79, 87–90 et 93, avec comparaison des pages liées lorsque nécessaire.
+4. **Gbêkê : GBK-01**, comparaison des tableaux récapitulatifs régionaux et départementaux.
+5. **Agnéby-Tiassa : AGN-01 à AGN-03**, selon les pages sources déjà référencées dans les sections 11 à 16.
+6. **Tchologo : TCH-01 à TCH-07**, comparaison des tableaux régionaux, départementaux et détaillés.
+7. **Béoumi : BEO-01 à BEO-12**, en suivant les pages et sous-préfectures consignées dans les sections 18 à 20.
+
+Si une anomalie renvoie à plusieurs pages, toutes les pages concernées seront examinées avant de statuer. Les anomalies liées entre elles seront rapprochées, sans les fusionner ni supprimer leurs identifiants.
+
+### 24.3 Fiche de contrôle obligatoire pour chaque anomalie
+
+Chaque vérification devra consigner séparément :
+
+- identifiant de l'anomalie ;
+- région, département, sous-préfecture et localité, si applicables ;
+- numéro de page imprimé et numéro de page PDF ;
+- libellé exact de la ligne et des colonnes ;
+- **valeurs imprimées**, reproduites à l'identique ;
+- calcul de contrôle indépendant, dans un champ distinct ;
+- comparaison avec les tableaux récapitulatifs ou les pages liées ;
+- qualité de lecture de la source (lisible, partiellement lisible, illisible) ;
+- résultat du contrôle et justification ;
+- statut : **ouverte**, **confirmée comme écart du document source**, **erreur de transcription démontrée**, **non concluante / à revoir**, ou **résolue après preuve documentaire**.
+
+Aucune valeur calculée ne doit remplacer une valeur imprimée dans la transcription. Une correction documentaire ne pourra être proposée que si une preuve lisible et traçable démontre une erreur de transcription ; elle sera documentée séparément et ne réécrira pas silencieusement la source ANStat.
+
+### 24.4 Règles de décision
+
+- Une différence arithmétique ne suffit pas, à elle seule, à prouver une erreur de transcription ou une erreur ANStat.
+- Un chiffre inhabituel, un ratio atypique ou une différence entre deux tableaux doit rester signalé jusqu'à comparaison visuelle des sources.
+- Les sommes et sous-totaux seront recalculés indépendamment, mais conservés à côté des valeurs imprimées.
+- En cas de scan flou, de colonne décalée ou de doute sur un chiffre, le statut restera **non concluante / à revoir**.
+- Les divergences entre deux pages officielles seront consignées comme telles ; aucune des deux versions ne sera privilégiée sans élément probant.
+- Les anomalies répétées ou liées seront croisées, mais chaque identifiant restera traçable.
+
+### 24.5 Accès aux sources et limites au démarrage
+
+Le PDF officiel Gbêkê précédemment archivé est référencé dans le journal de travail, mais sa récupération binaire directe n'a pas abouti lors de cette préparation. L'audit visuel des pages concernées est donc **en attente d'un accès effectif au PDF**. Aucun contrôle visuel nouveau n'est déclaré dans cette section.
+
+L'inventaire du registre et la préparation de la méthode ont été réalisés en lecture seule. Aucun chiffre original, aucune transcription antérieure et aucune anomalie n'ont été modifiés ou clôturés.
+
+### 24.6 Protection des environnements
+
+Cette préparation concerne uniquement la documentation de travail sur la branche `ux/ameliorations-prototype-original`. Elle n'autorise ni ne réalise aucune modification de Supabase, de la production, de la branche principale, aucun déploiement, aucune migration, ni aucune dépense supplémentaire. Toute intervention de cette nature nécessitera une autorisation distincte et explicite.
