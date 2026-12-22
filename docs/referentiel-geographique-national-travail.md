@@ -1389,3 +1389,60 @@ Le bloc Bouaké (pages imprimées 40–47) a été rendu en images. La page 40 e
 | BOBLENOU | - | 79 | 582 | - | 312 | 270 | 582 | 115,7 |
 
 **Anomalie BOA-01 — page 41, ASSENGOUKAN :** hommes 220 + femmes 218 = 438, mais la colonne total paraît imprimée « 218 » sur le rendu. La lecture est conservée telle quelle et devra être confirmée par agrandissement du PDF original. Les autres écarts éventuels de la page restent à auditer.
+
+
+### 22.2 Sous-préfecture de Bouaké — page 42
+
+Page 42 du PDF officiel consultée en rendu visuel et transcription contrôlée à partir du tableau agrandi. Les totaux imprimés en haut de page sont :
+
+- **Ensemble sous-préfecture :** 158 campements ; 152 187 ménages recensés ; 825 753 habitants du village noyau ; 6 618 habitants dans l’ensemble des campements ; 433 752 hommes ; 398 619 femmes ; 832 371 habitants au total ; rapport de masculinité 108,8.
+- **Secteur communal :** 100 campements ; 147 659 ménages ; 798 290 habitants du noyau ; 4 176 habitants dans l’ensemble des campements ; 442 549 hommes ; 407 184 femmes ; 849 733 habitants au total ; rapport 108,7.
+- **Ligne BOUAKE :** 138 771 ménages ; 728 733 habitants du noyau ; 379 862 hommes ; 348 871 femmes ; 728 733 total ; rapport 108,9.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Ahougnansou (BOUAKE) | — | — | — | — | 7 981 | 7 955 | 15 936 | — |
+| Allokokro | — | — | — | — | 718 | 607 | 1 325 | — |
+| Bobo | — | — | — | — | 727 | 704 | 1 432 | — |
+| Kanankro | — | — | — | — | 2 438 | 2 067 | 4 505 | — |
+| Konankankro | — | — | — | — | 2 445 | 2 087 | 4 532 | — |
+| Kouadio-Assèkro | — | — | — | — | 695 | 644 | 1 339 | — |
+| N’Dakro (BOUAKE) | — | — | — | — | 237 | 251 | 487 | — |
+| Amanibo | — | — | — | — | 1 808 | 1 448 | 3 257 | — |
+| Angamblé-Konankro | — | — | — | — | 744 | 626 | 1 370 | — |
+| Angouatanokro | — | — | — | — | 5 538 | 5 710 | 11 248 | — |
+| Attienkro | — | — | — | — | 1 144 | 991 | 2 135 | — |
+| Gnankoukro | — | — | — | — | 3 567 | 3 309 | 6 876 | — |
+| Kamonoukro | — | — | — | — | 6 307 | 6 298 | 12 604 | — |
+| Kotia-Koffikro | — | — | — | — | 8 430 | 7 713 | 16 143 | — |
+| Mamianou | — | — | — | — | 1 599 | 1 383 | 2 982 | — |
+| N’Gattakro | — | — | — | — | 7 285 | 7 291 | 14 576 | — |
+| Oliénou | — | — | — | — | 6 094 | 5 366 | 11 460 | — |
+| NIMBO | — | — | — | — | 4 488 | 4 812 | 9 300 | — |
+| Brou | — | — | — | — | 1 103 | 988 | 2 091 | — |
+| BROUKRO | — | 8 649 | 45 417 | — | 23 187 | 22 229 | 45 417 | 104,3 |
+| TOLLA KOUADIOKRO | — | — | 42 445 | — | 23 078 | 19 366 | 42 445 | 119,2 |
+| DIABO-SOKOURA | 1 | 47 | 244 | 19 | 151 | 112 | 263 | 134,9 |
+| DJAMALABO | — | 97 | 554 | — | 302 | 252 | 554 | 120,2 |
+| DJETOUANKRO | — | 43 | 487 | — | 243 | 244 | 487 | 99,6 |
+| DJONGONOU | — | 84 | 677 | — | 367 | 310 | 677 | 118,4 |
+| DOUAKANKRO | — | 115 | 828 | — | 408 | 420 | 828 | 97,2 |
+| GOLIKRO | — | 209 | 1 284 | — | 634 | 649 | 1 284 | 97,7 |
+| IKI | 2 | 59 | 458 | 12 | 232 | 238 | 470 | 97,8 |
+| KOKOKRO | — | 38 | 293 | — | 154 | 139 | 293 | 111,5 |
+
+**Anomalies et écarts à vérifier — page 42 :**
+- **BOA-02 — totaux de synthèse :** les valeurs « noyau » et « ensemble campements » de la page 42 (825 753 et 6 618) diffèrent de celles de la page 41 (825 865 et 6 506), alors que le total de population demeure 832 371. Le secteur communal diffère également entre les deux pages : page 42, 798 290 + 4 176 = 802 466, tandis que la page 41 indique 798 402 + 4 064 = 802 466. Conserver les deux versions imprimées et vérifier l’origine de l’écart.
+- **BOA-03 — Bobo :** 727 + 704 = 1 431, alors que le total imprimé est 1 432.
+- **BOA-04 — N’Dakro (BOUAKE) :** 237 + 251 = 488, alors que le total imprimé est 487.
+- **BOA-05 — Amanibo :** 1 808 + 1 448 = 3 256, alors que le total imprimé est 3 257.
+- **BOA-06 — Kamonoukro :** 6 307 + 6 298 = 12 605, alors que le total imprimé est 12 604.
+- **BOA-07 — GOLIKRO :** 634 + 649 = 1 283, alors que le total imprimé est 1 284.
+- Les chiffres ont été conservés tels qu’imprimés. Aucun total n’a été corrigé.
+
+### 22.3 État d’avancement Bouaké
+
+- Page 41 : transcrite ; anomalie BOA-01 ouverte.
+- Page 42 : transcrite depuis le rendu visuel agrandi ; anomalies BOA-02 à BOA-07 ouvertes.
+- Pages 43 à 57 : restent à examiner et transcrire selon le sommaire, en distinguant les tableaux des cartes et de la page photographique.
+- Sakassou reste en attente jusqu’à la fin de Bouaké.
