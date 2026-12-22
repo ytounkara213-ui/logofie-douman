@@ -705,3 +705,128 @@ Le résultat de consultation identifie explicitement le titre *Répertoire des l
 - AGN-01 à AGN-03, TCH-01 et TCH-02 restent ouvertes ; TCH-03 et TCH-04 ajoutées.
 - Aucun nom de campement individuel n'est inventé à partir du seul nombre agrégé de campements.
 - Aucun changement technique : aucun code applicatif, SQL, schéma, base de données, migration, déploiement ou fusion n'a été touché.
+
+
+## 16. Contrôle documentaire complémentaire — 22/12/2026
+
+### 16.1 Agnéby-Tiassa — lignes tabulaires confirmées
+
+Source : ANStat, *RGPH 2021 — Répertoire des localités : Région de l’Agnéby-Tiassa*, pages imprimées 23 et 27, tableaux nominatifs. Les nombres ci-dessous sont recopiés dans l'ordre des colonnes du document ; le tiret source est conservé comme tiret et n'est pas transformé en zéro.
+
+**Sous-préfecture d’Agboville — page imprimée 23 :**
+
+| Localité | Campements | Ménages | Population totale |
+|---|---:|---:|---:|
+| ADAHOU | 4 | 109 | 594 |
+| AGBOVILLE | — | 18 127 | 85 409 |
+| ANGO | 4 | 38 | 202 |
+| BABIAHAN | — | 141 | 577 |
+| BANGUIE 1 | — | 159 | 1 038 |
+| BONIKRO 1 | 26 | 173 | 792 |
+| ERY-MAKOUGUIE 1 | 13 | 833 | 4 180 |
+| ERY-MAKOUGUIE 2 | — | 225 | 1 341 |
+| GBALEKRO | 46 | 263 | 1 559 |
+| GRAND-MOUTCHO | 5 | 830 | 4 334 |
+| LAOGUIE | 7 | 415 | 2 061 |
+| N’CHOMPO | 4 | 146 | 747 |
+| OFFORIGUIE | 21 | 483 | 1 924 |
+| OUANGUIE | — | 136 | 630 |
+
+Les valeurs « population totale » sont celles de la colonne TOTAL de la table. La colonne de campements est transcrite littéralement. Le total sous-préfectoral affiché est 217 campements, 27 333 ménages et 135 082 habitants.
+
+**Sous-préfecture d’Agboville — page imprimée 24, secteur non communal :**
+
+| Localité | Campements | Ménages | Population totale |
+|---|---:|---:|---:|
+| BOKA-OHO | 1 | 486 | 2 363 |
+| EHOUEGUIE | — | 324 | 2 180 |
+| GRAND-YAPO | 22 | 1 204 | 7 381 |
+| OFFA | 45 | 897 | 4 887 |
+| OFFOMPO | 18 | 1 291 | 7 454 |
+| PETIT-YAPO | — | 345 | 1 881 |
+| YAPO-GARE | 1 | 301 | 1 456 |
+| YAPO-KPA | — | 407 | 2 092 |
+
+**Sous-préfecture d’Attobrou — page imprimée 27 :**
+
+| Localité | Campements | Ménages | Population totale |
+|---|---:|---:|---:|
+| ATTOBROU | 24 | 1 735 | 9 915 |
+| BOGUIE | 15 | 331 | 2 301 |
+| COPA | 21 | 389 | 2 116 |
+| SEGUIE | 14 | 588 | 4 260 |
+| YADIO | 11 | 965 | 7 380 |
+
+Le total imprimé pour Attobrou est 85 campements, 4 008 ménages et 25 972 habitants. Les chiffres des localités et les agrégats ne doivent pas être additionnés à nouveau si le tableau comporte des sous-totaux.
+
+**Avertissement de lecture :** ces tableaux sont disponibles en extraction textuelle structurée. Les colonnes sont clairement séparées dans le HTML extrait, mais une validation par comparaison avec l'image haute résolution du PDF reste à effectuer avant clôture définitive. Les transcriptions ci-dessus sont donc « certaines dans l'extraction structurée », pas encore certifiées par contrôle visuel du binaire.
+
+### 16.2 Tchologo — confirmation de deux anomalies par les tableaux détaillés
+
+Sources : ANStat, *RGPH 2021 — Répertoire des localités : Région du Tchologo*, table récapitulative page imprimée 9 et tableaux détaillés pages imprimées 29, 31 et 37.
+
+- **Bilimono (code 10101)** : tableau détaillé = 36 campements, 4 072 ménages, 28 741 habitants. Le tableau récapitulatif régional donne 35 campements, 16 localités et 28 740 habitants. Les divergences 35/36 et 28 740/28 741 sont à conserver comme anomalies ; la valeur détaillée n'est pas substituée au récapitulatif.
+- **Sikolo (code 10104)** : tableau détaillé = 204 campements, 5 371 ménages, 27 733 habitants ; tableau récapitulatif régional = 114 campements, 25 localités, 27 733 habitants. La divergence de 90 campements est confirmée dans les deux rendus textuels et reste à expliquer.
+- **Koumbala (code 02302)** : le tableau détaillé donne 56 campements, 2 085 ménages, 14 532 habitants, alors que le récapitulatif régional donne 37 campements, 16 localités et 14 532 habitants. **Nouvelle anomalie TCH-05** : divergence de 19 campements entre le tableau détaillé et le récapitulatif.
+- **Togoniéré (code 02303)** : le tableau détaillé donne 86 campements, 2 487 ménages et 15 342 habitants ; le récapitulatif régional donne 64 campements, 18 localités et 15 342 habitants. **Nouvelle anomalie TCH-06** : divergence de 22 campements entre le tableau détaillé et le récapitulatif.
+- **Ferkessédougou (code 02301)** : tableau détaillé = 381 campements, 29 865 ménages, 160 267 habitants ; récapitulatif régional = 125 campements, 28 localités, 160 267 habitants. **Nouvelle anomalie TCH-07** : divergence de 256 campements entre les deux tableaux.
+- Pour Bilimono, les lignes nominatives lisibles comprennent BOUGOU, FIA, GAWY, GOROWI, HAMARADOUGOU, KALAKALA, KAWERE, KOLON, KOMOU, KONIEHE KOGNINNIN, KORON, KOROWITA, SOKOLO, TORO-KINKENE et YONDOLO. Le tableau détaillé comporte 14 lignes nominatives, alors que la liste cartographique contient davantage de libellés : ne pas les fusionner sans contrôle.
+- Pour Koumbala, les lignes tabulaires lisibles sont DIONGOKAHA, KOUTCHO et NAMBEKAHA.
+- Pour Togoniéré, plusieurs lignes sont lisibles, dont DIEMBALA 1, DIEMBALA 2, DIEWARAKAHA, DJELEBELE, DJEYENIN, DJO, FOGNEGUET, GBAMGA, GBANONO, KAKONO, KALAKALA, KORKANA, KROUKROSSO, MILIMININ, SEFOGNEKAHA, TOGONIERE, TOUALA 1 et TOUALA 2. La table extrait les colonnes en blocs ; les rattachements de lignes doivent être comparés à l'image avant validation finale.
+
+**Correction de méthode :** l'anomalie TCH-04 ne doit pas être présentée comme une simple erreur de total déjà résolue : la valeur 204 apparaît bien dans le tableau détaillé de Sikolo, tandis que 114 apparaît dans le tableau récapitulatif régional. Les deux valeurs sont conservées.
+
+### 16.3 Troisième PDF officiel — Gbêkê : contenu tabulaire récupéré, binaire non archivé
+
+Source officielle ANStat :
+https://api-rp2021.anstat.ci/documents/repertoires/3135eceb-a15c-4ef3-b146-8c296b1cc26b.pdf
+
+Le tableau récapitulatif de la page imprimée 9 est maintenant extrait et consigné. Il indique 4 départements, 20 sous-préfectures, 8 communes, 644 localités, 566 campements et 1 352 900 habitants.
+
+| Département | Sous-préfecture | Communes | Localités | Campements | Population |
+|---|---|---:|---:|---:|---:|
+| Béoumi | Andokekrenou | 0 | 19 | 12 | 16 826 |
+| Béoumi | Béoumi | 1 | 50 | 70 | 85 600 |
+| Béoumi | Bodokro | 1 | 34 | 56 | 37 048 |
+| Béoumi | Lolobo | 0 | 13 | 8 | 11 586 |
+| Béoumi | Marabadjassa | 0 | 9 | 15 | 10 664 |
+| Béoumi | N’Guessankro | 0 | 17 | 10 | 15 239 |
+| Béoumi | Kondrobo | 0 | 10 | 13 | 18 052 |
+| Botro | Botro | 1 | 26 | 28 | 36 461 |
+| Botro | Diabo | 1 | 28 | 32 | 35 761 |
+| Botro | Krofoinsou | 0 | 14 | 31 | 13 402 |
+| Botro | Languibonou | 0 | 32 | 23 | 32 300 |
+| Bouaké | Bouaké | 1 | 144 | 157 | 832 371 |
+| Bouaké | Bounda | 0 | 14 | 17 | 15 710 |
+| Bouaké | Brobo | 1 | 18 | 5 | 22 780 |
+| Bouaké | Djébonoua | 1 | 46 | 8 | 40 481 |
+| Bouaké | Mamini | 0 | 28 | 14 | 20 509 |
+| Sakassou | Ayou-Sokpa | 0 | 3 | 31 | 16 278 |
+| Sakassou | Dibri-Asriko | 0 | 47 | 9 | 18 405 |
+| Sakassou | Sakassou | 1 | 90 | 18 | 69 386 |
+| Sakassou | Toumodi Sakassou | 0 | 2 | 9 | 4 041 |
+
+**Statut d'acquisition :** le PDF est récupéré au sens de consultation en ligne et d'extraction de son tableau récapitulatif. La tentative de téléchargement binaire local a de nouveau échoué. Aucun fichier PDF local, aucune taille, aucun MIME et aucun SHA-256 ne sont disponibles. L'archivage binaire est donc toujours bloqué et ne doit pas être déclaré terminé.
+
+### 16.4 Journal des anomalies
+
+- AGN-01 à AGN-03 : restent ouvertes.
+- TCH-01 : total des localités par sous-préfecture (197) contre total régional imprimé (196), reste ouvert.
+- TCH-02 : alignement des colonnes issues des blocs textuels, reste ouvert.
+- TCH-03 : Bilimono, divergence du nombre de campements et de la population entre récapitulatif et tableau détaillé.
+- TCH-04 : Sikolo, 114 contre 204 campements.
+- TCH-05 : Koumbala, 37 contre 56 campements.
+- TCH-06 : Togoniéré, 64 contre 86 campements.
+- TCH-07 : Ferkessédougou, 125 contre 381 campements.
+- ACQ-01 : archivage binaire local du PDF Gbêkê non réalisé.
+- ACQ-02 : fichiers XLS des fiches territoriales non récupérés localement.
+
+### 16.5 Statut général
+
+- Agnéby-Tiassa : transcription des tableaux d'Agboville et Attobrou enrichie ; autres sous-préfectures à poursuivre.
+- Tchologo : anomalies de campements mieux documentées ; plusieurs tableaux nominatifs restent à vérifier visuellement.
+- Gbêkê : tableau récapitulatif des 20 sous-préfectures transcrit ; tableaux nominatifs détaillés non commencés.
+- Contrôle visuel des pages : non achevé.
+- Archivage binaire du nouveau PDF : non achevé.
+- Toutes les anomalies restent ouvertes.
+- Aucun changement technique : aucun code, SQL, schéma, base de données, migration, déploiement ou fusion n'a été touché.
