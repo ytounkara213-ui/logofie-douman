@@ -1677,3 +1677,44 @@ Page 47 du PDF officiel consultée en rendu visuel agrandi. Le tableau poursuit 
 - Pages 49, 51, 53, 54 et 57 : tableaux à transcrire.
 - Page 50 et page 52 : cartes ; page 55 : photographie ; page 56 : carte.
 - Sakassou reste en attente jusqu’à l’achèvement de la page 57.
+
+
+### 22.13 Sous-préfecture de Bounda — page 49
+
+Page 49 du PDF officiel consultée en rendu visuel agrandi. Cette page appartient à la séquence Bouaké du sommaire et porte le code 01302, sous-préfecture de Bounda.
+
+Synthèse imprimée : 17 campements ; 1 975 ménages ; 14 506 habitants du village noyau ; 1 204 habitants dans l’ensemble des campements ; 8 593 hommes ; 7 117 femmes ; 15 710 habitants au total ; rapport 120,7. Les mêmes chiffres sont imprimés pour le secteur non communal.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ASSEKANKRO | 6 | 57 | 177 | 96 | 96 | 128 | 273 | 113,2 |
+| BOPRI (BOUNDA) | — | 101 | 1 086 | — | 594 | 492 | 1 086 | 120,9 |
+| BOUAKRO (DJEBONOUA) | 1 | 114 | 884 | 51 | 502 | 432 | 935 | 116,1 |
+| BOUNDA | 1 | 175 | 1 543 | 25 | 822 | 746 | 1 568 | 110,1 |
+| KOUADIANIKRO (BOUNDA) | — | 236 | 1 937 | — | 990 | 947 | 1 937 | 104,5 |
+| KOUAKOU KOUADIOKRO | 2 | 79 | 560 | 128 | 406 | 282 | 688 | 143,8 |
+| LANGBA BOKOHOU | 2 | 157 | 838 | 58 | 490 | 406 | 896 | 120,6 |
+| LANGUIRA | 1 | 117 | 369 | 369 | 388 | 360 | 748 | 107,9 |
+| NDOUMOU KOUASSIKRO | 1 | 117 | 532 | 328 | 447 | 412 | 860 | 108,5 |
+| PINDIKRO | — | 276 | 1 794 | — | 975 | 819 | 1 794 | 119,0 |
+| PRONOU | 1 | 154 | 1 416 | 38 | 911 | 542 | 1 454 | 168,0 |
+| SOKOUAMEKRO | 1 | 193 | 1 484 | 79 | 878 | 685 | 1 563 | 128,1 |
+| YAPIKRO (BOUNDA) | 1 | 72 | 564 | 22 | 316 | 270 | 586 | 117,3 |
+| YEGUEBO | — | 127 | 1 324 | — | 730 | 594 | 1 324 | 122,8 |
+
+**Anomalies et écarts à vérifier — page 49 :**
+- **BOA-47 — ASSEKANKRO :** 96 + 128 = 224, alors que le total imprimé est 273.
+- **BOA-48 — BOUAKRO (DJEBONOUA) :** 502 + 432 = 934, alors que le total imprimé est 935.
+- **BOA-49 — BOUNDA :** 822 + 746 = 1 568, cohérent avec le total imprimé.
+- **BOA-50 — LANGUIRA :** les colonnes « village noyau » et « ensemble campements » affichent toutes deux 369 ; population hommes + femmes = 748, total imprimé 748. Les données sont conservées comme imprimées.
+- **BOA-51 — NDOUMOU KOUASSIKRO :** 447 + 412 = 859, alors que le total imprimé est 860.
+- **BOA-52 — PRONOU :** 911 + 542 = 1 453, alors que le total imprimé est 1 454.
+- Le total de synthèse 8 593 + 7 117 = 15 710 est cohérent.
+- Aucune valeur n’a été corrigée.
+
+### 22.14 État d’avancement Bouaké
+
+- Pages 41 à 47 et page 49 : transcrites et contrôlées visuellement ; anomalies BOA-01 à BOA-52 ouvertes.
+- Pages 48, 50 et 52 : cartes ; page 55 : photographie ; page 56 : carte.
+- Pages 51, 53, 54 et 57 : tableaux restant à transcrire.
+- Sakassou reste en attente jusqu’à l’achèvement de la page 57.
