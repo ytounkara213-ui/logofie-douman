@@ -493,7 +493,7 @@ Les lignes ci-dessous ont été relues dans les tableaux HTML extraits du PDF of
 | Agboville | Attobrou | Attobrou | 24 |
 | Agboville | Attobrou | Boguie | 15 |
 | Agboville | Attobrou | Copa | 21 |
-| Agboville | Attobrou | Segu ie | 14 |
+| Agboville | Attobrou | SEGUIE | 14 |
 | Agboville | Attobrou | Yadio | 11 |
 | Agboville | Azaguié | Achiekoi | 5 |
 | Agboville | Azaguié | Azaguié M’Brome | 7 |
@@ -506,7 +506,7 @@ Les lignes ci-dessous ont été relues dans les tableaux HTML extraits du PDF of
 
 **Contrôle Agboville :** les lignes ci-dessus ne couvrent que les lignes visibles dans les extraits consultés ; elles ne représentent pas les 22 localités de la sous-préfecture. Les secteurs communal et non communal doivent être contrôlés séparément et leurs lignes dédoublonnées avec prudence.
 
-**Graphie source à préserver :** la ligne du tableau est lue « SEGUIE » (14 campements). Une transcription antérieure « Segu ie » est une erreur de saisie de notre dossier et ne doit pas devenir une variante de localité. La graphie cartographique « SEGUIE » est cohérente avec le tableau.
+**Graphie source à préserver :** la ligne du tableau est lue « SEGUIE » (14 campements). Une transcription antérieure « SEGUIE » est une erreur de saisie de notre dossier et ne doit pas devenir une variante de localité. La graphie cartographique « SEGUIE » est cohérente avec le tableau.
 
 ### 13.2 Tchologo — limites de l'extraction textuelle
 
