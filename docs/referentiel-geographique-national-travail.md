@@ -1548,3 +1548,43 @@ Page 44 du PDF officiel consultée en rendu visuel agrandi. Les données sont re
 - Pages 41 à 44 : transcrites et contrôlées visuellement ; anomalies BOA-01 à BOA-23 ouvertes.
 - Pages 45 à 57 : restent à examiner et transcrire selon le sommaire.
 - Sakassou reste en attente jusqu’à la fin de Bouaké.
+
+
+### 22.8 Sous-préfecture de Bouaké — page 45
+
+Page 45 du PDF officiel consultée en rendu visuel agrandi. Transcription du tableau dans l’ordre d’impression :
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| KONAN N’GUESSANKRO | — | 32 | 377 | — | 200 | 178 | 377 | 112,5 |
+| KONDOUNOU | 33 | 178 | 366 | 386 | 440 | 312 | 752 | 141,0 |
+| KOUABO | — | 84 | 932 | — | 932 | 932 | 932 | 77,3 |
+| MAHOUNOU | — | 48 | 577 | — | 302 | 275 | 577 | 110,0 |
+| MBRAKRO DRANOUAN | — | 105 | 905 | — | 453 | 453 | 905 | 100,0 |
+| MBRAKRO (BOUAKE) | — | 86 | 708 | — | 331 | 377 | 708 | 87,7 |
+| MBRENZUE | — | 115 | 1 333 | — | 606 | 727 | 1 333 | 83,3 |
+| MLAN-KOUASSIKRO | — | 108 | 1 070 | — | 504 | 566 | 1 070 | 89,2 |
+| NIAMOUTIEKRO | — | 35 | 593 | — | 303 | 290 | 593 | 104,7 |
+| OKO KAN GARE | — | 117 | 1 009 | — | 534 | 475 | 1 009 | 112,5 |
+| OKO (N’DRANOUAN) | — | 79 | 723 | — | 382 | 342 | 723 | 111,8 |
+| POKOUKRO | — | 73 | 600 | — | 332 | 268 | 600 | 124,1 |
+| SOKOLO | 1 | 83 | 1 005 | 150 | 575 | 579 | 1 155 | 99,3 |
+| TIEPLE | — | 158 | 1 202 | — | 578 | 624 | 1 202 | 92,7 |
+| TOUNGBOSSOU | — | 70 | 397 | — | 187 | 209 | 397 | 89,4 |
+| OUASSARASSOU | — | 25 | 164 | — | 105 | 59 | 164 | 176,8 |
+| YEBOUEKOUADIOKRO | — | 96 | 745 | — | 394 | 351 | 745 | 112,3 |
+
+**Anomalies et écarts à vérifier — page 45 :**
+- **BOA-24 — KONAN N’GUESSANKRO :** 200 + 178 = 378, alors que le total imprimé est 377.
+- **BOA-25 — KOUABO :** 932 hommes + 932 femmes = 1 864, alors que le total imprimé est 932. Le rapport imprimé est 77,3 ; toutes les valeurs sont conservées.
+- **BOA-26 — MBRAKRO DRANOUAN :** 453 + 453 = 906, alors que le total imprimé est 905.
+- **BOA-27 — OKO (N’DRANOUAN) :** 382 + 342 = 724, alors que le total imprimé est 723.
+- **BOA-28 — SOKOLO :** 575 + 579 = 1 154, alors que le total imprimé est 1 155.
+- **BOA-29 — TOUNGBOSSOU :** 187 + 209 = 396, alors que le total imprimé est 397.
+- Aucune valeur n’a été corrigée.
+
+### 22.9 État d’avancement Bouaké
+
+- Pages 41 à 45 : transcrites et contrôlées visuellement ; anomalies BOA-01 à BOA-29 ouvertes.
+- Pages 46 à 57 : restent à examiner et transcrire selon le sommaire.
+- Sakassou reste en attente jusqu’à la fin de Bouaké.
