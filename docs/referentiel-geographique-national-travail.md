@@ -1761,3 +1761,93 @@ Page 51 du PDF officiel consultée en rendu visuel agrandi. Code 01303. Synthès
 - Pages 48, 50 et 52 : cartes ; page 55 : photographie ; page 56 : carte.
 - Pages 53, 54 et 57 : tableaux restant à transcrire.
 - Sakassou reste en attente jusqu’à l’achèvement de la page 57.
+
+
+### 22.17 Sous-préfecture de Djébonoua — page 53
+
+Page 53 du PDF officiel consultée en rendu visuel agrandi. Code 01304. Synthèse imprimée : 8 campements ; 6 242 ménages ; 39 707 habitants du village noyau ; 774 habitants dans l’ensemble des campements ; 20 183 hommes ; 20 298 femmes ; 40 481 habitants au total ; rapport 99,4. Secteur communal : 7 campements ; 5 389 ménages ; 32 717 habitants du noyau ; 703 habitants dans l’ensemble des campements ; 16 702 hommes ; 16 718 femmes ; 33 420 habitants au total ; rapport 99,9.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ABLEKRO | — | 37 | 355 | — | 190 | 165 | 355 | 115,4 |
+| ADJEKRO | — | 94 | 762 | — | 373 | 373 | 762 | 95,9 |
+| ADJOUASSOU | 1 | 128 | 611 | 611 | 348 | 422 | 770 | 82,5 |
+| AFFERI-SENANGO KONANKRO | — | 49 | 289 | — | 140 | 149 | 289 | 93,6 |
+| AKPUIBO | — | 97 | 819 | — | 395 | 424 | 819 | 93,3 |
+| AOUGNASSOU | — | 26 | 368 | — | 207 | 161 | 368 | 128,9 |
+| ASSENGOU | — | 74 | 494 | — | 270 | 224 | 494 | 120,3 |
+| ASSOUAKRO | — | 299 | 1 527 | — | 707 | 819 | 1 527 | 86,3 |
+| ATTAKRO | — | 62 | 485 | — | 248 | 237 | 485 | 104,9 |
+| ATTOHOU | — | 123 | 573 | — | 303 | 270 | 573 | 112,5 |
+| BATOKRO | — | 17 | 94 | — | 53 | 41 | 94 | 128,2 |
+| BEHOUKRO | — | 86 | 427 | — | 203 | 224 | 427 | 90,6 |
+| BLEDI | 1 | 218 | 1 650 | 10 | 892 | 768 | 1 660 | 116,3 |
+| BOKASSOU | — | 53 | 397 | — | 166 | 231 | 397 | 72,0 |
+| BOUAKRO | — | 64 | 265 | — | 132 | 133 | 265 | 99,2 |
+| DJEBONOUA | — | 1 479 | 6 963 | — | 3 372 | 3 592 | 6 963 | 93,9 |
+| DJEBONOUA VILLAGE | — | 136 | 1 017 | — | 504 | 513 | 1 017 | 98,4 |
+| GBLESSOU | — | 36 | 422 | — | 208 | 214 | 422 | 97,5 |
+| GOMO | 2 | 98 | 385 | 150 | 282 | 253 | 535 | 111,7 |
+| KAHANKONOU | — | 23 | 141 | — | 72 | 69 | 141 | 104,6 |
+| KANNOUAN | — | 153 | 1 036 | — | 610 | 426 | 1 036 | 143,2 |
+| KOFFIKRO | — | 28 | 414 | — | 196 | 219 | 219 | 89,4 |
+| KOMABO | — | 125 | 687 | — | 354 | 333 | 687 | 106,3 |
+| KONDOUKRO | — | 90 | 685 | — | 388 | 297 | 685 | 130,6 |
+| KONZO | — | 316 | 2 112 | — | 940 | 1 172 | 2 112 | 80,2 |
+
+**Anomalies et écarts à vérifier — page 53 :**
+- **BOA-60 — ADJOUASSOU :** 348 + 422 = 770, total imprimé 770 ; rapport 82,5 conservé.
+- **BOA-61 — ASSOUAKRO :** 707 + 819 = 1 526, alors que le total imprimé est 1 527.
+- **BOA-62 — BLEDI :** 892 + 768 = 1 660, cohérent avec le total imprimé.
+- **BOA-63 — GOMO :** 282 + 253 = 535, cohérent avec le total imprimé.
+- **BOA-64 — KOFFIKRO :** 196 + 219 = 415, alors que le total imprimé est 219.
+- **BOA-65 — Synthèse secteur communal :** 16 702 + 16 718 = 33 420, cohérent avec le total imprimé.
+- Aucune valeur n’a été corrigée.
+
+### 22.18 Sous-préfecture de Djébonoua — page 54
+
+Page 54 du PDF officiel consultée en rendu visuel agrandi. Le tableau poursuit le secteur communal puis présente le secteur non communal.
+
+| Localité / secteur | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| KOUADIO AKAKRO | — | 72 | 380 | — | 193 | 186 | 380 | 104,0 |
+| KOUADIO PRIKRO | — | 122 | 774 | — | 377 | 397 | 774 | 95,2 |
+| KOUAKOU OUSSOUKRO | — | 117 | 856 | — | 473 | 384 | 856 | 123,1 |
+| KOUAPRIKRO | — | 28 | 506 | — | 269 | 238 | 506 | 112,9 |
+| KOUASSIBLE DJEKRO | — | 99 | 613 | — | 327 | 287 | 613 | 114,0 |
+| LOGBAKRO | — | 95 | 824 | — | 416 | 408 | 824 | 101,8 |
+| LOKASSOU | — | 157 | 622 | — | 290 | 332 | 622 | 87,3 |
+| MEBO | — | 74 | 463 | — | 218 | 245 | 463 | 88,8 |
+| N’DOUAKRO | 1 | 76 | 396 | 12 | 202 | 206 | 408 | 97,9 |
+| PETESSOU | — | 78 | 377 | — | 203 | 174 | 377 | 116,4 |
+| PLANGO | 1 | 98 | 589 | 103 | 364 | 328 | 692 | 111,0 |
+| SARAKAKRO | — | 29 | 183 | — | 105 | 78 | 183 | 133,8 |
+| SEMOUKRO | 1 | 55 | 178 | 269 | 258 | 189 | 447 | 136,3 |
+| SESSEKRO | — | 202 | 1 758 | — | 863 | 896 | 1 758 | 96,3 |
+| TANOU SAKASSOU | — | 77 | 465 | — | 225 | 240 | 465 | 93,8 |
+| TOLA-TANOUKRO | — | 99 | 752 | — | 365 | 387 | 752 | 94,3 |
+| SECTEUR NON COMMUNAL | 1 | 853 | 6 990 | 71 | 3 481 | 3 580 | 7 061 | 97,2 |
+| ANDOKRO | — | 49 | 282 | — | 126 | 156 | 282 | 80,4 |
+| KATIENOU | — | 176 | 1 008 | — | 474 | 534 | 1 008 | 88,7 |
+| LENGBRE | 1 | 289 | 2 846 | 71 | 1 398 | 1 519 | 2 917 | 92,0 |
+| NIANGBAN | — | 231 | 1 985 | — | 1 067 | 918 | 1 985 | 116,2 |
+| TOUNGBOKRO | — | 108 | 869 | — | 417 | 453 | 869 | 92,1 |
+
+**Anomalies et écarts à vérifier — page 54 :**
+- **BOA-66 — KOUADIO AKAKRO :** 193 + 186 = 379, alors que le total imprimé est 380.
+- **BOA-67 — KOUAKOU OUSSOUKRO :** 473 + 384 = 857, alors que le total imprimé est 856.
+- **BOA-68 — KOUAPRIKRO :** 269 + 238 = 507, alors que le total imprimé est 506.
+- **BOA-69 — KOUASSIBLE DJEKRO :** 327 + 287 = 614, alors que le total imprimé est 613.
+- **BOA-70 — N’DOUAKRO :** 202 + 206 = 408, cohérent avec le total imprimé.
+- **BOA-71 — PLANGO :** 364 + 328 = 692, cohérent avec le total imprimé.
+- **BOA-72 — SEMOUKRO :** 258 + 189 = 447, cohérent avec le total imprimé.
+- **BOA-73 — LENGBRE :** 1 398 + 1 519 = 2 917, cohérent avec le total imprimé.
+- **BOA-74 — TOUNGBOKRO :** 417 + 453 = 870, alors que le total imprimé est 869.
+- Les synthèses imprimées de la page 54 sont conservées sans recalcul ni correction.
+
+### 22.19 État d’avancement Bouaké
+
+- Pages 41 à 47, page 49, page 51, pages 53 et 54 : transcrites et contrôlées visuellement ; anomalies BOA-01 à BOA-74 ouvertes.
+- Pages 48, 50 et 52 : cartes ; page 55 : photographie ; page 56 : carte.
+- Page 57 : dernier tableau restant à transcrire avant clôture de Bouaké.
+- Sakassou reste en attente jusqu’à l’achèvement de la page 57.
