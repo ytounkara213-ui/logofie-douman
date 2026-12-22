@@ -1851,3 +1851,63 @@ Page 54 du PDF officiel consultée en rendu visuel agrandi. Le tableau poursuit 
 - Pages 48, 50 et 52 : cartes ; page 55 : photographie ; page 56 : carte.
 - Page 57 : dernier tableau restant à transcrire avant clôture de Bouaké.
 - Sakassou reste en attente jusqu’à l’achèvement de la page 57.
+
+
+### 22.20 Sous-préfecture de Mamini — page 57
+
+Page 57 du PDF officiel consultée en rendu visuel agrandi. Code 01305. Synthèse imprimée : 14 campements ; 2 953 ménages ; 18 891 habitants du village noyau ; 1 618 habitants dans l’ensemble des campements ; 10 836 hommes ; 9 674 femmes ; 20 509 habitants au total ; rapport 112,0. Les mêmes valeurs sont imprimées pour le secteur non communal.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ABOUOKRO | — | 44 | 326 | — | 132 | 193 | 326 | 68,3 |
+| ADIKRO (MAMINI) | 1 | 68 | 595 | 11 | 261 | 345 | 606 | 75,8 |
+| ADIKRO-FOUNDI | — | 30 | 229 | — | 104 | 126 | 229 | 82,4 |
+| AHOUNZANKRO | — | 140 | 863 | — | 441 | 422 | 863 | 104,5 |
+| ALLOUKRO | 2 | 130 | 800 | 141 | 462 | 479 | 941 | 96,5 |
+| AYABO | 1 | 52 | 415 | 43 | 198 | 260 | 458 | 76,0 |
+| BOBOKRO | — | 107 | 767 | — | 350 | 417 | 767 | 84,0 |
+| BOKA KOUAMEKRO | — | 104 | 863 | — | 480 | 383 | 863 | 125,4 |
+| BOKASSI | 1 | 33 | 116 | 154 | 131 | 139 | 270 | 94,7 |
+| FETEKRO | 2 | 168 | 783 | 375 | 719 | 439 | 1 158 | 163,9 |
+| FRONDOBO (MAMINI) | 1 | 34 | 198 | 197 | 231 | 164 | 395 | 140,6 |
+| KANGUIERENOU | — | 32 | 205 | — | 114 | 91 | 205 | 125,6 |
+| KIRAKRO | 1 | 133 | 709 | 202 | 555 | 356 | 911 | 155,8 |
+| KOUAKRO (MAMINI) | 1 | 88 | 746 | 7 | 393 | 360 | 753 | 109,4 |
+| KOUBEKRO | — | 35 | 456 | — | 275 | 181 | 456 | 152,0 |
+| KPEKEKRO | — | 205 | 1 652 | — | 880 | 772 | 1 652 | 114,0 |
+| MAMINI | — | 153 | 776 | — | 365 | 411 | 776 | 88,8 |
+| N’DOKRO | 1 | 33 | 257 | 70 | 189 | 138 | 327 | 136,5 |
+| NDRIKRO | — | 11 | 75 | — | 40 | 35 | 75 | 115,2 |
+| SAMINIKRO | 1 | 219 | 1 486 | 75 | 823 | 738 | 1 561 | 111,5 |
+| SARAKAKRO (MAMINI) | — | 276 | 1 579 | — | 819 | 759 | 1 579 | 107,9 |
+| SOMELASSOU | — | 82 | 822 | — | 439 | 383 | 822 | 114,6 |
+| TAKASSOU | — | 90 | 791 | — | 454 | 337 | 791 | 134,5 |
+| TAKIKRO (MAMINI) | — | 168 | 786 | — | 421 | 365 | 786 | 115,4 |
+| TANOU BROUKRO | — | 54 | 385 | — | 190 | 195 | 385 | 97,8 |
+| TIEBISSOU (MAMINI) | 1 | 77 | 344 | 40 | 239 | 145 | 384 | 165,0 |
+| YAO AMOINKRO | 1 | 163 | 618 | 303 | 303 | 418 | 921 | 120,5 |
+| ZOUGBAN | — | 224 | 1 252 | — | 627 | 625 | 1 252 | 100,3 |
+
+**Anomalies et écarts à vérifier — page 57 :**
+- **BOA-75 — Synthèse sous-préfecture / secteur non communal :** 10 836 + 9 674 = 20 510, alors que le total imprimé est 20 509.
+- **BOA-76 — ABOUOKRO :** 132 + 193 = 325, alors que le total imprimé est 326.
+- **BOA-77 — ADIKRO-FOUNDI :** 104 + 126 = 230, alors que le total imprimé est 229.
+- **BOA-78 — SAMINIKRO :** 823 + 738 = 1 561, cohérent avec le total imprimé.
+- **BOA-79 — SARAKAKRO (MAMINI) :** 819 + 759 = 1 578, alors que le total imprimé est 1 579.
+- **BOA-80 — YAO AMOINKRO :** 303 + 418 = 721, alors que le total imprimé est 921 ; rapport 120,5 conservé tel qu’imprimé.
+- Aucune valeur n’a été corrigée.
+
+### 22.21 Clôture de la transcription Bouaké — pages 41 à 57
+
+**Tableaux transcrits et contrôlés visuellement :** pages 41, 42, 43, 44, 45, 46, 47, 49, 51, 53, 54 et 57.
+
+**Pages sans tableau à transcrire dans cette séquence :**
+- Page 48 : carte.
+- Page 50 : carte.
+- Page 52 : carte.
+- Page 55 : photographie.
+- Page 56 : carte.
+
+**État :** la séquence Bouaké demandée, pages 41 à 57, est couverte ; les anomalies BOA-01 à BOA-80 restent ouvertes pour vérification. Les chiffres imprimés n’ont pas été corrigés. La transcription de Sakassou peut commencer dans une étape distincte, après contrôle de cette clôture.
+
+Aucune intervention sur la production, Supabase ou la branche principale.
