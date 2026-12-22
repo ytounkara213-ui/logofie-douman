@@ -1718,3 +1718,46 @@ Synthèse imprimée : 17 campements ; 1 975 ménages ; 14 506 habitants du villa
 - Pages 48, 50 et 52 : cartes ; page 55 : photographie ; page 56 : carte.
 - Pages 51, 53, 54 et 57 : tableaux restant à transcrire.
 - Sakassou reste en attente jusqu’à l’achèvement de la page 57.
+
+
+### 22.15 Sous-préfecture de Brobo — page 51
+
+Page 51 du PDF officiel consultée en rendu visuel agrandi. Code 01303. Synthèse imprimée : 5 campements ; 4 123 ménages ; 22 376 habitants du village noyau ; 404 habitants dans l’ensemble des campements ; 11 261 hommes ; 11 519 femmes ; 22 780 habitants au total ; rapport 97,8. Les mêmes valeurs sont imprimées pour le secteur non communal.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ABOUAKRO (BROBO) | — | 52 | 499 | — | 231 | 269 | 499 | 85,8 |
+| AKROUGBANGBOKRO | 1 | 82 | 600 | 40 | 342 | 298 | 640 | 114,5 |
+| ATTROKRO | — | 54 | 398 | — | 182 | 216 | 398 | 84,3 |
+| BADIO-KOUAMEKRO | — | 102 | 895 | — | 444 | 451 | 895 | 98 |
+| BONGRABO | 1 | 105 | 680 | 221 | 449 | 451 | 901 | 99,5 |
+| BROBO SP | — | 2 695 | 12 764 | — | 6 441 | 6 323 | 12 764 | 101,9 |
+| BROUKRO (BOUAKE) | — | 30 | 325 | — | 155 | 169 | 325 | 91,9 |
+| DJAMALA-KOFFIKRO | — | 24 | 24 | — | 24 | 79 | 136 | 72 |
+| DJAMALAKRO | — | 206 | 206 | — | 477 | 490 | 966 | 97,4 |
+| BANGASSOU | — | 43 | 283 | — | 136 | 147 | 283 | 92,8 |
+| KISSABO | — | 79 | 516 | — | 248 | 268 | 516 | 92 |
+| KOFFI-KOFFIKRO | — | 64 | 456 | — | 456 | 456 | 456 | 88 |
+| KONAN-SUIKRO | 1 | 38 | 165 | 43 | 112 | 96 | 208 | 116,5 |
+| KOUASSI-ATTINKRO | — | 69 | 430 | — | 191 | 239 | 430 | 80,1 |
+| OTTOKOUKRO | — | 42 | 434 | — | 226 | 207 | 434 | 109,2 |
+| PRIKRO (BROBO) | 1 | 73 | 364 | 26 | 185 | 205 | 390 | 90,2 |
+| SAKASSOU (BROBO) | — | 34 | 312 | — | 161 | 151 | 312 | 106,3 |
+| SINANVESSOU (BROBO) | 1 | 331 | 2 153 | 74 | 1 009 | 1 218 | 2 227 | 82,8 |
+
+**Anomalies et écarts à vérifier — page 51 :**
+- **BOA-53 — ABOUAKRO (BROBO) :** 231 + 269 = 500, alors que le total imprimé est 499.
+- **BOA-54 — AKROUGBANGBOKRO :** 342 + 298 = 640, cohérent avec le total imprimé.
+- **BOA-55 — BONGRABO :** 449 + 451 = 900, alors que le total imprimé est 901.
+- **BOA-56 — DJAMALA-KOFFIKRO :** 24 + 79 = 103, alors que le total imprimé est 136 ; rapport 72 également conservé tel qu’imprimé.
+- **BOA-57 — DJAMALAKRO :** le total imprimé du tableau agrandi est 966 ; 477 + 490 = 967. La valeur 966 est conservée.
+- **BOA-58 — KOFFI-KOFFIKRO :** 456 + 456 = 912, alors que le total imprimé est 456 ; rapport 88 conservé tel qu’imprimé.
+- **BOA-59 — OTTOKOUKRO :** 226 + 207 = 433, alors que le total imprimé est 434.
+- Les autres écarts visibles sont conservés sans correction.
+
+### 22.16 État d’avancement Bouaké
+
+- Pages 41 à 47, page 49 et page 51 : transcrites et contrôlées visuellement ; anomalies BOA-01 à BOA-59 ouvertes.
+- Pages 48, 50 et 52 : cartes ; page 55 : photographie ; page 56 : carte.
+- Pages 53, 54 et 57 : tableaux restant à transcrire.
+- Sakassou reste en attente jusqu’à l’achèvement de la page 57.
