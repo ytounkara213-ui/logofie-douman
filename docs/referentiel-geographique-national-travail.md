@@ -1,0 +1,142 @@
+# Tableau de travail 2 — Référentiel géographique national
+
+> LOGÔFIÉ DOUMAN — version de travail documentaire du 22 décembre 2026. Aucun référentiel n'est importé. Les données RGPH et les données administratives sont conservées comme deux sources distinctes tant que leurs rattachements n'ont pas été rapprochés.
+
+## 1. Sources et dates de référence
+
+| Source | Contenu | Date de référence / publication | Usage dans le projet | Réserve |
+|---|---|---|---|---|
+| DGAT, page « Création de circonscriptions administratives » | Circonscriptions administratives, niveaux et textes de création | Page consultée le 22/12/2026 ; la page présente les chiffres 31 régions, 108 départements, 509 sous-préfectures (475 ouvertes), 8 576 villages, 201 communes, 2 districts autonomes | Référence administrative et juridique ; les créations/modifications doivent être contrôlées par décret/arrêté | La page d'accueil DGAT consultée affiche un autre décompte : 31 régions, 111 départements et 494 sous-préfectures. Écart non résolu |
+| DGAT, page d'accueil | État actuel du découpage affiché | Consultée le 22/12/2026 | Signal d'actualisation à examiner | Ne pas fusionner automatiquement avec les chiffres de l'autre page DGAT |
+| ANStat, répertoires des localités RGPH 2021 | Répertoires par région/district avec départements, sous-préfectures, communes, villages, campements, population et ménages | Cartographie censitaire actualisée en 2019 ; dénombrement du 1er au 30/11/2021 ; répertoires publiés après le RGPH 2021 | Référence statistique des localités et de leurs rattachements dans le cadre RGPH | L'ANStat avertit que le classement/rattachement peut différer d'autres répertoires administratifs |
+| ANStat, portail des répertoires | Index des répertoires régionaux | Consulté le 22/12/2026 ; 33 répertoires annoncés | Inventaire des fichiers régionaux à collecter | Télécharger et contrôler chacun des 33 documents avant consolidation |
+
+### Chiffres à conserver avec leur source, jamais comme vérité fusionnée
+
+- DGAT — page « Création de circonscriptions administratives » : 31 régions ; 108 départements ; 509 sous-préfectures, dont 475 ouvertes ; 8 576 villages ; 201 communes ; 2 districts autonomes.
+- DGAT — page d'accueil : 31 régions ; 111 départements ; 494 sous-préfectures ; 2 districts autonomes.
+- ANStat RGPH 2021 : 33 sous-répertoires (régions et districts autonomes), 8 747 localités (dont 69 quartiers-villages) et 77 702 campements inventoriés.
+
+**Décision qualité :** ne pas choisir un total arbitrairement. Pour chaque ligne importable, enregistrer source, version/date et type de rattachement. Faire confirmer les écarts auprès de la DGAT avant de déclarer le référentiel administratif à jour.
+
+## 2. Inventaire des 31 régions — index de travail
+
+La liste ci-dessous est un index initial de noms de régions. Elle ne remplace pas les 33 répertoires ANStat et ne constitue pas une table complète de leurs subdivisions.
+
+| Région | District de rattachement affiché dans le portail RGPH | Répertoire PDF collecté ? | Départements rapprochés ? | Contrôle |
+|---|---|---|---|---|
+| Agnéby-Tiassa | District des Lagunes | Non | Non | À extraire |
+| Bafing | District du Woroba | Non | Non | À extraire |
+| Bagoué | District des Savanes | Non | Non | À extraire |
+| Bélier | District des Lacs | Non | Non | À extraire |
+| Béré | District du Woroba | Non | Non | À extraire |
+| Bounkani | District du Zanzan | Non | Non | À extraire |
+| Cavally | District des Montagnes | Non | Non | À extraire |
+| Folon | À vérifier dans le répertoire | Non | Non | À extraire |
+| Gbêkê | À vérifier dans le répertoire | Non | Non | À extraire |
+| Gôh | À vérifier dans le répertoire | Non | Non | À extraire |
+| Grands-Ponts | À vérifier dans le répertoire | Non | Non | À extraire |
+| Guémon | À vérifier dans le répertoire | Non | Non | À extraire |
+| Hambol | À vérifier dans le répertoire | Non | Non | À extraire |
+| Haut-Sassandra | À vérifier dans le répertoire | Non | Non | À extraire |
+| Indénié-Djuablin | À vérifier dans le répertoire | Non | Non | À extraire |
+| Iffou | À vérifier dans le répertoire | Non | Non | À extraire |
+| Kabadougou | À vérifier dans le répertoire | Non | Non | À extraire |
+| La Mé | À vérifier dans le répertoire | Non | Non | À extraire |
+| Lôh-Djiboua | À vérifier dans le répertoire | Non | Non | À extraire |
+| Marahoué | À vérifier dans le répertoire | Non | Non | À extraire |
+| Moronou | À vérifier dans le répertoire | Non | Non | À extraire |
+| Nawa | À vérifier dans le répertoire | Non | Non | À extraire |
+| N'Zi | À vérifier dans le répertoire | Non | Non | À extraire |
+| Poro | À vérifier dans le répertoire | Non | Non | À extraire |
+| San-Pédro | À vérifier dans le répertoire | Non | Non | À extraire |
+| Sud-Comoé | À vérifier dans le répertoire | Non | Non | À extraire |
+| Tonkpi | À vérifier dans le répertoire | Non | Non | À extraire |
+| Tchologo | À vérifier dans le répertoire | Non | Non | À extraire |
+| Worodougou | À vérifier dans le répertoire | Non | Non | À extraire |
+| Yamoussoukro | À vérifier dans le répertoire | Non | Non | À extraire |
+| Zanzan | À vérifier dans le répertoire | Non | Non | À extraire |
+
+Les deux districts autonomes à documenter comme entités territoriales particulières sont :
+- District autonome d'Abidjan
+- District autonome de Yamoussoukro
+
+Attention : Yamoussoukro apparaît aussi comme nom de région dans les listes administratives/statistiques. Il faut distinguer les identifiants et types d'entité « région » et « district autonome », même lorsque le libellé se ressemble.
+
+## 3. Tableau maître des entités géographiques — structure de collecte
+
+Une ligne représente une entité géographique. Les relations ne doivent pas être forcées dans une chaîne parent-enfant unique : les rattachements administratifs et statistiques doivent pouvoir être conservés séparément.
+
+| Champ | Description | Exemple de valeur | Règle de validation |
+|---|---|---|---|
+| entity_id | Identifiant interne de travail | GEO-000001 | Unique ; ne pas le présenter comme code officiel |
+| official_code | Code officiel s'il existe dans la source | À extraire | Vide tant qu'aucun code n'est confirmé |
+| entity_name | Libellé de référence de la source | Agnéby-Tiassa | Respecter l'orthographe officielle |
+| entity_type | Type d'entité | region, department, sub_prefecture, commune, village, neighborhood, campement, autonomous_district | Valeur contrôlée, sans confusion entre types |
+| parent_entity_id | Parent dans le rattachement considéré | ID du parent | Ne remplir qu'après vérification de la relation |
+| relation_type | Nature du lien | administrative / statistical_rgph / territorial | Obligatoire si un parent est indiqué |
+| district_name | District associé | District des Lagunes | Rattachement sourcé, pas déduit du seul nom |
+| region_name | Région associée | Agnéby-Tiassa | Rattachement sourcé |
+| department_name | Département associé | À extraire | Rattachement sourcé |
+| sub_prefecture_name | Sous-préfecture associée | À extraire | Rattachement sourcé |
+| commune_name | Commune associée | À extraire | Ne pas supposer qu'elle est le parent administratif de chaque village |
+| locality_name | Ville, village ou quartier | À extraire | Conserver le type indiqué dans la source |
+| campement_name | Campement associé | À extraire | Le campement peut être une entité liée à une localité/sous-préfecture selon le répertoire |
+| source_org | Organisme producteur | ANStat / DGAT | Obligatoire |
+| source_document | Titre ou nom du fichier source | Répertoire RGPH 2021 — région … | Obligatoire |
+| source_url | URL exacte du document | URL PDF | Obligatoire |
+| source_reference_date | Date de référence des données | 2021-11 ou date du texte | Obligatoire |
+| checked_on | Date de vérification | 2026-12-22 | Obligatoire |
+| record_status | État du contrôle | à extraire / rapproché / confirmé / conflit / obsolète | Obligatoire |
+| notes | Écart, homonyme, variante, précision | À renseigner | Décrire les anomalies sans les corriger silencieusement |
+
+## 4. Exemples de lignes — uniquement pour illustrer le format
+
+| entity_name | entity_type | parent / relation | Source | Date de référence | Statut |
+|---|---|---|---|---|---|
+| Côte d'Ivoire | country | — | Référentiel national | À préciser | À confirmer |
+| District autonome d'Abidjan | autonomous_district | Entité territoriale particulière | DGAT / ANStat | Source à versionner | À rapprocher |
+| Agnéby-Tiassa | region | District des Lagunes (rattachement affiché au portail RGPH) | ANStat RGPH 2021 | RGPH 2021 | Nom identifié ; subdivisions à extraire |
+| Agboville | chef_lieu / city (à préciser selon source) | Région Agnéby-Tiassa | Portail ANStat | RGPH 2021 | Ne pas créer une entité de type commune sans vérifier le document |
+| Localité exemple | village / quartier / campement | À extraire du PDF régional | ANStat RGPH 2021 | RGPH 2021 | Ligne illustrative, non importable |
+
+Les lignes marquées « exemple » ne sont pas des données prêtes à importer.
+
+## 5. Registre des 33 répertoires régionaux
+
+Le portail ANStat annonce 33 répertoires : un par région et district autonome. Pour chaque document, compléter la fiche suivante :
+
+| N° | Nom du PDF | Entité couverte | URL PDF | Téléchargé | Date de référence | Contrôle des rattachements | Doublons détectés |
+|---:|---|---|---|---|---|---|---|
+| 1 à 33 | À relever depuis le portail | Région ou district autonome | À relever | Non | RGPH 2021 | Non | Non |
+
+Ne pas considérer le registre comme complet tant que les 33 liens et les 33 documents n'ont pas été contrôlés.
+
+## 6. Contrôles de doublons et d'incohérences
+
+| Contrôle | Risque | Règle de détection / traitement |
+|---|---|---|
+| Même nom, entités différentes | Deux villages ou communes homonymes | Identifiant distinct + rattachement complet ; ne jamais fusionner sur le nom seul |
+| Variantes orthographiques | Accents, apostrophes, traits d'union, graphies anciennes | Conserver le libellé source et ajouter les alias de recherche |
+| Type d'entité différent | Ville, commune, village ou quartier confondus | Garder entity_type propre à chaque source |
+| Rattachement contradictoire | Parent DGAT différent du rattachement RGPH | Conserver deux relations sourcées et marquer « conflit » |
+| Localité absente du référentiel | Hameau/localité nouvelle ou nom usuel | Saisie temporaire non normalisée, puis contrôle humain ; ne pas inventer de rattachement |
+| Campement dupliqué | Même nom dans plusieurs localités | Distinguer par parent et source ; pas de déduplication sur nom seul |
+| Changement administratif | Nouvelle création, suppression ou transfert | Historiser la date d'effet et le texte de création |
+| Compte total discordant | Pages DGAT non synchronisées | Garder les chiffres avec URL/date ; demander une confirmation officielle |
+| Coordonnées manquantes | Localité sans GPS | Ne pas bloquer l'enregistrement ; coordonnées facultatives |
+
+## 7. Sources officielles
+
+1. DGAT — création de circonscriptions administratives : https://dgat.interieur.gouv.ci/creation-de-circonscriptions-administratives/
+2. DGAT — page d'accueil et chiffres affichés : https://dgat.interieur.gouv.ci/
+3. ANStat — portail des répertoires RGPH 2021 : https://rp2021.anstat.ci/repertoires
+4. ANStat — exemple de répertoire régional et préface expliquant la méthode et les limites : https://api-rp2021.anstat.ci/documents/repertoires/3135eceb-a15c-4ef3-b146-8c296b1cc26b.pdf
+5. DGI — liste des régions (source publique complémentaire, à ne pas substituer à la DGAT) : https://fiscalitelocale.dgi.gouv.ci/regions.php
+6. DGI — liste des communes (source publique complémentaire, à rapprocher des textes DGAT) : https://www.fiscalitelocale.dgi.gouv.ci/communes.php
+
+## 8. Limites et suite
+
+Ce tableau est une structure de collecte et de rapprochement, pas un fichier national exhaustif. Les 8 747 localités et 77 702 campements du RGPH 2021 ne sont pas recopiés ici : ils doivent être extraits des 33 documents régionaux, avec leur rattachement et leur provenance. Les créations administratives postérieures au RGPH doivent ensuite être rapprochées avec les textes DGAT les plus récents.
+
+Aucune table SQL, migration, import, modification de l'application ou synchronisation automatique n'est autorisée par ce document.
