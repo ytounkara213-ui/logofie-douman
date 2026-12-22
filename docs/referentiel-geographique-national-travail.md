@@ -146,3 +146,96 @@ Ne pas considérer le registre comme complet tant que les 33 liens et les 33 doc
 Ce tableau est une structure de collecte et de rapprochement, pas un fichier national exhaustif. Les 8 747 localités et 77 702 campements du RGPH 2021 ne sont pas recopiés ici : les 33 entrées de l'index sont désormais inventoriées, mais les PDF individuels et leurs lignes doivent encore être collectés, extraits et contrôlés avec leur rattachement et leur provenance. Les créations administratives postérieures au RGPH doivent ensuite être rapprochées avec les textes DGAT les plus récents.
 
 Aucune table SQL, migration, import, modification de l'application ou synchronisation automatique n'est autorisée par ce document.
+
+
+## 9. Journal de collecte et d'extraction — contrôle du 22/12/2026
+
+### 9.1 État réel d'accès aux sources
+
+Le portail officiel ANStat confirme la disponibilité de 33 répertoires sur 33 territoires. Il décrit les documents comme des répertoires par région/district, contenant les localités, la population et les ménages. La page de répertoire est consultable dans l'index public, mais son ouverture directe n'a pas fonctionné dans l'environnement de collecte utilisé pour ce contrôle.
+
+| Élément | Résultat vérifié | État |
+|---|---|---|
+| Portail ANStat des 33 répertoires | Index public listant 33 territoires | Confirmé |
+| PDF du Gbêkê | URL PDF officielle identifiée ; contenu indexé consultable | Source identifiée ; téléchargement binaire non confirmé |
+| PDF des 32 autres territoires | Aucun lien PDF direct vérifié pendant cette session | À récupérer |
+| Préface méthodologique commune | Confirme 33 sous-répertoires, 8 747 localités et 77 702 campements ; cartographie 2019 et dénombrement du 1er au 30 novembre 2021 | Confirmé |
+| Avertissement ANStat | Le répertoire est statistique et peut différer des répertoires administratifs sur les rattachements et la classification village/campement | Confirmé |
+
+**Précision importante :** la mention « 33 répertoires disponibles » sur le portail ne signifie pas que les 33 PDF ont été téléchargés et extraits dans le présent chantier. Aucun des 32 PDF non vérifiés ne doit être marqué comme collecté.
+
+### 9.2 Première extraction vérifiable — région du Gbêkê
+
+Source PDF officielle identifiée :
+https://api-rp2021.anstat.ci/documents/repertoires/3135eceb-a15c-4ef3-b146-8c296b1cc26b.pdf
+
+Métadonnées visibles dans le document : « RGPH 2021 — Répertoire des localités : Région du Gbêkê », publication © ANStat, décembre 2024.
+
+| Indicateur du tableau récapitulatif régional | Valeur publiée | État |
+|---|---:|---|
+| Départements | 4 | Extrait du tableau récapitulatif |
+| Sous-préfectures listées | 20 | Extrait du tableau récapitulatif |
+| Communes | 8 | Extrait du tableau récapitulatif |
+| Localités | 644 | Extrait du tableau récapitulatif |
+| Campements | 566 | Extrait du tableau récapitulatif |
+| Population totale | 1 352 900 | Extrait du tableau récapitulatif |
+
+Ces chiffres sont des agrégats de contrôle. Ils ne remplacent pas l'extraction des lignes individuelles des villages et campements.
+
+### 9.3 Anomalie candidate observée — homonymie à ne pas fusionner
+
+Dans les extraits indexés du PDF du Gbêkê, le libellé **MESSOUKRO** apparaît dans les tableaux de la sous-préfecture de N'Guessankro et de celle de Diabo. Les deux sous-préfectures sont rattachées à des départements différents dans le tableau récapitulatif régional.
+
+| Libellé observé | Parent statistique observé | Contrôle |
+|---|---|---|
+| MESSOUKRO | Sous-préfecture de N'Guessankro | Candidat homonyme |
+| MESSOUKRO | Sous-préfecture de Diabo | Candidat homonyme |
+
+**Décision :** conserver deux enregistrements provisoires distincts. Ce n'est pas un doublon démontré : un nom identique avec deux parents différents peut désigner deux localités distinctes. Il faudra contrôler les pages complètes et les rattachements avant toute normalisation.
+
+### 9.4 Rapprochement administratif : règle confirmée par les textes DGAT
+
+La DGAT rappelle que l'organisation déconcentrée comprend les régions, départements, sous-préfectures et villages. Les communes relèvent de la décentralisation ; les districts autonomes constituent une entité territoriale particulière. Les textes de création/modification doivent donc être conservés comme preuves des rattachements administratifs.
+
+L'avertissement du répertoire ANStat précise lui-même que les rattachements statistiques peuvent différer de ceux d'autres répertoires administratifs et que la classification village/campement peut varier. En conséquence :
+
+1. garder une relation statistique RGPH 2021 ;
+2. garder séparément une relation administrative DGAT, datée et sourcée ;
+3. signaler les divergences sans écraser l'une par l'autre ;
+4. n'utiliser les communes comme rattachement que lorsque la source établit explicitement ce lien ;
+5. conserver l'historique des décrets/arrêtés et leur date d'effet.
+
+### 9.5 Registre des livrables avant clôture de la collecte
+
+| Livrable | Critère de clôture | État au 22/12/2026 |
+|---|---|---|
+| 33 PDF sources | 33 URL officielles, fichiers récupérés, taille et empreinte SHA-256 conservées | Non clôturé ; un PDF identifié, téléchargement non confirmé |
+| Extraction des territoires | 33 tableaux récapitulatifs avec totaux départements/sous-préfectures/communes/localités/campements | Partielle : Gbêkê seulement |
+| Extraction des localités | Toutes les lignes individuelles, type, parent, code source et population lorsqu'elle existe | Non clôturée |
+| Extraction des campements | Chaque campement identifiable avec son parent et la provenance de la ligne | Non clôturée |
+| Détection de doublons | Comparaison exacte, normalisée et phonétique, sans fusion automatique | Préliminaire seulement |
+| Rapprochement DGAT | Comparaison avec les textes administratifs en vigueur et historique des changements | Non clôturé |
+| Rapport d'écarts | Liste des homonymes, variantes, rattachements divergents et données manquantes | À produire après extraction complète |
+
+### 9.6 Méthode de contrôle des doublons à appliquer à l'ensemble des données
+
+Pour chaque localité/campement, conserver au minimum : libellé source, libellé normalisé de comparaison, type statistique, région, département, sous-préfecture, commune si mentionnée, code éventuel, numéro de page, document source et date de référence.
+
+Les rapprochements seront classés en quatre catégories :
+
+- **Doublon exact probable** : même libellé normalisé, même type et même rattachement ; vérification de page requise.
+- **Homonyme** : même libellé, mais parents ou types différents ; conserver séparément.
+- **Variante orthographique** : différences d'accents, apostrophes, espaces ou graphies ; conserver le libellé source et proposer un alias.
+- **Conflit de rattachement** : même entité présumée avec des parents statistiques et administratifs différents ; ne pas fusionner avant preuve officielle.
+
+Une comparaison phonétique peut faire remonter des candidats, mais ne constitue jamais à elle seule une preuve de doublon.
+
+### Sources complémentaires
+
+- Portail ANStat des répertoires : https://rp2021.anstat.ci/repertoires
+- Préface et avertissement du répertoire RGPH 2021 (PDF Gbêkê, pages 5 et 7) : https://api-rp2021.anstat.ci/documents/repertoires/3135eceb-a15c-4ef3-b146-8c296b1cc26b.pdf
+- Tableau récapitulatif régional du Gbêkê (PDF, page 9) : même PDF, page 9.
+- DGAT — création des circonscriptions administratives : https://dgat.interieur.gouv.ci/creation-de-circonscriptions-administratives/
+- DGAT — organisation de l'administration du territoire et textes de création : https://dgat.interieur.gouv.ci/administration-du-territoire/
+
+**Limite de cette mise à jour :** la collecte des 33 PDF et l'extraction exhaustive ne sont pas terminées. Ce journal enregistre les éléments effectivement vérifiés et empêche de présenter une collecte partielle comme un référentiel national complet. Aucun code applicatif, SQL, schéma, base de données, migration ou déploiement n'est modifié.
