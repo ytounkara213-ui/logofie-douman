@@ -830,3 +830,81 @@ Le tableau récapitulatif de la page imprimée 9 est maintenant extrait et consi
 - Archivage binaire du nouveau PDF : non achevé.
 - Toutes les anomalies restent ouvertes.
 - Aucun changement technique : aucun code, SQL, schéma, base de données, migration, déploiement ou fusion n'a été touché.
+
+
+## 17. Gbêkê — archivage binaire obtenu et première vérification visuelle
+
+### 17.1 Acquisition et empreinte du fichier
+
+Le PDF officiel fourni dans la conversation a été ouvert et contrôlé comme fichier binaire réel. Il s'agit de **« Répertoire des localités — Région du Gbêkê »**, ANStat, décembre 2024.
+
+- Nombre de pages : 94.
+- Taille exacte : 29 532 008 octets.
+- Format : PDF 1.4, non chiffré.
+- Copie d'archive créée dans l'espace de travail : `ANStat_RGPH2021_Repertoire_localites_Gbeke_Decembre_2024.pdf`.
+- SHA-256 : `d5d28a7ed3fc7dca5b2b090542d27b492e6f94b8d77bbad9f5bd1204aa9db149`.
+
+Cette copie est une archive de travail téléchargeable depuis la conversation. Elle n'a pas été ajoutée au dépôt GitHub : le dépôt documentaire conserve les transcriptions et le journal de provenance, tandis que le PDF original est conservé séparément comme pièce source.
+
+### 17.2 Vérification visuelle des tableaux récapitulatifs
+
+Les images originales des pages imprimées 9 et 13 ont été rendues et comparées au texte extrait.
+
+| Page imprimée | Tableau | Valeur du nombre de campements |
+|---|---|---:|
+| 9 | Tableau 1 — sous-préfectures de la région | 566 |
+| 13 | Tableau régional — ensemble région | 567 |
+
+Le contrôle visuel confirme donc une divergence réelle dans le PDF, et non une simple erreur d'extraction de texte.
+
+Détail de rapprochement :
+- Page 9, somme des campements des 20 sous-préfectures : 566.
+- Page 9, sous-préfectures du département de Bouaké : 157 + 17 + 5 + 8 + 14 = 201.
+- Page 9, ligne Bouaké du tableau départemental de la page 13 : 202.
+- Page 13, somme des quatre départements : 184 + 114 + 202 + 67 = 567.
+
+**Anomalie GBK-01 — ouverte :** le tableau de la page 9 et celui de la page 13 ne concordent pas sur le nombre total de campements (566 contre 567). L'écart se retrouve dans le département de Bouaké (201 par somme des sous-préfectures contre 202 sur la ligne départementale). Aucune valeur n'est corrigée ni privilégiée sans confirmation ANStat.
+
+### 17.3 Première vérification visuelle des tableaux de sous-préfecture
+
+Les tableaux des pages imprimées 81, 83 et 84 ont été comparés à leurs rendus visuels.
+
+**Page 81 — Ayou-Sokpa (code 03601)**
+
+| Localité | Campements | Ménages | Village noyau | Ensemble campements | Hommes | Femmes | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| AYAOU-SOKPA | 19 | 1 517 | 4 888 | 2 039 | 3 796 | 3 131 | 6 927 |
+| SRAN-BELAKRO | 2 | 1 154 | 4 978 | 1 228 | 3 241 | 2 965 | 6 206 |
+| SRAN-BONDOSSOU | 10 | 760 | 2 540 | 606 | 1 772 | 1 374 | 3 146 |
+| **Ensemble sous-préfecture** | **31** | **3 431** | **12 405** | **3 873** | **8 809** | **7 469** | **16 278** |
+
+Le rendu visuel confirme les trois lignes et les totaux affichés.
+
+**Pages 83–84 — Dibri-Asrikro (code 03602)**
+
+Les tableaux des deux pages ont été lus visuellement. Les premières lignes de la page 83 comprennent notamment : AFFELIKRO, AGBAYANOUAN, AHALE KPANGBASSOU, AHALEKPLI, AHUI-NIAMIENKRO, AKPOKRO, ALLOUBOTI, ANGAMANKRO, ANGAN KOUADIOKRO, ANOUGBLEKRO, APPIAKRO, ASSAMOIKRO, BAKADJASSOU, BELLA AHOUKRO, BONDA, BONDOUKOU-KPLI, DIBRI-ASRIKRO, DILA, DJONGONOUAN, FOTO-KOUAMEKRO et plusieurs localités GBANI.
+
+La page 84 poursuit la liste avec GOGONOUAN, GOHOUNOUAN, GOLIBO, KOKONI-SAKASSOU, KOMOKONOUAN, KPETESSOU, LATANI-AKANZAKRO, LATANI KOUASSIAKAKRO, MAMELA PLI II, MAMELA-PLI I, MEBO, MOLOUKRO, N’DAKRO, N’GANDOBONOU, N’GUESSAN POKOUKRO, OUASSOU, SANGUIEKRO, SOLA-AHOUGNANOU, SOLA-BONI BROUKRO, SOLLA TENGBE, SUIBONOU et YA-ASSEKRO.
+
+**Anomalie DIB-01 — ouverte :** page 84, ligne SUIBONOU : le tableau affiche 178 hommes, 192 femmes et un total de 192, alors que les deux effectifs sexués donnent 370. La valeur imprimée 192 est conservée comme telle dans le relevé ; 370 est seulement le résultat arithmétique du rapprochement, pas une correction officielle.
+
+**Anomalie DIB-02 — ouverte :** page 84, ligne YA-ASSEKRO : le tableau affiche 66 hommes, 66 femmes et un total de 135. Les effectifs sexués donnent 132. La valeur imprimée 135 est conservée ; aucune correction n'est appliquée.
+
+**Contrôle visuel effectué :** pages imprimées 9, 13, 81, 83 et 84. Ce contrôle est partiel et ne vaut pas certification des 94 pages.
+
+### 17.4 Suite des transcriptions et contrôles
+
+- Continuer les tableaux nominatifs des sous-préfectures du Gbêkê, page par page, en conservant les tirets comme tirets et les valeurs imprimées telles quelles.
+- Étendre le contrôle visuel aux autres tableaux de Béoumi, Botro, Bouaké et Sakassou.
+- Calculer les sommes des tableaux seulement comme contrôles arithmétiques séparés ; ne jamais remplacer une valeur imprimée sans preuve officielle.
+- Conserver GBK-01, DIB-01 et DIB-02 ouvertes jusqu'à confirmation par une source ANStat ou une édition corrigée.
+- Reprendre parallèlement les transcriptions Agnéby-Tiassa et Tchologo, sans présenter les pages non comparées visuellement comme certifiées.
+
+### 17.5 État après réception du PDF
+
+- PDF Gbêkê : **reçu et archivé dans l'espace de travail de cette conversation** ; empreinte SHA-256 calculée.
+- Vérification visuelle : **partiellement effectuée** sur les pages 9, 13, 81, 83 et 84.
+- Transcriptions Gbêkê : **en cours** ; tableaux nominatifs à poursuivre.
+- Anomalies GBK-01, DIB-01 et DIB-02 : **ouvertes**.
+- XLS des fiches territoriales : toujours non archivés.
+- Aucun code, SQL, schéma, base de données, migration, déploiement ou fusion n'a été touché.
