@@ -1588,3 +1588,92 @@ Page 45 du PDF officiel consultée en rendu visuel agrandi. Transcription du tab
 - Pages 41 à 45 : transcrites et contrôlées visuellement ; anomalies BOA-01 à BOA-29 ouvertes.
 - Pages 46 à 57 : restent à examiner et transcrire selon le sommaire.
 - Sakassou reste en attente jusqu’à la fin de Bouaké.
+
+
+### 22.10 Sous-préfecture de Bouaké — page 46
+
+Page 46 du PDF officiel consultée en rendu visuel agrandi. La page ouvre le tableau du secteur non communal. Synthèse imprimée : 58 campements ; 4 528 ménages ; 27 463 habitants du village noyau ; 2 442 habitants dans l’ensemble des campements ; 15 912 hommes ; 13 992 femmes ; 29 905 habitants au total ; rapport 113,7.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| DJEKRO (ASSENDRE) | — | 38 | 309 | — | 174 | 134 | 309 | 129,9 |
+| ABOKRO (BOUAKE) | — | 53 | 364 | — | 199 | 165 | 364 | 120,5 |
+| ADIEKANKRO | — | 80 | 528 | — | 276 | 252 | 528 | 109,7 |
+| ADJOUGBOTI | — | 33 | 206 | — | 104 | 103 | 206 | 101 |
+| AFFOUVANSSOU | — | 114 | 952 | — | 952 | 430 | 952 | 121,1 |
+| AHOUSSI TAKIKRO | — | 57 | 609 | — | 336 | 273 | 609 | 123,3 |
+| AKAKRO (BOUAKE) | — | 142 | 844 | — | 520 | 324 | 844 | 160,8 |
+| AKPLAASSOUMANKRO | — | 131 | 709 | — | 366 | 344 | 709 | 106,5 |
+| AKPOKRO (BOUAKE) | — | 28 | 519 | — | 277 | 242 | 519 | 114,4 |
+| AKROU KOUADIOKRO | 7 | 84 | 343 | 285 | 384 | 244 | 628 | 157,1 |
+| ALLAKRO | 4 | 199 | 850 | 347 | 637 | 560 | 1 197 | 113,6 |
+| ALLOMANOU | 18 | 224 | 1 061 | 131 | 595 | 596 | 1 192 | 99,8 |
+| AMOIN KANOUKRO | — | 215 | 1 132 | — | 629 | 503 | 1 132 | 125,0 |
+| ASSANDREKO | — | 25 | 207 | — | 124 | 84 | 207 | 148,1 |
+| ASSANKOUADIOKRO | — | 64 | 298 | — | 153 | 145 | 298 | 105,8 |
+| ASSOUAKRO (BOUAKE) | — | 94 | 367 | — | 193 | 173 | 367 | 111,6 |
+| ASSOUMAN-DIEKRO | — | 173 | 1 140 | — | 571 | 569 | 1 140 | 100,4 |
+| BAMORO-GARE | — | 86 | 355 | — | 178 | 178 | 355 | 100,0 |
+| BAMORO-VILLAGE | — | 168 | 971 | — | 492 | 479 | 971 | 102,6 |
+| BESSERI-TAKIKRO | — | 160 | 1 105 | — | 571 | 534 | 1 105 | 106,9 |
+| FORO-FORO -DJIGBE | 3 | 161 | 378 | 375 | 419 | 334 | 753 | 125,3 |
+| GODOKRO | — | 122 | 837 | — | 457 | 381 | 837 | 120,0 |
+| KONANKRO-MIZRON | — | 202 | 1 813 | — | 925 | 888 | 1 813 | 104,2 |
+| KOUADIOKRO | — | 12 | 149 | — | 78 | 71 | 149 | 110,4 |
+
+**Anomalies et écarts à vérifier — page 46 :**
+- **BOA-30 — ADJOUGBOTI :** 104 + 103 = 207, alors que le total imprimé est 206.
+- **BOA-31 — AFFOUVANSSOU :** 952 hommes + 430 femmes ne correspond pas au total imprimé 952 ; le rapport imprimé est 121,1. Conserver les trois valeurs.
+- **BOA-32 — AKPLAASSOUMANKRO :** 366 + 344 = 710, alors que le total imprimé est 709.
+- **BOA-33 — AKROU KOUADIOKRO :** 384 + 244 = 628 ; total imprimé 628, cohérent.
+- **BOA-34 — ALLOMANOU :** 595 + 596 = 1 191, alors que le total imprimé est 1 192.
+- **BOA-35 — ASSANDREKO :** 124 + 84 = 208, alors que le total imprimé est 207.
+- **BOA-36 — ASSOUAKRO (BOUAKE) :** 193 + 173 = 366, alors que le total imprimé est 367.
+- **BOA-37 — BAMORO-GARE :** 178 + 178 = 356, alors que le total imprimé est 355.
+- **BOA-38 — GODOKRO :** 457 + 381 = 838, alors que le total imprimé est 837.
+- **BOA-39 — Synthèse secteur non communal :** 15 912 + 13 992 = 29 904, alors que le total imprimé est 29 905.
+- Les valeurs sont conservées sans correction.
+
+### 22.11 Sous-préfecture de Bouaké — page 47
+
+Page 47 du PDF officiel consultée en rendu visuel agrandi. Le tableau poursuit le secteur non communal :
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| KOUAKOU-MIANKRO | — | 74 | 320 | — | 176 | 145 | 320 | 121,2 |
+| KOUAKRO-MIZRON | — | 92 | 683 | — | 351 | 332 | 683 | 105,7 |
+| KOUAME-ASSEKRO | — | 37 | 187 | — | 99 | 88 | 187 | 113,3 |
+| LAMA-AMANIKRO | — | 87 | 462 | — | 238 | 224 | 462 | 106 |
+| LATTEMA-KOFFIKRO | 3 | 18 | 87 | 28 | 76 | 39 | 115 | 194,6 |
+| N’DRI-KOUAKOUKRO (NDRI KOUAKOUKRO) | — | 75 | 834 | — | 449 | 385 | 834 | 116,8 |
+| N’DRIKRO | — | 71 | 825 | — | 401 | 424 | 825 | 94,5 |
+| N-DENOU (BOUAKE) | 2 | 489 | 489 | 50 | 305 | 235 | 539 | 129,7 |
+| NDOUA-KOUAMEKRO | — | 49 | 459 | — | 252 | 207 | 459 | 121,4 |
+| N’GATTA-SAKASSOU | — | 145 | 611 | — | 303 | 308 | 611 | 98,6 |
+| N’GUESSANKRO (BOUAKE) | — | 131 | 969 | — | 483 | 485 | 969 | 99,6 |
+| N’VALIKRO (TABACO) | 5 | 107 | 535 | 327 | 476 | 386 | 862 | 123,3 |
+| SIBIRIKRO | 5 | 132 | 620 | 140 | 404 | 356 | 760 | 113,4 |
+| SOTTIKRO | 9 | 170 | 637 | 89 | 417 | 310 | 726 | 134,5 |
+| TCHIMOU-ASSEKRO | — | 196 | 1 251 | — | 614 | 637 | 1 251 | 96,5 |
+| TOUNGBAKRO | — | 35 | 738 | — | 404 | 334 | 738 | 120,9 |
+| YANGAKRO | 2 | 208 | 547 | 670 | 653 | 564 | 1 217 | 115,9 |
+| YEBOUEKRO (FAARIS) | — | 108 | 859 | — | 480 | 379 | 859 | 126,8 |
+| AMANIKRO PREPRESSOU | — | 36 | 302 | — | 152 | 150 | 302 | 101,4 |
+
+**Anomalies et écarts à vérifier — page 47 :**
+- **BOA-40 — KOUAKOU-MIANKRO :** 176 + 145 = 321, alors que le total imprimé est 320.
+- **BOA-41 — LATTEMA-KOFFIKRO :** 76 + 39 = 115, cohérent avec le total imprimé.
+- **BOA-42 — N-DENOU (BOUAKE) :** 305 + 235 = 540, alors que le total imprimé est 539.
+- **BOA-43 — N’GUESSANKRO (BOUAKE) :** 483 + 485 = 968, alors que le total imprimé est 969.
+- **BOA-44 — N’VALIKRO (TABACO) :** 476 + 386 = 862, cohérent avec le total imprimé.
+- **BOA-45 — SOTTIKRO :** 417 + 310 = 727, alors que le total imprimé est 726.
+- **BOA-46 — YANGAKRO :** 653 + 564 = 1 217, cohérent avec le total imprimé.
+- Les valeurs sont conservées sans correction.
+
+### 22.12 État d’avancement Bouaké
+
+- Pages 41 à 47 : transcrites et contrôlées visuellement ; anomalies BOA-01 à BOA-46 ouvertes.
+- Page 48 : carte, pas de tableau de localités à transcrire.
+- Pages 49, 51, 53, 54 et 57 : tableaux à transcrire.
+- Page 50 et page 52 : cartes ; page 55 : photographie ; page 56 : carte.
+- Sakassou reste en attente jusqu’à l’achèvement de la page 57.
