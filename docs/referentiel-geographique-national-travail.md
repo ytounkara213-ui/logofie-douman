@@ -382,3 +382,93 @@ Les trois départements nommés dans la présentation sont Ferkessédougou, Kong
 - Aucune comparaison inter-territoires exhaustive, aucun contrôle national de doublons et aucun rapprochement final DGAT ne sont déclarés.
 - Les PDF n'ont pas été archivés localement ; tailles et empreintes SHA-256 restent à établir après téléchargement effectif.
 - Aucune modification technique de LOGÔFIÉ DOUMAN n'est effectuée.
+
+
+## 12. Poursuite de l'extraction détaillée — passe du 22/12/2026
+
+### 12.1 Sources et méthode
+
+Les deux PDF ci-dessous ont été ouverts sur le portail officiel ANStat et leur texte/tabulations ont été consultés en ligne. Cela ne signifie pas que les fichiers binaires ont été téléchargés dans l'espace de travail : aucun fichier local ni empreinte SHA-256 ne sont revendiqués.
+
+| Territoire | Source officielle | État de consultation | Périmètre consulté |
+|---|---|---|---|
+| Agnéby-Tiassa | https://rp2021.anstat.ci/wp-content/uploads/2025/04/Repertoire-des-Localites-Agneby-Tiassa.pdf | PDF ouvert, texte intégral indexé | Pages imprimées 5 à 69 ; tableaux détaillés partiellement retranscrits |
+| Tchologo | https://rp2021.anstat.ci/wp-content/uploads/2025/04/Repertoire-des-Localites-Tchologo.pdf | PDF ouvert, texte intégral indexé | Pages imprimées 5 à 51 ; sommaire, synthèse et plusieurs planches détaillées consultés |
+
+Le portail ANStat affiche 33 répertoires disponibles. Cependant, la recherche effectuée dans cette passe n'a pas permis de confirmer un troisième lien PDF direct téléchargeable avec son adresse exacte. Les fiches territoriales d'Abidjan, Grands-Ponts, Bounkani, Worodougou, Haut-Sassandra et La Mé exposent bien un téléchargement XLS « Répertoire des localités » ; ces XLS ne sont pas des PDF et leurs URL binaires directes n'ont pas encore été récupérées. Ils restent donc des sources candidates à collecter, non des fichiers obtenus.
+
+### 12.2 Agnéby-Tiassa — nouvelles lignes de localités transcrites
+
+Les noms ci-dessous sont repris des tableaux de sous-préfecture. Le nombre de campements est la valeur imprimée sur la ligne de la localité ; le tiret signifie qu'aucun nombre n'est indiqué dans la cellule, et ne doit pas être converti en zéro.
+
+| Département | Sous-préfecture | Localité source | Campements indiqués |
+|---|---|---|---:|
+| Agboville | Agboville | Boka-Oho | 1 |
+| Agboville | Agboville | Ehoueguie | — |
+| Agboville | Agboville | Grand-Yapo | 22 |
+| Agboville | Agboville | Offa | 45 |
+| Agboville | Agboville | Offompo | 18 |
+| Agboville | Agboville | Petit-Yapo | — |
+| Agboville | Agboville | Yapo-Gare | 1 |
+| Agboville | Agboville | Yapo-Kpa | — |
+| Agboville | Attobrou | Attobrou | 24 |
+| Agboville | Attobrou | Boguie | 15 |
+| Agboville | Attobrou | Copa | 21 |
+| Agboville | Attobrou | Segu ie | 14 |
+| Agboville | Attobrou | Yadio | 11 |
+
+**Note de transcription :** la graphie « SEGUIE » est celle du tableau source ; elle est présentée ici comme « Segu ie » uniquement dans cette première saisie de travail et doit être corrigée en « SEGUIE » lors de la consolidation. Ne pas créer deux localités à partir de cette variation typographique.
+
+Le tableau d'Attobrou indique un total de 85 campements pour la sous-préfecture, cohérent avec la somme 24 + 15 + 21 + 14 + 11 = 85. Le tableau d'Agboville reproduit ici est une partie du secteur non communal ; les autres lignes et le secteur communal restent à transcrire avant de prétendre disposer de toutes les localités de cette sous-préfecture.
+
+### 12.3 Ananguie et Aboudé — relevé détaillé déjà confirmé
+
+Le relevé précédent est conservé. Les huit localités d'Ananguie recensées dans le tableau sont : Achi-Brou-Ho (3), Adahi-Kassi-Ho (4), Adama-Ho (21), Ake-Douanier (13), Ananguie (11), Arrikoho (14), Balet-Ho (7) et Essegnon (12). Leur somme est de 85 campements, en accord avec le total de la sous-préfecture affiché dans le tableau de synthèse.
+
+Aboudé comporte trois lignes : Aboudé-Kouassikro (77), Aboudé-Mandeke (78) et Kouadjakro (2), soit 157 campements, en accord avec le total de la sous-préfecture.
+
+### 12.4 Tchologo — contrôle détaillé des sous-préfectures
+
+Le tableau de présentation donne les valeurs suivantes :
+
+| Département | Sous-préfecture | Localités imprimées | Campements imprimés | Population imprimée |
+|---|---|---:|---:|---:|
+| Ferkessédougou | Ferkessédougou | 28 | 125 | 160 267 |
+| Ferkessédougou | Koumbala | 16 | 37 | 14 532 |
+| Ferkessédougou | Togoniéré | 18 | 64 | 15 342 |
+| Kong | Bilimono | 16 | 35 | 28 740 |
+| Kong | Kong | 17 | 63 | 33 391 |
+| Kong | Nafana | 13 | 76 | 28 439 |
+| Kong | Sikolo | 25 | 114 | 27 733 |
+| Ouangolodougou | Diawala | 15 | 27 | 85 334 |
+| Ouangolodougou | Kaouara | 10 | 52 | 33 558 |
+| Ouangolodougou | Niellé | 13 | 49 | 48 524 |
+| Ouangolodougou | Ouangolodougou | 13 | 174 | 82 801 |
+| Ouangolodougou | Toumoukoro | 13 | 92 | 44 423 |
+| **Total imprimé** |  | **196** | **908** | **603 084** |
+
+**Anomalie TCH-01 — nombre de localités :** l'addition des douze nombres de localités imprimés dans les lignes de sous-préfecture donne **197**, tandis que le total du tableau indique **196**. Les nombres de campements (908) et les populations (603 084) s'additionnent, eux, au total publié. Aucun chiffre n'est corrigé.
+
+Les cartes et tableaux de détail du Tchologo contiennent des noms de localités, mais l'extraction textuelle entrelace parfois les colonnes et les étiquettes cartographiques. Exemples de libellés visibles sur les pages consultées : Ferkessédougou, Katikaha, Parawalakaha, Sodesucre Village A, Sodesucre Village B, Sodesucre Village C, Dekikaha, Dekokaha, Diologokaha, Donkaha, Fanderekaha, Fonnikaha, Houphouët-Kaha, Kakpeliakaha, Kitienkaha (Koutienkaha), Korobelekaha, Koussorokaha, Lafile, Lafokpokaha, Lassologo, Momirasso, Nagawokaha, Nambirguekaha, Nambonkaha, ainsi que pour Kong : Djangbanasso, Djegnene, Fasselemou, Kongodjan, Koundou, Limonon, Loronzo, Manogota, Niangbakala, Paraka, Pongala, Sanguilo, Tiemenin et Tossienso.
+
+**Statut de ces libellés : candidats de transcription seulement.** Ils ne sont pas encore enregistrés comme une liste exhaustive ni rattachés définitivement à une ligne administrative lorsque l'extraction du PDF ne permet pas de lire sans ambiguïté l'alignement des colonnes. Une vérification visuelle page par page est nécessaire avant validation. Les cartes ne fournissent pas, dans le texte extrait, une liste indépendante et exhaustive des noms de campements.
+
+### 12.5 Registre des anomalies et précautions
+
+| ID | Territoire | Constat | Traitement |
+|---|---|---|---|
+| AGN-01 | Agnéby-Tiassa | Somme des localités par sous-préfecture : 182 ; total imprimé : 181 | Ouvert, aucune correction |
+| AGN-02 | Agnéby-Tiassa | Somme des populations départementales imprimées : 865 913 ; total régional : 867 207 | Ouvert, conserver les valeurs des deux tableaux |
+| AGN-03 | Agnéby-Tiassa | Détail des populations par sous-préfecture et synthèse départementale divergent notamment pour Taabo | Ouvert, ne pas arbitrer sans source complémentaire |
+| TCH-01 | Tchologo | Somme des localités par sous-préfecture : 197 ; total imprimé : 196 | Ouvert, aucune correction |
+| TCH-02 | Tchologo | Extraction de plusieurs tableaux/cartes mêle les colonnes et les étiquettes | Transcription candidate ; contrôle visuel requis |
+| NAT-01 | National | 33 PDF annoncés par le portail, mais seulement deux URL PDF directes confirmées dans cette passe | Continuer la collecte ; ne pas déduire les URL manquantes |
+| NAT-02 | National | Fiches territoriales affichent des XLS, mais liens binaires directs non récupérés | Garder dans une file distincte « XLS à obtenir » |
+
+### 12.6 État de progression
+
+- **Validé comme source consultée :** PDF Agnéby-Tiassa et PDF Tchologo, via leurs versions officielles en ligne.
+- **En cours :** retranscription exhaustive des localités des 19 sous-préfectures d'Agnéby-Tiassa et des 12 sous-préfectures du Tchologo ; vérification visuelle des libellés issus des cartes.
+- **Restant :** collecte des 31 autres PDF, extraction des fichiers XLS disponibles, relevé séparé des noms de campements lorsqu'ils sont réellement publiés, rapprochement avec les sources administratives DGAT, contrôle des homonymes et doublons.
+- **Bloqué :** téléchargement binaire local des deux PDF et récupération directe des autres fichiers dans cette session ; les URL officielles et le texte indexé restent consultables.
+- **Aucune modification technique :** aucun code applicatif, SQL, schéma, base de données, migration, déploiement ou fusion n'a été modifié.
