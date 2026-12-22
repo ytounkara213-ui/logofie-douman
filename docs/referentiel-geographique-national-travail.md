@@ -2039,3 +2039,201 @@ Page 84, suite du tableau de la sous-préfecture de Dibri-Asrikro. La synthèse 
 - Suite du sommaire à traiter : pages 86 à 90 (Sakassou), puis pages 92 à 93 (Toumodi-Sakassou). Les pages intermédiaires 85, 87, 91 doivent être identifiées selon leur contenu (carte/photo/tableau) avant transcription.
 - Les anomalies BOA-01 à BOA-80 restent ouvertes dans les sections précédentes et ne sont pas modifiées.
 - Aucun changement en production, Supabase ou branche principale.
+
+
+### 23.7 Sakassou — page 87
+
+Code 03603. Synthèse imprimée de la sous-préfecture : 18 campements ; 13 362 ménages ; noyau 67 831 ; ensemble campements 1 555 ; hommes 35 676 ; femmes 33 710 ; total 69 386 ; rapport 105,8. Secteur communal : 6 campements ; 8 953 ménages ; noyau 47 460 ; ensemble campements 658 ; hommes 24 731 ; femmes 23 387 ; total 48 118 ; rapport 105,7.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ADJEKRO | — | 92 | 419 | — | 197 | 222 | 419 | 88,6 |
+| ADJO-BLESSOU | — | 125 | 545 | — | 283 | 261 | 545 | 108,5 |
+| ADJOUGOUANSOU | — | 149 | 790 | — | 389 | 401 | 790 | 97,1 |
+| AGBANOU | — | 121 | 682 | — | 331 | 351 | 682 | 94,3 |
+| AGWALA | — | 13 | 87 | — | 55 | 32 | 87 | 173,3 |
+| AHOUE-BROUKRO | — | 71 | 413 | — | 205 | 208 | 413 | 98,5 |
+| AHOUE-KANSI | — | 60 | 325 | — | 180 | 145 | 325 | 124,1 |
+| AHOUE N’ZISSIESSOU | — | 33 | 206 | — | 95 | 111 | 206 | 85,7 |
+| AHOUGNANSOU | — | 131 | 707 | — | 340 | 367 | 707 | 92,8 |
+| AHOUNDJO | — | 101 | 807 | — | 394 | 412 | 807 | 95,6 |
+| ALLOUKRO | — | 17 | 124 | — | 52 | 72 | 124 | 72,1 |
+| ANDOBO-ALLUIBO | — | 190 | 1 282 | — | 657 | 625 | 1 282 | 105,1 |
+| ANDOFOUE-BONOU | — | 211 | 1 071 | — | 565 | 506 | 1 071 | 111,5 |
+| ASSABOU DJEJDEKRO | — | 38 | 303 | — | 167 | 136 | 303 | 122,5 |
+| ASSABOU KOUASSIKRO | — | 75 | 416 | — | 205 | 210 | 416 | 97,5 |
+| ASSABOU-KPANDJI YAOKRO | — | 43 | 232 | — | 111 | 121 | 232 | 92,1 |
+| ASSAFOU N’ZENGOUANOU | — | 54 | 498 | — | 256 | 242 | 498 | 105,7 |
+| ATTIAKRO | — | 81 | 473 | — | 222 | 251 | 473 | 88,6 |
+| AYA SAKASSOU | — | 87 | 389 | — | 192 | 197 | 389 | 97,8 |
+| BOWALI | — | 23 | 147 | — | 71 | 76 | 147 | 93,1 |
+| DIEGOKRO-AKETE | — | 146 | 752 | — | 363 | 389 | 752 | 93,2 |
+| FONVONOU ATTIENKRO | — | 125 | 660 | — | 360 | 300 | 660 | 119,7 |
+| GNAMIEMBO | — | 76 | 442 | — | 228 | 214 | 442 | 106,9 |
+| GOLIBLENOU | — | 198 | 755 | — | 362 | 393 | 755 | 91,9 |
+
+**Contrôle page 87 :** plusieurs additions hommes + femmes ne correspondent pas au total imprimé :
+- **SAK-02 — ADJO-BLESSOU :** 283 + 261 = 544, total imprimé 545.
+- **SAK-03 — AHOUNDJO :** 394 + 412 = 806, total imprimé 807.
+- Les autres lignes de la page sont conservées telles qu’imprimées. Aucun chiffre n’est rectifié.
+
+### 23.8 Sakassou — page 88
+
+Suite du secteur communal, synthèse identique à la page 87.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| GOLI-POKOUKRO | 1 | 48 | 193 | 123 | 156 | 160 | 316 | 98,0 |
+| KAHAKRO | — | 111 | 463 | — | 220 | 243 | 463 | 90,4 |
+| KANANGO PLI | — | 217 | 1 050 | — | 487 | 563 | 1 050 | 86,7 |
+| KANANGO-AHOBE | — | 151 | 907 | — | 435 | 473 | 907 | 91,9 |
+| KANANGO POKOUKRO | — | 95 | 670 | — | 291 | 380 | 670 | 76,6 |
+| KANGRE | 1 | 153 | 341 | 355 | 343 | 353 | 696 | 97,0 |
+| KOHOUNKRO | — | 47 | 385 | — | 191 | 193 | 385 | 98,9 |
+| KONANKRO | — | 168 | 910 | — | 440 | 471 | 910 | 93,5 |
+| KOUBENOU | — | 36 | 125 | — | 53 | 72 | 125 | 73,5 |
+| KPANGBASSOU | — | 65 | 361 | — | 193 | 167 | 361 | 115,8 |
+| KPANIGOKRO | — | 52 | 408 | — | 205 | 203 | 408 | 101,0 |
+| KPATANOU | — | 124 | 1 016 | — | 528 | 489 | 1 016 | 108,0 |
+| KPETEBONOU | — | 121 | 698 | — | 365 | 333 | 698 | 109,5 |
+| LOMO-PO KOUASSIKRO | — | 77 | 441 | — | 215 | 226 | 441 | 94,9 |
+| LOMO-SOUKPEBO | — | 92 | 792 | — | 386 | 406 | 792 | 95,1 |
+| LONGBO N’GATTAKRO | 1 | 40 | 247 | 17 | 133 | 131 | 264 | 101,6 |
+| MAHOUNOU KONGODJAN | — | 104 | 440 | — | 182 | 258 | 440 | 70,5 |
+| MAHOUNOU KOUAKOUKRO | — | 84 | 524 | — | 292 | 233 | 524 | 125,5 |
+| MAHOUNOU N’ZUESSI | — | 58 | 281 | — | 152 | 129 | 281 | 118,0 |
+| MAHOUNOU KROFOINSOU | — | 128 | 518 | — | 254 | 264 | 518 | 96,0 |
+| MANGOFI | — | 62 | 436 | — | 197 | 239 | 436 | 82,3 |
+| NGBEDJO KOFFIKRO | — | 111 | 555 | — | 248 | 307 | 555 | 81,0 |
+| N’GBEDJO KONGODJA | — | 92 | 475 | — | 248 | 226 | 475 | 109,8 |
+
+**Contrôle page 88 :**
+- **SAK-04 — GOLI-POKOUKRO :** 156 + 160 = 316, cohérent.
+- **SAK-05 — KANGRE :** 343 + 353 = 696, cohérent.
+- **SAK-06 — KOHOUNKRO :** 191 + 193 = 384, total imprimé 385.
+- **SAK-07 — KONANKRO :** 440 + 471 = 911, total imprimé 910.
+- **SAK-08 — KPANGBASSOU :** 193 + 167 = 360, total imprimé 361.
+- **SAK-09 — KPATANOU :** 528 + 489 = 1 017, total imprimé 1 016.
+- **SAK-10 — MAHOUNOU KOUAKOUKRO :** 292 + 233 = 525, total imprimé 524.
+- **SAK-11 — N’GBEDJO KONGODJA :** 248 + 226 = 474, total imprimé 475.
+- Les données sources restent inchangées.
+
+### 23.9 Sakassou — page 89
+
+Suite du tableau : fin du secteur communal, puis début du secteur non communal.
+
+| Localité / secteur | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| N’ZOKOSSOU | — | 61 | 532 | — | 292 | 240 | 532 | 121,6 |
+| ODIAHE | 2 | 153 | 745 | 156 | 476 | 425 | 901 | 111,9 |
+| SAKASSOU | — | 3 725 | 18 198 | — | 9 877 | 8 322 | 18 198 | 118,7 |
+| SANDO | 1 | 114 | 782 | 7 | 383 | 406 | 789 | 94,3 |
+| SINGOLI | — | 61 | 417 | — | 203 | 214 | 417 | 95,0 |
+| TAYAMOUKRO | — | 53 | 327 | — | 179 | 148 | 327 | 120,7 |
+| YABLASSOU | — | 189 | 1 081 | — | 526 | 554 | 1 081 | 95,0 |
+| YABLASSOU KOFFIKRO | — | 65 | 357 | — | 170 | 187 | 357 | 91,0 |
+| SECTEUR NON COMMUNAL | 12 | 4 409 | 20 371 | 897 | 10 946 | 10 323 | 21 268 | 106,0 |
+| ABOUSSOU | — | 32 | 218 | — | 125 | 93 | 218 | 134,1 |
+| AGOKRO | — | 56 | 375 | — | 179 | 197 | 375 | 90,9 |
+| AKETE-DJABO | — | 48 | 252 | — | 124 | 128 | 252 | 96,7 |
+| AKRETIA | — | 116 | 668 | — | 372 | 296 | 668 | 125,7 |
+| ALLOKO-DJEKRO | — | 255 | 996 | — | 515 | 481 | 996 | 107,0 |
+| ANDO-BLE | — | 93 | 450 | — | 265 | 185 | 450 | 143,4 |
+| ANDO-DOUGBA | — | 160 | 730 | — | 368 | 362 | 730 | 101,8 |
+| ANDO-SIMBO | — | 71 | 399 | — | 213 | 186 | 399 | 114,2 |
+| ANDO-ZUME | — | 239 | 1 122 | — | 580 | 541 | 1 122 | 107,2 |
+| ANGOSSE | — | 28 | 115 | — | 66 | 50 | 115 | 131,9 |
+| ASSANDRE | 3 | 769 | 3 187 | 182 | 1 710 | 1 659 | 3 369 | 103,1 |
+| ASSOUNVOUE BEUGRENOU | — | 48 | 209 | — | 107 | 103 | 209 | 104,1 |
+| BLEKRO | — | 23 | 132 | — | 64 | 68 | 132 | 95,3 |
+| KLOKO-SAKASSOU | — | 23 | 132 | — | 64 | 68 | 132 | 95,3 |
+| KOKOYALE | — | 20 | 119 | — | 63 | 56 | 119 | 113,2 |
+| KONANMOUKRO | — | 109 | 778 | — | 385 | 393 | 778 | 97,8 |
+
+**Contrôle page 89 :**
+- **SAK-12 — ODIAHE :** 476 + 425 = 901, cohérent.
+- **SAK-13 — SAKASSOU :** 9 877 + 8 322 = 18 199, alors que le total imprimé est 18 198.
+- **SAK-14 — SANDO :** 383 + 406 = 789, cohérent.
+- **SAK-15 — YABLASSOU :** 526 + 554 = 1 080, total imprimé 1 081.
+- **SAK-16 — ANGOSSE :** 66 + 50 = 116, total imprimé 115.
+- **SAK-17 — ASSANDRE :** 1 710 + 1 659 = 3 369, cohérent.
+- **SAK-18 — ASSOUNVOUE BEUGRENOU :** 107 + 103 = 210, total imprimé 209.
+- Les valeurs imprimées sont conservées.
+
+### 23.10 Sakassou — page 90
+
+Suite du secteur non communal.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| KONDROBO | — | 224 | 718 | — | 418 | 300 | 718 | 139,1 |
+| KOUASSI-KLOKRO | — | 148 | 878 | — | 448 | 429 | 878 | 104,4 |
+| KOUMELE | — | 47 | 269 | — | 139 | 130 | 269 | 106,5 |
+| KPATO | 1 | 170 | 822 | 2 | 400 | 424 | 824 | 94,3 |
+| MANDEKE-KAHABO | 1 | 90 | 517 | 6 | 294 | 229 | 523 | 128,1 |
+| MANDEKE-KPON KOUAKOUKRO | 2 | 153 | 599 | 185 | 185 | 329 | 784 | 138,3 |
+| N’DA-OKOUKRO | — | 68 | 271 | — | 132 | 139 | 139 | 95,4 |
+| N’GBEDJO BROUKRO | — | 49 | 265 | — | 122 | 144 | 265 | 84,6 |
+| N’GBEDJO KANOUAN | — | 42 | 329 | — | 181 | 148 | 329 | 122,1 |
+| NIANDA | — | 66 | 427 | — | 206 | 221 | 427 | 93,3 |
+| NINKOUMANOU | 1 | 71 | 297 | 192 | 250 | 239 | 239 | 104,4 |
+| PONDOSSOU | 1 | 40 | 191 | 14 | 112 | 93 | 205 | 120,5 |
+| SOKOBO | — | 270 | 1 200 | — | 575 | 625 | 1 200 | 92,0 |
+| SOUAFOUE DJACOHOU | — | 130 | 729 | — | 369 | 360 | 729 | 102,6 |
+| SOUAFOUE-DJAHAN | 1 | 159 | 824 | 32 | 410 | 446 | 856 | 91,9 |
+| SOUAFOUE-DJEHOU | — | 135 | 753 | — | 753 | 353 | 753 | 113,2 |
+| SOUAFOUE KOUEKRO | 1 | 117 | 427 | 133 | 269 | 292 | 560 | 92,0 |
+| YA-KOUAKOUKRO | 1 | 273 | 663 | 663 | 409 | 405 | 814 | 101,0 |
+
+**Contrôle page 90 :**
+- **SAK-19 — KOUASSI-KLOKRO :** 448 + 429 = 877, total imprimé 878.
+- **SAK-20 — MANDEKE-KAHABO :** 294 + 229 = 523, cohérent.
+- **SAK-21 — N’DA-OKOUKRO :** 132 + 139 = 271, mais total imprimé 139.
+- **SAK-22 — NINKOUMANOU :** 250 + 239 = 489, mais total imprimé 239.
+- **SAK-23 — SOUAFOUE-DJEHOU :** 753 + 353 = 1 106, mais total imprimé 753.
+- **SAK-24 — SOUAFOUE KOUEKRO :** 269 + 292 = 561, total imprimé 560.
+- **SAK-25 — YA-KOUAKOUKRO :** 409 + 405 = 814, cohérent.
+- Les chiffres sont reproduits comme imprimés, même lorsque le total ou les colonnes semblent incohérents.
+
+### 23.11 Toumodi-Sakassou — page 91 et carte page 92
+
+- Page 91 : photographie, sans tableau de localités.
+- Page 92 : carte de la sous-préfecture de Toumodi-Sakassou et de ses localités.
+- Page 93 : tableau statistique, transcrit ci-dessous.
+
+### 23.12 Toumodi-Sakassou — page 93
+
+Code 03604. Synthèse imprimée : 9 campements ; 981 ménages ; noyau 3 555 ; ensemble campements 486 ; hommes 2 193 ; femmes 1 847 ; total 4 041 ; rapport 118,7. La même synthèse est répétée pour le secteur non communal.
+
+| Localité / secteur | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ENSEMBLE SOUS-PRÉFECTURE | 9 | 981 | 3 555 | 486 | 2 193 | 1 847 | 4 041 | 118,7 |
+| SECTEUR NON COMMUNAL | 9 | 981 | 3 555 | 486 | 2 193 | 1 847 | 4 041 | 118,7 |
+| KONGO | 4 | 341 | 1 485 | 321 | 978 | 828 | 1 806 | 118,1 |
+| TOUMODI-SAKASSOU | 5 | 640 | 2 070 | 165 | 1 215 | 1 020 | 2 235 | 119,2 |
+
+**Contrôle page 93 :**
+- **SAK-26 — Synthèse de Toumodi-Sakassou :** 2 193 + 1 847 = 4 040, alors que le total imprimé est 4 041. Cette anomalie est cohérente avec SAK-01 relevée sur la page 79 ; les deux occurrences sont conservées.
+- Les sous-totaux KONGO et TOUMODI-SAKASSOU sont conservés tels qu’imprimés.
+
+### 23.13 État d’avancement du département de Sakassou
+
+- Page 77 : page de séparation.
+- Page 78 : carte départementale.
+- Page 79 : récapitulatif transcrit.
+- Page 80 : carte Ayou-Sokpa.
+- Page 81 : tableau Ayou-Sokpa relu et confirmé.
+- Page 82 : carte Dibri-Asrikro.
+- Pages 83–84 : tableaux Dibri-Asrikro transcrits.
+- Page 85 : photographie.
+- Page 86 : carte de Sakassou.
+- Pages 87–90 : tableaux de la sous-préfecture de Sakassou transcrits.
+- Page 91 : photographie.
+- Page 92 : carte de Toumodi-Sakassou.
+- Page 93 : tableau de Toumodi-Sakassou transcrit.
+- Anomalies SAK-01 à SAK-26 et DIB-01 à DIB-14 : maintenues ouvertes ; aucun chiffre source corrigé.
+- Anomalies BOA-01 à BOA-80 : maintenues ouvertes dans les sections Bouaké.
+
+**Fin de la séquence du sommaire consacrée au département de Sakassou, pages 77 à 93.** Les pages 94 et suivantes appartiennent à la suite du document et ne sont pas engagées ici.
+
+Aucune intervention sur la production, Supabase ou la branche principale.
