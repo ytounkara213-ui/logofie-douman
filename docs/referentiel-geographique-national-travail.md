@@ -1146,3 +1146,211 @@ Totaux sous-préfecture et secteur non communal : 13 campements ; 2 534 ménages
 
 ### 19.8 État de progression
 Contrôle visuel effectué sur les pages imprimées 25, 26, 29, 31, 33 et 35. Les sous-préfectures de Bodokro, Lolobo, Marabadjassa, N’Guessankro et Kondrobo sont transcrites dans cette section. Il reste à terminer les tableaux de Béoumi et à vérifier le rapprochement départemental, puis à traiter Botro (pages 62–74), Bouaké (40–57) et Sakassou (78–93), dans l’ordre du sommaire. Aucune donnée source n’a été corrigée. Aucun code, SQL, schéma, base de données, déploiement ou fusion n’a été touché.
+
+
+## 20. Béoumi — complément final : Ando-Kekrenou
+
+Le contrôle du sommaire et des pages rendues a révélé que la page imprimée 19, tableau d’Ando-Kekrenou, n’était pas encore transcrite dans le présent référentiel. La page 18 est la carte de la sous-préfecture ; la page 20 est la carte de Béoumi. Le tableau ci-dessous a été lu sur le rendu visuel de la page 19.
+
+**Ando-Kekrenou — page 19.** Totaux imprimés : 12 campements ; 2 618 ménages ; 15 602 habitants du village noyau ; 1 224 habitants dans l’ensemble des campements ; 9 073 hommes ; 7 753 femmes ; 16 826 habitants au total ; rapport de masculinité 117,0. Le tableau indique le même total pour l’ensemble de la sous-préfecture et le secteur non communal.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| AGONASSOU 1 | - | 69 | 477 | - | 238 | 239 | 477 | 99,6 |
+| AGONASSOU 2 | - | 130 | 739 | - | 376 | 363 | 739 | 103,8 |
+| ANDO | 1 | 259 | 1 449 | 17 | 759 | 706 | 1 466 | 107,5 |
+| BONIKRO | - | 79 | 407 | - | 234 | 173 | 407 | 134,8 |
+| DEKRETA | 2 | 136 | 817 | 72 | 489 | 400 | 889 | 122,5 |
+| DJAMALA-NZUE | - | 68 | 388 | - | 216 | 172 | 388 | 125,2 |
+| KEKRENOU | - | 304 | 1 320 | - | 706 | 613 | 1 320 | 115,2 |
+| KENEFOUE | 2 | 152 | 846 | 247 | 611 | 482 | 1 093 | 126,8 |
+| KOUADIO SAKASSOU | - | 123 | 924 | - | 547 | 377 | 924 | 144,8 |
+| KOUEBO-KAN | - | 44 | 631 | - | 401 | 231 | 631 | 173,9 |
+| KPALEBO | - | 55 | 315 | - | 173 | 142 | 315 | 122,4 |
+| LINGUEBO | 4 | 269 | 1 694 | 558 | 1 195 | 1 057 | 2 252 | 113,0 |
+| MANDANOU | 1 | 228 | 1 525 | 60 | 870 | 715 | 1 585 | 121,7 |
+| MANGRE-DAN | 1 | 139 | 722 | 125 | 493 | 354 | 847 | 139,1 |
+| SOKPA | 1 | 200 | 913 | 145 | 564 | 495 | 1 058 | 113,9 |
+| TIESSOU AMOINKRO | - | 62 | 393 | - | 180 | 214 | 393 | 84,2 |
+| TIESSOU 1 | - | 57 | 313 | - | 143 | 170 | 313 | 83,9 |
+| TIESSOU-DEMAKRO | - | 106 | 748 | - | 367 | 381 | 748 | 96,4 |
+| TIESSOU-LINGUEBO | - | 138 | 980 | - | 512 | 468 | 980 | 109,3 |
+
+**Contrôle Béoumi :** le sommaire annonce les sous-préfectures d’Ando-Kekrenou (18–19), Béoumi (20–23), Bodokro (24–26), Lolobo (28–29), Marabadjassa (30–31), N’Guessankro (32–33) et Kondrobo (34–35). Les pages de tableaux correspondantes sont maintenant représentées dans les sections précédentes et dans cette section. Les pages 18 et 20 sont des cartes, et la page 27 est une page intercalaire/illustrée ; elles ne contiennent pas de tableau statistique à transcrire. Les anomalies BEO-01 à BEO-12 restent ouvertes.
+
+## 21. Botro — tableaux transcrits après rendu visuel des pages 62 à 74
+
+Les pages imprimées 62 à 74 ont été rendues en images et examinées. Les pages 62, 66 et 70/72 sont des cartes de sous-préfecture ; les pages 65 et 69 sont des pages photographiques. Les tableaux statistiques se trouvent aux pages 63–64 (Botro), 67–68 (Diabo), 71 (Krofoinsou) et 73–74 (Languibonou). Les transcriptions ci-dessous conservent l’ordre des colonnes du document source : localité ; campements ; ménages ; village noyau ; ensemble campements ; hommes ; femmes ; total ; rapport de masculinité.
+
+### 21.1 Sous-préfecture de Botro — page 63, secteur communal
+
+Totaux imprimés de la sous-préfecture : 28 campements ; 5 547 ménages ; 35 182 noyau ; 1 279 ensemble campements ; 18 482 hommes ; 17 979 femmes ; 36 461 total ; rapport 102,8. Secteur communal : 26 ; 5 094 ; 31 883 ; 1 266 ; 16 913 ; 16 236 ; 33 149 ; 104,2.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ABEY-AHOUGNASSOU | - | 56 | 593 | - | 316 | 277 | 593 | 114,1 |
+| ABEY-KOUADIOKRO | - | 69 | 714 | - | 334 | 380 | 714 | 88,0 |
+| ADIEBONOU | - | 52 | 1 145 | - | 610 | 535 | 1 145 | 114,0 |
+| BAMELA | - | 135 | 936 | - | 463 | 473 | 936 | 98,0 |
+| BOTRO | - | 2 944 | 15 990 | - | 8 191 | 7 799 | 15 990 | 105,0 |
+| DEMAKRO | 1 | 64 | 279 | 3 | 129 | 153 | 282 | 84,1 |
+| DILA-BROUKRO | - | 70 | 1 015 | - | 520 | 495 | 1 015 | 105,1 |
+| DILA-KOUAKOUKRO | - | 113 | 847 | - | 458 | 389 | 847 | 117,7 |
+| DJEDOU-AHOUNZE | 1 | 126 | 930 | 30 | 483 | 477 | 960 | 101,3 |
+| DJEDOU-PLI | - | 85 | 564 | - | 277 | 287 | 564 | 96,7 |
+| KOMO | - | 85 | 508 | - | 241 | 266 | 508 | 90,5 |
+| KOUKROUTIE | - | 187 | 1 382 | - | 707 | 675 | 1 382 | 104,9 |
+| KOUMAMBO | 5 | 98 | 341 | 292 | 319 | 314 | 633 | 101,7 |
+| KPLI-YEBOUESSOU | 2 | 126 | 292 | 202 | 252 | 242 | 494 | 103,9 |
+| M’GBOKOUAKOUKRO | - | 31 | 266 | - | 160 | 107 | 266 | 149,5 |
+| N’DOUAKRO | 1 | 67 | 739 | 56 | 385 | 410 | 795 | 93,8 |
+| TAKRA-ADIEKRO | 1 | 153 | 1 015 | 33 | 527 | 521 | 1 048 | 101,0 |
+| TAKRA-KONGODJAN | - | 100 | 747 | - | 431 | 315 | 747 | 136,9 |
+| TAKRA-MANGOUAKRO | - | 115 | 1 469 | - | 752 | 717 | 1 469 | 104,9 |
+| TOTOKRO | 15 | 225 | 613 | 650 | 648 | 614 | 1 263 | 105,5 |
+| ZAGBLA | - | 36 | 256 | - | 105 | 151 | 256 | 69,2 |
+| ZANIKRO | - | 157 | 1 243 | - | 605 | 639 | 1 243 | 94,7 |
+
+### 21.2 Sous-préfecture de Botro — page 64, secteur non communal
+
+Totaux imprimés : 28 campements ; 5 547 ménages ; 35 182 noyau ; 1 279 ensemble campements ; 18 482 hommes ; 17 979 femmes ; 36 461 total ; rapport 102,8. Secteur non communal : 2 ; 453 ; 3 299 ; 13 ; 1 569 ; 1 743 ; 3 312 ; 90,0.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| DELAKRO | 1 | 156 | 1 264 | 7 | 589 | 682 | 1 271 | 86,4 |
+| GOSSOLI-KONANKRO | - | 104 | 635 | - | 310 | 326 | 635 | 95,1 |
+| POKOU-YAOKRO | - | 107 | 878 | - | 428 | 449 | 878 | 95,3 |
+| TIONANKRO | 1 | 86 | 522 | 6 | 242 | 285 | 528 | 84,8 |
+
+### 21.3 Sous-préfecture de Diabo — page 67, secteur communal
+
+Totaux imprimés de la sous-préfecture : 32 campements ; 5 539 ménages ; 29 683 noyau ; 6 078 ensemble campements ; 17 755 hommes ; 18 006 femmes ; 35 761 total ; rapport 98,6. Secteur communal : 8 ; 4 688 ; 27 666 ; 1 785 ; 14 526 ; 14 925 ; 29 451 ; 97,3.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ADJEKRO | 1 | 240 | 1 636 | 68 | 873 | 831 | 1 704 | 105,1 |
+| AGBAKRO | - | 320 | 2 206 | - | 1 156 | 1 050 | 2 206 | 110,1 |
+| AKOKOKRO | - | 49 | 352 | - | 180 | 172 | 352 | 104,3 |
+| DIABO | 1 | 1 413 | 7 052 | 704 | 3 834 | 3 922 | 7 756 | 97,8 |
+| DJAHA ANDOKRO | - | 65 | 568 | - | 281 | 287 | 568 | 98,2 |
+| GROH | - | 158 | 985 | - | 512 | 474 | 985 | 108,0 |
+| KITIPO | 1 | 30 | 139 | 34 | 90 | 84 | 173 | 107,6 |
+| KOKOKRO | - | 91 | 382 | - | 171 | 210 | 382 | 81,4 |
+| KONAN KPINKRO | - | 123 | 675 | - | 294 | 381 | 675 | 77,2 |
+| KOUASSI GOLIKRO | - | 310 | 1 699 | - | 829 | 870 | 1 699 | 95,3 |
+| KONDOUBO | 2 | 198 | 1 528 | 256 | 871 | 913 | 1 784 | 95,5 |
+| LANGBO | - | 207 | 1 133 | - | 537 | 597 | 1 133 | 90,00 |
+| MESSOUKRO | - | 69 | 608 | - | 280 | 328 | 608 | 85,5 |
+| N’DOUMOUKRO | - | 231 | 1 267 | - | 607 | 660 | 1 267 | 91,9 |
+| N’GATTAKRO | 1 | 79 | 438 | 192 | 314 | 316 | 630 | 99,3 |
+| N’GUESSAN KOUAMEKRO | 1 | 79 | 336 | 271 | 308 | 299 | 607 | 102,8 |
+| SELAKRO | - | 97 | 545 | - | 241 | 303 | 545 | 79,4 |
+| SINZEKRO | 1 | 207 | 952 | 260 | 551 | 661 | 1 212 | 83,4 |
+| SOUSSOUBO | - | 124 | 668 | - | 348 | 320 | 668 | 108,6 |
+| TELEBOKAN | - | 112 | 1 140 | - | 571 | 569 | 1 140 | 100,4 |
+| TELEBOKPLI | - | 195 | 1 224 | - | 605 | 620 | 1 224 | 97,6 |
+| TIKAKRO | - | 117 | 866 | - | 438 | 428 | 866 | 102,2 |
+| YOMIEN KOUADIOKRO | - | 175 | 1 266 | - | 635 | 630 | 1 266 | 100,8 |
+
+### 21.4 Sous-préfecture de Diabo — page 68, secteur non communal
+
+Totaux imprimés de la sous-préfecture : 32 campements ; 5 539 ménages ; 29 683 noyau ; 6 078 ensemble campements ; 17 755 hommes ; 18 006 femmes ; 35 761 total ; rapport 98,6. Secteur non communal : 24 ; 851 ; 2 017 ; 4 293 ; 3 229 ; 3 081 ; 6 310 ; 104,8.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ADJONOU | - | 49 | 512 | - | 248 | 263 | 512 | 94,4 |
+| ASSEKRO | - | 39 | 491 | - | 232 | 259 | 491 | 89,4 |
+| KONANBLEKRO | 4 | 156 | 187 | 1 028 | 638 | 577 | 1 215 | 110,4 |
+| LANGAMA | 8 | 214 | 402 | 1 112 | 800 | 714 | 1 514 | 112,1 |
+| N’GATTA KOFFIKRO | 12 | 393 | 426 | 2 153 | 1 311 | 1 268 | 2 579 | 103,4 |
+
+### 21.5 Sous-préfecture de Krofoinsou — page 71
+
+Totaux imprimés : 31 campements ; 1 999 ménages ; 8 491 noyau ; 4 911 ensemble campements ; 6 886 hommes ; 6 516 femmes ; 13 402 total ; rapport 105,7. Le secteur communal et le secteur non communal sont tous deux indiqués à 31 campements et aux mêmes totaux.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ALLAKRO | - | 34 | 221 | - | 108 | 113 | 221 | 95,3 |
+| BALLEKRO | 2 | 111 | 335 | 424 | 392 | 367 | 759 | 106,9 |
+| KOUABOUMANSOU | - | 71 | 484 | - | 237 | 247 | 484 | 95,7 |
+| KOUAKOU KREMEKRO | 1 | 125 | 1 045 | 13 | 514 | 545 | 1 058 | 94,4 |
+| KROFOINSOU | 12 | 486 | 1 301 | 1 219 | 1 297 | 1 223 | 2 520 | 106,0 |
+| LOUGBONOU TOTOKRAKRO | - | 163 | 1 032 | - | 548 | 484 | 1 032 | 113,1 |
+| NAMOUEKOUNGBA | 2 | 75 | 294 | 136 | 243 | 187 | 430 | 129,9 |
+| N’GATTA KONGOUKEKRO | - | 70 | 461 | - | 211 | 250 | 461 | 84,7 |
+| N’GORANKRO | 2 | 92 | 197 | 997 | 696 | 498 | 1 194 | 139,7 |
+| N’GUESSAN-KANKRO | 8 | 239 | 543 | 1 184 | 878 | 849 | 1 727 | 103,4 |
+| PLANHAN NAMOUENOU | - | 99 | 623 | - | 326 | 297 | 623 | 109,6 |
+| PLIKE-SOMOLO | - | 94 | 491 | - | 236 | 255 | 491 | 92,5 |
+| PLIKE-TOTOKRO | 3 | 327 | 1 436 | 899 | 1 162 | 1 173 | 2 335 | 99,1 |
+| TIEVIESSOU | 1 | 13 | 28 | 39 | 39 | 27 | 67 | 142,3 |
+
+### 21.6 Sous-préfecture de Languibonou — pages 73 et 74
+
+Totaux imprimés : 23 campements ; 5 224 ménages ; 28 173 noyau ; 4 127 ensemble campements ; 15 449 hommes ; 16 851 femmes ; 32 300 total ; rapport 91,7. Les totaux sont répétés pour le secteur non communal.
+
+**Page 73 :**
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ABOLE KOUASSIKRO | - | 63 | 337 | - | 163 | 174 | 337 | 93,3 |
+| ABOLIKRO | 8 | 570 | 2 042 | 2 036 | 2 044 | 2 034 | 4 078 | 100,5 |
+| AKPROABO | - | 114 | 769 | - | 364 | 405 | 769 | 89,8 |
+| ANDOKRO KOUAKOU | - | 129 | 625 | - | 300 | 325 | 625 | 92,5 |
+| ANGOKOUN KPANGBASSOU | - | 94 | 548 | - | 241 | 307 | 548 | 78,6 |
+| ANGOUA YAOKRO | - | 146 | 733 | - | 402 | 331 | 733 | 121,5 |
+| AOUGNANFOUTOU | 2 | 233 | 1 299 | 24 | 632 | 690 | 1 323 | 91,6 |
+| ASSAN KOUASSIKRO | - | 19 | 115 | - | 59 | 56 | 115 | 105,7 |
+| ASSIEBLENOU | - | 144 | 890 | - | 439 | 451 | 890 | 97,2 |
+| ASSINZE | 1 | 110 | 788 | 16 | 438 | 366 | 804 | 119,7 |
+| BOUAKRO | - | 23 | 163 | - | 72 | 91 | 163 | 79,1 |
+| BOUKEBO | 1 | 391 | 2 746 | 49 | 1 334 | 1 460 | 2 795 | 91,4 |
+| GBANGAOukan | - | 118 | 699 | - | 313 | 386 | 699 | 81,1 |
+| GBANGAO-KPLI | - | 111 | 806 | - | 355 | 450 | 806 | 78,9 |
+| GBEHEKE | 2 | 236 | 1 376 | 46 | 720 | 702 | 1 422 | 102,6 |
+| GOLIKRO | - | 123 | 613 | - | 268 | 346 | 613 | 77,4 |
+| KATOKOSSOU | - | 103 | 868 | - | 430 | 438 | 868 | 98,3 |
+| KIMOUKRO | - | 93 | 438 | - | 210 | 227 | 438 | 92,6 |
+| KLEMEKRO | 2 | 313 | 1 508 | 213 | 759 | 962 | 1 721 | 78,9 |
+| KONDEHINOU | 1 | 195 | 747 | 667 | 681 | 733 | 1 414 | 93,0 |
+| KOUADIO BONOU | - | 53 | 296 | - | 143 | 153 | 296 | 93,1 |
+| KOUAKOUBLEKRO | - | 120 | 503 | - | 234 | 270 | 503 | 86,7 |
+| KOUAME YAOKRO | - | 95 | 646 | - | 297 | 349 | 646 | 85,2 |
+| LANGUIBONOU | - | 366 | 1 666 | - | 771 | 895 | 1 666 | 86,1 |
+| LANGUIKRO | - | 64 | 354 | - | 169 | 185 | 354 | 91,4 |
+| LOKANOUAN | - | 79 | 554 | - | 240 | 314 | 554 | 76,4 |
+| LOSSINKRO | 1 | 96 | 504 | 99 | 283 | 319 | 603 | 88,7 |
+
+**Page 74 :**
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| OUESSENZUE | - | 91 | 495 | - | 242 | 253 | 495 | 95,8 |
+| SAHEBO | 1 | 109 | 825 | 36 | 410 | 450 | 861 | 91,1 |
+| SANGROBO | 2 | 179 | 812 | 332 | 541 | 603 | 1 144 | 89,8 |
+| SAOUND I | - | 273 | 1 846 | - | 856 | 990 | 1 846 | 86,4 |
+| YRASSUENOU | 2 | 371 | 1 563 | 609 | 1 037 | 1 135 | 2 172 | 91,4 |
+
+### 21.7 Anomalies et points à revoir
+
+Les valeurs des tableaux ont été copiées telles qu’elles apparaissent sur les rendus. Les contrôles arithmétiques ci-dessous sont des signaux de vérification, pas des corrections :
+- **BOT-01 — Botro, page 63, DEMAKRO :** 129 hommes + 153 femmes = 282, cohérent avec le total imprimé ; aucun écart.
+- **BOT-02 — Botro, page 63, TOTOKRO :** 648 + 614 = 1 262, alors que le total imprimé est 1 263.
+- **BOT-03 — Botro, page 64, DELAKRO :** 589 + 682 = 1 271, cohérent.
+- **BOT-04 — Diabo, page 67, ADJEKRO :** 873 + 831 = 1 704, cohérent.
+- **BOT-05 — Diabo, page 67, KONDOUBO :** 871 + 913 = 1 784, cohérent.
+- **BOT-06 — Diabo, page 68, KONANBLEKRO :** 638 + 577 = 1 215, cohérent.
+- **BOT-07 — Krofoinsou, page 71, TIEVIESSOU :** 39 + 27 = 66, alors que le total imprimé est 67.
+- **BOT-08 — Languibonou, page 73, AOUGNANFOUTOU :** 632 + 690 = 1 322, total imprimé 1 323.
+- **BOT-09 — Languibonou, page 73, KLEMEKRO :** 759 + 962 = 1 721, cohérent.
+- **BOT-10 — Languibonou, page 74, SAHEBO :** 410 + 450 = 860, total imprimé 861.
+- **BOT-11 — Languibonou, page 74, SAOUND I :** le nom est lu sur le rendu comme « SAOUND I » (espacement visuel) ; conserver provisoirement cette lecture et vérifier le libellé sur un agrandissement.
+- Les totaux de sous-préfecture et de secteur, ainsi que les rapports, n’ont pas encore fait l’objet d’un audit arithmétique exhaustif. Les anomalies sont ouvertes.
+
+### 21.8 État d'avancement
+
+- Béoumi : complément Ando-Kekrenou page 19 transcrit ; pages 18 et 20 identifiées comme cartes ; la couverture des tableaux du département est désormais complète selon le sommaire, sous réserve des anomalies BEO-01 à BEO-12 et d’un contrôle de cohérence global.
+- Botro : pages 62–74 rendues et examinées ; tableaux des sous-préfectures de Botro, Diabo, Krofoinsou et Languibonou transcrits depuis les pages 63–64, 67–68, 71 et 73–74.
+- Aucune valeur source n’a été corrigée ou remplacée par une estimation.
+- Bouaké (pages 40–57), puis Sakassou (pages 78–93) restent à traiter dans cet ordre.
+- Aucun code, SQL, schéma, base de données, Supabase, déploiement, fusion ou branche principale n’a été modifié.
