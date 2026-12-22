@@ -414,10 +414,10 @@ Les noms ci-dessous sont repris des tableaux de sous-préfecture. Le nombre de c
 | Agboville | Attobrou | Attobrou | 24 |
 | Agboville | Attobrou | Boguie | 15 |
 | Agboville | Attobrou | Copa | 21 |
-| Agboville | Attobrou | Segu ie | 14 |
+| Agboville | Attobrou | SEGUIE | 14 |
 | Agboville | Attobrou | Yadio | 11 |
 
-**Note de transcription :** la graphie « SEGUIE » est celle du tableau source ; elle est présentée ici comme « Segu ie » uniquement dans cette première saisie de travail et doit être corrigée en « SEGUIE » lors de la consolidation. Ne pas créer deux localités à partir de cette variation typographique.
+La graphie **SEGUIE** est conservée telle qu'elle apparaît dans le tableau source. Ne pas créer de doublon à partir de variantes typographiques éventuelles.
 
 Le tableau d'Attobrou indique un total de 85 campements pour la sous-préfecture, cohérent avec la somme 24 + 15 + 21 + 14 + 11 = 85. Le tableau d'Agboville reproduit ici est une partie du secteur non communal ; les autres lignes et le secteur communal restent à transcrire avant de prétendre disposer de toutes les localités de cette sous-préfecture.
 
