@@ -19,49 +19,55 @@
 
 **Décision qualité :** ne pas choisir un total arbitrairement. Pour chaque ligne importable, enregistrer source, version/date et type de rattachement. Faire confirmer les écarts auprès de la DGAT avant de déclarer le référentiel administratif à jour.
 
-## 2. Inventaire des 31 régions — index de travail
+## 2. Inventaire source des 33 territoires ANStat — contrôle du libellé et du district
 
-La liste ci-dessous est un index initial de noms de régions. Elle ne remplace pas les 33 répertoires ANStat et ne constitue pas une table complète de leurs subdivisions.
+Le portail ANStat RGPH 2021 annonce **33 répertoires disponibles sur 33 territoires**. L'inventaire ci-dessous reprend les libellés affichés par le portail et son district de rattachement. Il s'agit d'un inventaire des 33 entrées, pas encore de l'extraction du contenu des 33 PDF.
 
-| Région | District de rattachement affiché dans le portail RGPH | Répertoire PDF collecté ? | Départements rapprochés ? | Contrôle |
-|---|---|---|---|---|
-| Agnéby-Tiassa | District des Lagunes | Non | Non | À extraire |
-| Bafing | District du Woroba | Non | Non | À extraire |
-| Bagoué | District des Savanes | Non | Non | À extraire |
-| Bélier | District des Lacs | Non | Non | À extraire |
-| Béré | District du Woroba | Non | Non | À extraire |
-| Bounkani | District du Zanzan | Non | Non | À extraire |
-| Cavally | District des Montagnes | Non | Non | À extraire |
-| Folon | À vérifier dans le répertoire | Non | Non | À extraire |
-| Gbêkê | À vérifier dans le répertoire | Non | Non | À extraire |
-| Gôh | À vérifier dans le répertoire | Non | Non | À extraire |
-| Grands-Ponts | À vérifier dans le répertoire | Non | Non | À extraire |
-| Guémon | À vérifier dans le répertoire | Non | Non | À extraire |
-| Hambol | À vérifier dans le répertoire | Non | Non | À extraire |
-| Haut-Sassandra | À vérifier dans le répertoire | Non | Non | À extraire |
-| Indénié-Djuablin | À vérifier dans le répertoire | Non | Non | À extraire |
-| Iffou | À vérifier dans le répertoire | Non | Non | À extraire |
-| Kabadougou | À vérifier dans le répertoire | Non | Non | À extraire |
-| La Mé | À vérifier dans le répertoire | Non | Non | À extraire |
-| Lôh-Djiboua | À vérifier dans le répertoire | Non | Non | À extraire |
-| Marahoué | À vérifier dans le répertoire | Non | Non | À extraire |
-| Moronou | À vérifier dans le répertoire | Non | Non | À extraire |
-| Nawa | À vérifier dans le répertoire | Non | Non | À extraire |
-| N'Zi | À vérifier dans le répertoire | Non | Non | À extraire |
-| Poro | À vérifier dans le répertoire | Non | Non | À extraire |
-| San-Pédro | À vérifier dans le répertoire | Non | Non | À extraire |
-| Sud-Comoé | À vérifier dans le répertoire | Non | Non | À extraire |
-| Tonkpi | À vérifier dans le répertoire | Non | Non | À extraire |
-| Tchologo | À vérifier dans le répertoire | Non | Non | À extraire |
-| Worodougou | À vérifier dans le répertoire | Non | Non | À extraire |
-| Yamoussoukro | À vérifier dans le répertoire | Non | Non | À extraire |
-| Zanzan | À vérifier dans le répertoire | Non | Non | À extraire |
+| N° | Libellé exact affiché par le portail | Type d'entrée | District affiché | PDF téléchargé et contrôlé ? | État |
+|---:|---|---|---|---|---|
+| 1 | Agnéby-Tiassa | Région | District des Lagunes | Non | Index confirmé ; PDF à collecter |
+| 2 | Bafing | Région | District du Woroba | Non | Index confirmé ; PDF à collecter |
+| 3 | Bagoué | Région | District des Savanes | Non | Index confirmé ; PDF à collecter |
+| 4 | Bélier | Région | District des Lacs | Non | Index confirmé ; PDF à collecter |
+| 5 | Béré | Région | District du Woroba | Non | Index confirmé ; PDF à collecter |
+| 6 | Bounkani | Région | District du Zanzan | Non | Index confirmé ; PDF à collecter |
+| 7 | Cavally | Région | District des Montagnes | Non | Index confirmé ; PDF à collecter |
+| 8 | District autonome d'Abidjan | District autonome | District autonome | Non | Index confirmé ; PDF à collecter |
+| 9 | Folon | Région | District du Denguélé | Non | Index confirmé ; PDF à collecter |
+| 10 | Gbêkê | Région | District de la Vallée du Bandama | Non | Index confirmé ; PDF à collecter |
+| 11 | Gbôklé | Région | District du Bas-Sassandra | Non | Index confirmé ; PDF à collecter |
+| 12 | Gôh | Région | District du Gôh-Djiboua | Non | Index confirmé ; PDF à collecter |
+| 13 | Gontougo | Région | District du Zanzan | Non | Index confirmé ; PDF à collecter |
+| 14 | Grands-Ponts | Région | District des Lagunes | Non | Index confirmé ; PDF à collecter |
+| 15 | Guémon | Région | District des Montagnes | Non | Index confirmé ; PDF à collecter |
+| 16 | Hambol | Région | District de la Vallée du Bandama | Non | Index confirmé ; PDF à collecter |
+| 17 | Haut-Sassandra | Région | District du Sassandra-Marahoué | Non | Index confirmé ; PDF à collecter |
+| 18 | Iffou | Région | District des Lacs | Non | Index confirmé ; PDF à collecter |
+| 19 | Indénié-Djuablin | Région | District de la Comoé | Non | Index confirmé ; PDF à collecter |
+| 20 | Kabadougou | Région | District du Denguélé | Non | Index confirmé ; PDF à collecter |
+| 21 | La Mé | Région | District des Lagunes | Non | Index confirmé ; PDF à collecter |
+| 22 | Lôh-Djiboua | Région | District du Gôh-Djiboua | Non | Index confirmé ; PDF à collecter |
+| 23 | Marahoué | Région | District du Sassandra-Marahoué | Non | Index confirmé ; PDF à collecter |
+| 24 | Moronou | Région | District des Lacs | Non | Index confirmé ; PDF à collecter |
+| 25 | N'Zi | Région | District des Lacs | Non | Index confirmé ; PDF à collecter |
+| 26 | Nawa | Région | District du Bas-Sassandra | Non | Index confirmé ; PDF à collecter |
+| 27 | Poro | Région | District des Savanes | Non | Index confirmé ; PDF à collecter |
+| 28 | San-Pédro | Région | District du Bas-Sassandra | Non | Index confirmé ; PDF à collecter |
+| 29 | Sud-Comoé | Région | District de la Comoé | Non | Index confirmé ; PDF à collecter |
+| 30 | Tchologo | Région | District des Savanes | Non | Index confirmé ; PDF à collecter |
+| 31 | Tonkpi | Région | District des Montagnes | Non | Index confirmé ; PDF à collecter |
+| 32 | Worodougou | Région | District du Woroba | Non | Index confirmé ; PDF à collecter |
+| 33 | District autonome de Yamoussoukro | District autonome | District autonome | Non | Index confirmé ; PDF à collecter |
 
-Les deux districts autonomes à documenter comme entités territoriales particulières sont :
-- District autonome d'Abidjan
-- District autonome de Yamoussoukro
+### Contrôle des doublons et corrections de l'ancien index
 
-Attention : Yamoussoukro apparaît aussi comme nom de région dans les listes administratives/statistiques. Il faut distinguer les identifiants et types d'entité « région » et « district autonome », même lorsque le libellé se ressemble.
+- Le portail présente **31 régions + 2 districts autonomes**, soit 33 entrées.
+- L'ancien index de travail comportait une entrée « Yamoussoukro » dans la liste des régions en plus du district autonome de Yamoussoukro : cette ambiguïté est corrigée ici. Dans cet inventaire, Yamoussoukro est repris comme **district autonome**, selon le libellé du portail.
+- L'ancien index avait inscrit « Zanzan » comme région et omis « Gbôklé » et « Gontougo ». Le portail affiche **Bounkani** et **Gontougo** comme régions rattachées au district du Zanzan ; « Zanzan » n'est donc pas conservé comme une 32e région.
+- Les 33 libellés du portail sont distincts dans cet index après normalisation légère des espaces et accents. Ce contrôle d'unicité des libellés ne prouve pas l'absence de doublons dans les 8 747 localités et 77 702 campements.
+- Les 33 PDF ne sont pas encore téléchargés ni comparés ligne par ligne. Les départements, sous-préfectures, communes, villages, quartiers-villages et campements restent à extraire des documents individuels.
+
+**Source de l'inventaire :** portail ANStat, « Répertoire des localités », consulté le 22/12/2026 : https://rp2021.anstat.ci/repertoires. Le portail affiche les 33 noms, chefs-lieux et districts de rattachement. La préface du répertoire RGPH 2021 confirme le périmètre de 33 sous-répertoires, 8 747 localités et 77 702 campements.
 
 ## 3. Tableau maître des entités géographiques — structure de collecte
 
@@ -137,6 +143,6 @@ Ne pas considérer le registre comme complet tant que les 33 liens et les 33 doc
 
 ## 8. Limites et suite
 
-Ce tableau est une structure de collecte et de rapprochement, pas un fichier national exhaustif. Les 8 747 localités et 77 702 campements du RGPH 2021 ne sont pas recopiés ici : ils doivent être extraits des 33 documents régionaux, avec leur rattachement et leur provenance. Les créations administratives postérieures au RGPH doivent ensuite être rapprochées avec les textes DGAT les plus récents.
+Ce tableau est une structure de collecte et de rapprochement, pas un fichier national exhaustif. Les 8 747 localités et 77 702 campements du RGPH 2021 ne sont pas recopiés ici : les 33 entrées de l'index sont désormais inventoriées, mais les PDF individuels et leurs lignes doivent encore être collectés, extraits et contrôlés avec leur rattachement et leur provenance. Les créations administratives postérieures au RGPH doivent ensuite être rapprochées avec les textes DGAT les plus récents.
 
 Aucune table SQL, migration, import, modification de l'application ou synchronisation automatique n'est autorisée par ce document.
