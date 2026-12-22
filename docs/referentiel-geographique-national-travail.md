@@ -472,3 +472,68 @@ Les cartes et tableaux de détail du Tchologo contiennent des noms de localités
 - **Restant :** collecte des 31 autres PDF, extraction des fichiers XLS disponibles, relevé séparé des noms de campements lorsqu'ils sont réellement publiés, rapprochement avec les sources administratives DGAT, contrôle des homonymes et doublons.
 - **Bloqué :** téléchargement binaire local des deux PDF et récupération directe des autres fichiers dans cette session ; les URL officielles et le texte indexé restent consultables.
 - **Aucune modification technique :** aucun code applicatif, SQL, schéma, base de données, migration, déploiement ou fusion n'a été modifié.
+
+
+## 13. Passe de transcription complémentaire et tentative de récupération binaire — 22/12/2026
+
+### 13.1 Agnéby-Tiassa — lignes vérifiées dans les tableaux détaillés
+
+Les lignes ci-dessous ont été relues dans les tableaux HTML extraits du PDF officiel (pages imprimées 23 à 29). Les valeurs « — » sont conservées comme telles : elles ne signifient pas zéro campement.
+
+| Département | Sous-préfecture | Localité source | Campements indiqués |
+|---|---|---|---:|
+| Agboville | Agboville | Boka-Oho | 1 |
+| Agboville | Agboville | Ehoueguie | — |
+| Agboville | Agboville | Grand-Yapo | 22 |
+| Agboville | Agboville | Offa | 45 |
+| Agboville | Agboville | Offompo | 18 |
+| Agboville | Agboville | Petit-Yapo | — |
+| Agboville | Agboville | Yapo-Gare | 1 |
+| Agboville | Agboville | Yapo-Kpa | — |
+| Agboville | Attobrou | Attobrou | 24 |
+| Agboville | Attobrou | Boguie | 15 |
+| Agboville | Attobrou | Copa | 21 |
+| Agboville | Attobrou | Segu ie | 14 |
+| Agboville | Attobrou | Yadio | 11 |
+| Agboville | Azaguié | Achiekoi | 5 |
+| Agboville | Azaguié | Azaguié M’Brome | 7 |
+| Agboville | Azaguié | Azaguié Makouguie | 4 |
+| Agboville | Azaguié | Donkoi | 16 |
+| Agboville | Cechi | Adoukro | 10 |
+| Agboville | Cechi | Amani N’Guessankro | 10 |
+
+**Contrôle Attobrou :** les cinq valeurs 24 + 15 + 21 + 14 + 11 = 85, ce qui correspond au total de campements de la sous-préfecture affiché dans le tableau.
+
+**Contrôle Agboville :** les lignes ci-dessus ne couvrent que les lignes visibles dans les extraits consultés ; elles ne représentent pas les 22 localités de la sous-préfecture. Les secteurs communal et non communal doivent être contrôlés séparément et leurs lignes dédoublonnées avec prudence.
+
+**Graphie source à préserver :** la ligne du tableau est lue « SEGUIE » (14 campements). Une transcription antérieure « Segu ie » est une erreur de saisie de notre dossier et ne doit pas devenir une variante de localité. La graphie cartographique « SEGUIE » est cohérente avec le tableau.
+
+### 13.2 Tchologo — limites de l'extraction textuelle
+
+Les pages détaillées consultées montrent les tableaux de sous-préfecture et les planches cartographiques. Plusieurs blocs de données sont toutefois aplatis par l'extraction PDF : les valeurs de colonnes et les noms de localités se retrouvent concaténés ou décalés. Par exemple, les pages de Togoniéré, Bilimono et Kaouara contiennent des lignes de localités, mais leur restitution textuelle ne permet pas toujours de garantir l'association exacte entre nom, nombre de campements et population.
+
+**Décision :** ne pas recopier ces associations à partir d'un bloc aplati. Les noms visibles peuvent être conservés dans un registre de candidats, mais le tableau de référence « localité — campements — population » attend une relecture visuelle du PDF original. Le total régional 196 localités / 908 campements / 603 084 habitants et les 12 lignes agrégées de sous-préfecture restent les données agrégées de référence, avec l'anomalie TCH-01 (somme des localités par sous-préfecture = 197).
+
+### 13.3 Tentative de récupération d'un nouveau fichier officiel
+
+Une tentative de récupération binaire du PDF Tchologo dans l'espace de travail a échoué. La tentative concernant un PDF Bélier n'a pas été lancée : aucune URL directe n'a été confirmée par le portail ou par une source officielle consultée, et il ne faut pas fabriquer une adresse à partir du modèle de nommage.
+
+Le portail ANStat confirme 33 répertoires, mais l'interface consultée expose aussi des ressources XLS et CSV distinctes. Une page de territoire indique que son XLS « Répertoire des localités » contient la population et les ménages de chaque ville, village et quartier ; cela ne prouve pas que le fichier a été téléchargé. Aucun nouveau fichier officiel n'a donc été effectivement récupéré localement dans cette passe.
+
+| Ressource | Source | Résultat concret |
+|---|---|---|
+| PDF Agnéby-Tiassa | URL officielle ANStat déjà consignée | Texte consultable en ligne ; téléchargement local non confirmé |
+| PDF Tchologo | URL officielle ANStat déjà consignée | Texte consultable en ligne ; tentative de téléchargement local échouée |
+| XLS Abidjan | Fiche territoire ANStat | Lien de téléchargement annoncé ; URL binaire et fichier non récupérés |
+| XLS Grands-Ponts | Fiche territoire ANStat | Lien de téléchargement annoncé ; URL binaire et fichier non récupérés |
+| XLS La Mé | Fiche territoire ANStat | Lien de téléchargement annoncé ; URL binaire et fichier non récupérés |
+| PDF Bélier | Aucun lien direct confirmé | Non collecté ; ne pas deviner l'URL |
+
+### 13.4 État exact — ne pas déclarer les tableaux terminés
+
+- **Agnéby-Tiassa :** 19 sous-préfectures identifiées et agrégats consignés ; plusieurs sous-préfectures ont des lignes détaillées transcrites, mais la retranscription exhaustive des 181/182 localités annoncées n'est pas terminée.
+- **Tchologo :** 12 sous-préfectures et agrégats consignés ; extraction des noms et de leurs colonnes détaillées non validée intégralement à cause de la mise en page des cartes/tableaux.
+- **Noms de campements :** aucun inventaire exhaustif de noms de campements n'est établi par les extraits disponibles. Les nombres de campements par localité ne sont pas des noms.
+- **Nouveau fichier officiel effectivement récupéré :** aucun à cette date. Les deux PDF sont consultables en ligne mais non archivés localement dans cette session.
+- **Anomalies :** AGN-01 à AGN-03, TCH-01 et TCH-02 restent ouvertes ; aucune valeur source n'a été corrigée.
+- **Décision technique :** aucun changement applicatif, SQL, schéma, base de données, migration, déploiement ou fusion.
