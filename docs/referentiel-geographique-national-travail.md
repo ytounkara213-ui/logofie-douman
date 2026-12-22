@@ -1495,3 +1495,56 @@ Page 43 du PDF officiel consultée en rendu visuel agrandi. Le tableau poursuit 
 - Pages 41 à 43 : transcrites et contrôlées visuellement ; anomalies BOA-01 à BOA-13 ouvertes.
 - Pages 44 à 57 : restent à examiner et transcrire selon le sommaire, en distinguant tableaux, cartes et page photographique.
 - Sakassou reste en attente jusqu’à la fin de Bouaké.
+
+
+### 22.6 Sous-préfecture de Bouaké — page 44
+
+Page 44 du PDF officiel consultée en rendu visuel agrandi. Les données sont retranscrites dans l’ordre du tableau. Les cellules vides de GBESSEKRO sont distinguées des tirets imprimés.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| N’DAKRO (GOSSAN FAAFOUES) | — | 58 | 487 | — | 237 | 237 | 487 | 94,5 |
+| N’DOUAKRO (BOUAKE) | 1 | 79 | 703 | 78 | 467 | 314 | 781 | 148,8 |
+| NDRIKRO (BOUAKE) | — | 42 | 368 | — | 174 | 193 | 368 | 90,2 |
+| N’ZUEFOUFOUENOUAN | — | 54 | 394 | — | 196 | 199 | 394 | 98,4 |
+| OKO-FARIS | 1 | 207 | 1 460 | 62 | 812 | 709 | 1 522 | 114,5 |
+| PINIKRO (BOUAKE) | 2 | 60 | 614 | 93 | 401 | 307 | 707 | 130,7 |
+| PITIESSI | 2 | 107 | 735 | 108 | 108 | 456 | 843 | 84,9 |
+| MANIKRO LEPROSERIE | — | 91 | 774 | — | 360 | 414 | 774 | 86,7 |
+| SESSENOUAN | — | 133 | 1 255 | — | 645 | 610 | 1 255 | 105,7 |
+| SEZENOU | — | 54 | 387 | — | 195 | 192 | 387 | 101,1 |
+| SUIBONOU | — | 55 | 479 | — | 250 | 229 | 479 | 108,8 |
+| TAKI-KOUAMEKRO | 1 | 87 | 572 | 106 | 337 | 341 | 678 | 98,7 |
+| TALIGBESSOU | — | 23 | 213 | — | 110 | 103 | 213 | 107,2 |
+| TANOU-SAKASSOU | — | 159 | 676 | — | 371 | 305 | 676 | 121,9 |
+| TOTIMBO | — | 60 | 471 | — | 235 | 236 | 471 | 99,6 |
+| TOTOKRO (BOUAKE) | — | 41 | 244 | — | 113 | 131 | 244 | 86,3 |
+| TROMABO | — | 31 | 228 | — | 103 | 126 | 228 | 81,5 |
+| YAPO-KOUAKOUKRO | — | 96 | 752 | — | 409 | 343 | 752 | 119,4 |
+| AKAWA | — | 46 | 1 157 | 179 | 638 | 519 | 1 157 | 122,8 |
+| AKPATOUKRO | — | 61 | 540 | — | 321 | 219 | 540 | 146,9 |
+| ANKO PRIKRO | — | 56 | 383 | — | 208 | 174 | 383 | 119,4 |
+| GBESSEKRO | [vide] | 284 | 1 493 | [vide] | 786 | 708 | 1 493 | 111,1 |
+| GLOUBOUEKRO | — | 33 | 589 | — | 373 | 216 | 589 | 173,0 |
+| KARO-GLOBO | — | 102 | 846 | — | 438 | 408 | 846 | 107,3 |
+| KOFFI KONANKRO | — | 39 | 576 | — | 290 | 287 | 576 | 101,1 |
+
+**Anomalies et écarts à vérifier — page 44 :**
+- **BOA-14 — N’DAKRO (GOSSAN FAAFOUES) :** 237 + 237 = 474, alors que le total imprimé est 487.
+- **BOA-15 — NDRIKRO (BOUAKE) :** 174 + 193 = 367, alors que le total imprimé est 368.
+- **BOA-16 — N’ZUEFOUFOUENOUAN :** 196 + 199 = 395, alors que le total imprimé est 394.
+- **BOA-17 — OKO-FARIS :** 812 + 709 = 1 521, alors que le total imprimé est 1 522.
+- **BOA-18 — PINIKRO (BOUAKE) :** 401 + 307 = 708, alors que le total imprimé est 707.
+- **BOA-19 — PITIESSI :** 108 + 456 = 564, alors que le total imprimé est 843 ; les deux valeurs de sexe sont conservées telles qu’imprimées.
+- **BOA-20 — TROMABO :** 103 + 126 = 229, alors que le total imprimé est 228.
+- **BOA-21 — ANKO PRIKRO :** 208 + 174 = 382, alors que le total imprimé est 383.
+- **BOA-22 — GBESSEKRO :** 786 + 708 = 1 494, alors que le total imprimé est 1 493.
+- **BOA-23 — KOFFI KONANKRO :** 290 + 287 = 577, alors que le total imprimé est 576.
+- **GBESSEKRO :** les colonnes campements et ensemble campements sont vides sur le document, non marquées par un tiret.
+- Aucune valeur n’a été corrigée.
+
+### 22.7 État d’avancement Bouaké
+
+- Pages 41 à 44 : transcrites et contrôlées visuellement ; anomalies BOA-01 à BOA-23 ouvertes.
+- Pages 45 à 57 : restent à examiner et transcrire selon le sommaire.
+- Sakassou reste en attente jusqu’à la fin de Bouaké.
