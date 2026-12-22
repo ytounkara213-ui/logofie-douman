@@ -345,7 +345,7 @@ Les tableaux détaillés des sous-préfectures consultés permettent de relever 
 | Région | Département | Sous-préfecture | Localité source | Campements indiqués |
 |---|---|---|---|---:|
 | Agnéby-Tiassa | Agboville | Aboudé | Aboudé Kouassikro | 77 |
-| Agnéby-Tiassa | Agboville | Aboudé | Aboudé Mandéké | 78 |
+| Agnéby-Tiassa | Agboville | Aboudé | Aboudé Mandeke | 78 |
 | Agnéby-Tiassa | Agboville | Aboudé | Kouadjakro | 2 |
 | Agnéby-Tiassa | Agboville | Ananguie | Achi-Brou-Ho | 3 |
 | Agnéby-Tiassa | Agboville | Ananguie | Adahi-Kassi-Ho | 4 |
@@ -369,7 +369,7 @@ Le tableau récapitulatif du PDF indique :
 | Campements | 908 |
 | Population | 603 084 |
 
-Les trois départements nommés dans la présentation sont Ferkessédougou, Kong et Ouangolodougou. Le sommaire détaille les sous-préfectures suivantes : Ferkessédougou, Koumbala, Togoniéré, Bilimono, Kong, Nafna, Sikolo, Diawala, Kaouara, Niellé, Ouangolodougou et Toumoukoro. Les décomptes détaillés seront repris page par page dans la prochaine passe ; les chiffres agrégés ne sont pas ventilés artificiellement.
+Les trois départements nommés dans la présentation sont Ferkessédougou, Kong et Ouangolodougou. Le sommaire détaille les sous-préfectures suivantes : Ferkessédougou, Koumbala, Togoniéré, Bilimono, Kong, Nafana, Sikolo, Diawala, Kaouara, Niellé, Ouangolodougou et Toumoukoro. Les décomptes détaillés seront repris page par page dans la prochaine passe ; les chiffres agrégés ne sont pas ventilés artificiellement.
 
 **Premier relevé de libellés visibles dans la planche et les tableaux de la sous-préfecture de Ferkessédougou :** Ferkessédougou, Katikaha, Parawalakaha, Nanievogo, Pégonissonkaha, Pissankaha, Poulo, Sepenedjokaha, Sodefel, Sodesucre Village B, Sodesucre Village C, Sokoro 1, Sokoro 2, Solkaha, Tchassanakaha, Tchologokaha, Tiekpe, Worossontiakaha et Yarabele. Certains libellés proviennent de l'extraction de texte d'une carte/table complexe ; ils sont des candidats de transcription et devront être relus sur la page originale avant validation.
 
