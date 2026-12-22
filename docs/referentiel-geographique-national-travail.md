@@ -506,7 +506,7 @@ Les lignes ci-dessous ont été relues dans les tableaux HTML extraits du PDF of
 
 **Contrôle Agboville :** les lignes ci-dessus ne couvrent que les lignes visibles dans les extraits consultés ; elles ne représentent pas les 22 localités de la sous-préfecture. Les secteurs communal et non communal doivent être contrôlés séparément et leurs lignes dédoublonnées avec prudence.
 
-**Graphie source à préserver :** la ligne du tableau est lue « SEGUIE » (14 campements). Une transcription antérieure « SEGUIE » est une erreur de saisie de notre dossier et ne doit pas devenir une variante de localité. La graphie cartographique « SEGUIE » est cohérente avec le tableau.
+**Graphie source à préserver :** la ligne du tableau est lue « SEGUIE » (14 campements). Une saisie intermédiaire « Segu ie » était une erreur de transcription ; la graphie source est « SEGUIE ». La graphie cartographique « SEGUIE » est cohérente avec le tableau.
 
 ### 13.2 Tchologo — limites de l'extraction textuelle
 
@@ -537,3 +537,107 @@ Le portail ANStat confirme 33 répertoires, mais l'interface consultée expose a
 - **Nouveau fichier officiel effectivement récupéré :** aucun à cette date. Les deux PDF sont consultables en ligne mais non archivés localement dans cette session.
 - **Anomalies :** AGN-01 à AGN-03, TCH-01 et TCH-02 restent ouvertes ; aucune valeur source n'a été corrigée.
 - **Décision technique :** aucun changement applicatif, SQL, schéma, base de données, migration, déploiement ou fusion.
+
+
+## 14. Reprise des tableaux page par page — contrôle complémentaire du 22/12/2026
+
+### 14.1 Agnéby-Tiassa — nouvelles lignes certaines issues des tableaux nominatifs
+
+Les lignes suivantes sont lues dans les cellules du tableau de la sous-préfecture d'Agboville et des tableaux voisins. Seuls le nom de la localité et le nombre de campements sont transcrits ici ; les colonnes ménages et population ne sont pas recopiées dans cette passe afin d'éviter les décalages de colonnes.
+
+| Département | Sous-préfecture | Localité source | Campements indiqués | Statut |
+|---|---|---|---:|---|
+| Agboville | Agboville | Adahou | 4 | Certain |
+| Agboville | Agboville | Agboville | — | Certain |
+| Agboville | Agboville | Ango | 4 | Certain |
+| Agboville | Agboville | Babiahan | — | Certain |
+| Agboville | Agboville | Banguié 1 | — | Certain |
+| Agboville | Agboville | Bonikro 1 | 26 | Certain |
+| Agboville | Agboville | Grand-Moutcho | 5 | Certain |
+| Agboville | Agboville | Laoguie | 7 | Certain |
+| Agboville | Agboville | N’Chompo | 4 | Certain |
+| Agboville | Azaguié | Abbé-Begnini | 29 | Certain |
+| Agboville | Azaguié | Azaguié | 1 | Certain |
+| Agboville | Cechi | Adoukro | 10 | Certain |
+| Agboville | Cechi | Amani N’Guessankro | 10 | Certain |
+| Agboville | Cechi | Mberie | 36 | Certain |
+| Agboville | Cechi | Okouguie | 5 | Certain |
+
+**Précision importante :** « — » est une valeur source non renseignée / tiret, jamais un zéro imputé. « Agboville » figure comme libellé dans le tableau localités avec tiret dans la colonne campements ; il ne doit pas être supprimé au motif qu'il partage le nom du chef-lieu.
+
+Le tableau d'Agboville présente des lignes « ENSEMBLE SOUS-PRÉFECTURE », « SECTEUR COMMUNAL » et « SECTEUR NON COMMUNAL » qui sont des agrégats et non des localités. Ils ne doivent pas être ajoutés à la liste des localités ni comptés comme doublons.
+
+### 14.2 Agnéby-Tiassa — index de progression par pages imprimées
+
+| Pages imprimées | Sous-préfecture(s) | État de transcription |
+|---|---|---|
+| 18–19 | Aboudé | 3 localités nommées relevées ; tableau contrôlé |
+| 20–21 | Ananguie | 8 localités nommées relevées ; tableau contrôlé |
+| 22–24 | Agboville | Plusieurs lignes relevées ; transcription exhaustive à terminer |
+| 26–27 | Attobrou | 5 localités relevées ; somme des campements = 85, cohérente |
+| 28–29 | Azaguié | Plusieurs lignes relevées ; transcription exhaustive à terminer |
+| 30–31 | Cechi | Plusieurs lignes relevées ; transcription exhaustive à terminer |
+| 32–33 | Grand-Morié | À reprendre |
+| 34–35 | Guessiguie | À reprendre |
+| 36–37 | Loviguie | À reprendre |
+| 38–39 | Oress-Krobou | À reprendre |
+| 40–41 | Rubino | À reprendre |
+| 46–47 | Gomon | À reprendre |
+| 48–49 | Sikensi | À reprendre |
+| 54–55 | Pacobo | À reprendre |
+| 56–57 | Taabo | À reprendre |
+| 62–63 | Gbolouville | À reprendre |
+| 64–65 | Morokro | À reprendre |
+| 66–67 | N’Douci | À reprendre |
+| 68–69 | Tiassalé | À reprendre |
+
+L'index des pages provient de la table des matières du PDF ANStat. Le statut « à reprendre » signifie que le tableau n'a pas encore fait l'objet d'une transcription exhaustive dans le dossier, pas que le PDF ne contient pas de données.
+
+### 14.3 Tchologo — grille page par page
+
+La table des matières officielle attribue les plages de pages imprimées suivantes. La présente grille sépare ce qui est déjà extrait de ce qui reste à lire. Les pages de carte ne sont pas assimilées à des tableaux nominaux.
+
+| Pages imprimées | Sous-préfecture | Données certaines déjà obtenues | Travail restant |
+|---|---|---|---|
+| 18–20 | Ferkessédougou | Code 02301 ; agrégat 381 campements, 29 865 ménages, population 160 267 ; plusieurs noms lisibles dans la transcription | Reprendre chaque ligne du tableau sur les pages 18–20 et contrôler les colonnes |
+| 22–23 | Koumbala | Agrégat : 16 localités, 37 campements, 14 532 habitants | Transcription nominative ligne par ligne |
+| 24–25 | Togoniéré | Agrégat : 18 localités, 64 campements, 15 342 habitants | Transcription nominative ligne par ligne ; colonnes du texte extrait à vérifier |
+| 30–31 | Bilimono | Agrégat : 16 localités, 35 campements, 28 740 habitants | Transcription nominative ligne par ligne |
+| 32–33 | Kong | Agrégat : 17 localités, 63 campements, 33 391 habitants | Transcription nominative ligne par ligne |
+| 34–35 | Nafana | Agrégat : 13 localités, 76 campements, 28 439 habitants | Transcription nominative ligne par ligne |
+| 36–37 | Sikolo | Agrégat : 25 localités, 114 campements, 27 733 habitants | Transcription nominative ligne par ligne |
+| 42–43 | Diawala | Agrégat : 15 localités, 27 campements, 85 334 habitants | Transcription nominative ligne par ligne |
+| 44–45 | Kaouara | Agrégat : 10 localités, 52 campements, 33 558 habitants | Transcription nominative ligne par ligne |
+| 46–47 | Niellé | Agrégat : 13 localités, 49 campements, 48 524 habitants | Transcription nominative ligne par ligne |
+| 48–49 | Ouangolodougou | Agrégat : 13 localités, 174 campements, 82 801 habitants | Transcription nominative ligne par ligne |
+| 50–51 | Toumoukoro | Agrégat : 13 localités, 92 campements, 44 423 habitants | Transcription nominative ligne par ligne |
+
+**Ferkessédougou — noms de localités lisibles, rattachement au tableau à vérifier :** Nanievogo, Pegonissonkaha, Pissankaha, Poulo, Sepenedjokaha, Sodefel, Sodesucre Village B, Sodesucre Village C, Sokoro 1, Sokoro 2, Solkaha, Tchassanakaha, Tchologokaha, Tiekpe, Worossontiakaha et Yarabele. Les noms sont visibles dans le bloc du tableau mais l'extraction HTML a fusionné plusieurs colonnes. Ils sont donc classés « libellé certain / association de colonnes incertaine » jusqu'à relecture visuelle. Les nombres individuels ne sont pas repris ici.
+
+**Nafana — noms visibles dans le bloc de tableau/cartographie :** Alamandjoukaha, Diong onakaha (lecture incertaine), Djongo, Gbane, Kinyekaha, Lamehaka 2, Lamehaka 3, Lamekaha 1, Sambakaha, Tikissikaha 1, Tikissikaha 2 et Yedjandekaha. Seules les graphies clairement séparées sont conservées comme candidates ; la séparation exacte de certaines chaînes doit être confirmée sur l'image originale. Aucune association nombre de campements/localité n'est validée à partir du bloc aplati.
+
+### 14.4 Récupération effective d'un nouveau fichier officiel
+
+Une tentative explicite de téléchargement du PDF officiel de Gbêkê a été lancée depuis son URL ANStat connue :
+
+https://api-rp2021.anstat.ci/documents/repertoires/3135eceb-a15c-4ef3-b146-8c296b1cc26b.pdf
+
+**Résultat : échec de récupération.** Le fichier n'a pas été créé dans l'espace de travail. Il n'y a donc ni taille, ni type MIME local, ni empreinte SHA-256 à enregistrer. Cette ressource ne peut pas être considérée comme « obtenue ». Les deux PDF Agnéby-Tiassa et Tchologo restent consultables par l'extraction textuelle du navigateur, mais non archivés localement dans cette session.
+
+Aucun autre fichier officiel (PDF, XLS ou CSV) n'a été récupéré localement. Les fiches territoriales ANStat confirment l'existence de téléchargements XLS « Répertoire des localités » pour Abidjan, Grands-Ponts, La Mé, Bounkani, Haut-Sassandra, Tonkpi et Worodougou ; leurs URL binaires et leur présence locale ne sont pas confirmées. Ils restent dans la liste d'acquisition, pas dans le corpus téléchargé.
+
+### 14.5 Anomalies maintenues ouvertes
+
+- **AGN-01 à AGN-03 :** inchangées ; les divergences de totaux Agnéby-Tiassa ne sont pas résolues.
+- **TCH-01 :** inchangée ; somme des nombres de localités par sous-préfecture = 197 contre total imprimé 196.
+- **TCH-02 :** inchangée ; les associations de colonnes issues de l'extraction textuelle du Tchologo restent à contrôler visuellement.
+- **ACQ-01 :** ajoutée ; le téléchargement du PDF Gbêkê a échoué, aucun fichier local ne peut être attesté.
+- **ACQ-02 :** ajoutée ; les XLS listés sur les fiches ANStat ne sont pas encore obtenus sous forme de fichiers binaires.
+
+### 14.6 Statut général
+
+- Agnéby-Tiassa : transcription détaillée partielle, non terminée.
+- Tchologo : grille de contrôle page par page établie ; transcription nominative non terminée.
+- Nouveau fichier officiel récupéré localement : aucun.
+- Anomalies : toutes maintenues ouvertes jusqu'à vérification indépendante.
+- Aucun changement technique : aucun code, SQL, schéma, base de données, migration, déploiement ou fusion n'a été touché.
