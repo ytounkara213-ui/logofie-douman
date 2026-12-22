@@ -1446,3 +1446,52 @@ Page 42 du PDF officiel consultée en rendu visuel et transcription contrôlée 
 - Page 42 : transcrite depuis le rendu visuel agrandi ; anomalies BOA-02 à BOA-07 ouvertes.
 - Pages 43 à 57 : restent à examiner et transcrire selon le sommaire, en distinguant les tableaux des cartes et de la page photographique.
 - Sakassou reste en attente jusqu’à la fin de Bouaké.
+
+
+### 22.4 Sous-préfecture de Bouaké — page 43
+
+Page 43 du PDF officiel consultée en rendu visuel agrandi. Le tableau poursuit la liste des localités du secteur communal. Les tirets et cellules laissées vides sont conservés selon l’impression.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| KAHANKRO | — | 296 | 1 997 | — | 985 | 1 012 | 1 997 | 97,4 |
+| KALOUKRO | — | 126 | 866 | — | 411 | 455 | 866 | 90,5 |
+| KEKRE KOUAKOUKRO | — | 100 | 852 | — | 459 | 393 | 852 | 116,7 |
+| KLOSSRANBO | — | 70 | 483 | — | 228 | 255 | 483 | 89,6 |
+| KOBLEKRO | 1 | 73 | 438 | 97 | 237 | 298 | 535 | 79,4 |
+| KOFFIKRO | — | 27 | 414 | — | 233 | 182 | 414 | 127,9 |
+| KOKOFLETEKRO | — | 48 | 536 | — | 263 | 273 | 536 | 96,5 |
+| KOLONGONOUAN | 2 | 148 | 1 177 | 53 | 597 | 632 | 1 230 | 94,5 |
+| KONGODEKRO | 4 | 493 | 2 864 | 109 | 1 543 | 1 431 | 2 973 | 107,8 |
+| KONGOUEKRO | — | 76 | 484 | — | 242 | 242 | 484 | 100,0 |
+| KOUADIO-MIANKRO | — | 76 | 721 | — | 377 | 344 | 721 | 109,8 |
+| KOUAKOUKRO | 4 | 72 | 480 | 114 | 315 | 279 | 594 | 112,9 |
+| KOUAKOU YOBOUEKRO | 1 | 62 | 272 | 320 | 324 | 269 | 592 | 120,5 |
+| KOUAKRO | — | 61 | 381 | — | 197 | 184 | 381 | 106,9 |
+| KOUASSIBLEKRO | 6 | 293 | 1 335 | 255 | 824 | 767 | 1 590 | 107,4 |
+| KORANDI | — | 40 | 537 | — | 327 | 210 | 537 | 155,3 |
+| KPANGBAMBO | — | 264 | 2 391 | — | 1 212 | 1 179 | 2 391 | 102,8 |
+| KPOKANHANKRO | 1 | 100 | 1 018 | 46 | 578 | 486 | 1 064 | 118,9 |
+| KPOTI-TAKIKRO | 3 | 119 | 661 | 29 | 348 | 343 | 690 | 101,5 |
+| LANGBASSOU | — | 97 | 816 | — | 424 | 392 | 816 | 108,1 |
+| LOKANOU | [vide] | 11 | 112 | [vide] | 53 | 59 | 112 | 89,3 |
+| LOMIBO | — | 62 | 831 | — | 441 | 390 | 831 | 113,0 |
+| MAMIAN | 1 | 97 | 670 | 70 | 414 | 326 | 740 | 127,3 |
+| MEBO (BOUAKE) | — | 152 | 1 626 | — | 782 | 844 | 1 626 | 92,7 |
+| MINANKRO | — | 78 | 538 | — | 272 | 266 | 538 | 102,0 |
+
+**Anomalies et écarts à vérifier — page 43 :**
+- **BOA-08 — KOFFIKRO :** 233 + 182 = 415, alors que le total imprimé est 414.
+- **BOA-09 — KOLONGONOUAN :** 597 + 632 = 1 229, alors que le total imprimé est 1 230.
+- **BOA-10 — KONGODEKRO :** 1 543 + 1 431 = 2 974, alors que le total imprimé est 2 973.
+- **BOA-11 — KOUAKOU YOBOUEKRO :** 324 + 269 = 593, alors que le total imprimé est 592.
+- **BOA-12 — KOUASSIBLEKRO :** 824 + 767 = 1 591, alors que le total imprimé est 1 590.
+- **BOA-13 — KPOTI-TAKIKRO :** 348 + 343 = 691, alors que le total imprimé est 690.
+- **LOKANOU :** les colonnes « nombre de campements » et « ensemble campements » sont visuellement vides, et non marquées d’un tiret ; cette distinction est conservée.
+- Les valeurs imprimées sont conservées sans correction.
+
+### 22.5 État d’avancement Bouaké
+
+- Pages 41 à 43 : transcrites et contrôlées visuellement ; anomalies BOA-01 à BOA-13 ouvertes.
+- Pages 44 à 57 : restent à examiner et transcrire selon le sommaire, en distinguant tableaux, cartes et page photographique.
+- Sakassou reste en attente jusqu’à la fin de Bouaké.
