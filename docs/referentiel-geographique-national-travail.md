@@ -239,3 +239,40 @@ Une comparaison phonétique peut faire remonter des candidats, mais ne constitue
 - DGAT — organisation de l'administration du territoire et textes de création : https://dgat.interieur.gouv.ci/administration-du-territoire/
 
 **Limite de cette mise à jour :** la collecte des 33 PDF et l'extraction exhaustive ne sont pas terminées. Ce journal enregistre les éléments effectivement vérifiés et empêche de présenter une collecte partielle comme un référentiel national complet. Aucun code applicatif, SQL, schéma, base de données, migration ou déploiement n'est modifié.
+
+
+## 10. Nouvelle piste de collecte structurée — fichiers XLS ANStat (22/12/2026)
+
+### Constat vérifié
+
+La plateforme officielle de diffusion du RGPH 2021 présente, sur les fiches territoriales, une rubrique « Répertoire des localités » avec un téléchargement annoncé au format **XLS**. La fiche d'Abidjan décrit ce fichier comme contenant la population et les ménages de chaque ville, village et quartier. Les fiches de Grands-Ponts, La Mé, Haut-Sassandra, Tonkpi et Worodougou affichent également cette rubrique.
+
+Cette piste est importante : un XLS officiel pourrait faciliter l'extraction structurée et le contrôle des libellés, tout en gardant le PDF comme pièce de référence et de vérification de provenance.
+
+| Source territoriale vérifiée | Rubrique affichée | Format annoncé | URL de la fiche |
+|---|---|---|---|
+| District autonome d'Abidjan | Répertoire des localités | XLS | https://rp2021.anstat.ci/territoires/abidjan |
+| Grands-Ponts | Répertoire des localités | XLS | https://rp2021.anstat.ci/territoires/grands-ponts |
+| La Mé | Répertoire des localités | XLS | https://rp2021.anstat.ci/territoires/la-me |
+| Haut-Sassandra | Répertoire des localités | XLS | https://rp2021.anstat.ci/territoires/haut-sassandra |
+| Tonkpi | Répertoire des localités | XLS | https://rp2021.anstat.ci/territoires/tonkpi |
+| Worodougou | Répertoire des localités | XLS | https://rp2021.anstat.ci/territoires/worodougou |
+
+### Limite d'accès et statut
+
+- Le moteur de recherche confirme les rubriques et le format annoncé, mais ne révèle pas les URL binaires des fichiers XLS.
+- L'ouverture directe des pages de la plateforme a échoué dans l'environnement de consultation utilisé.
+- Aucun fichier XLS n'a donc été téléchargé ni inspecté à ce stade.
+- Cette découverte ne permet pas encore de déclarer les 33 fichiers disponibles ni de remplacer la collecte des PDF.
+- Les 27 autres fiches doivent être vérifiées individuellement ; les 33 PDF restent à collecter et à inventorier.
+
+### Prochaine séquence de collecte
+
+1. Obtenir les URL binaires exactes des fichiers XLS depuis les fiches officielles, sans deviner les adresses.
+2. Vérifier pour chaque fichier : territoire, nom, format réel, taille, date/version et empreinte SHA-256.
+3. Comparer chaque XLS avec le PDF du même territoire ; le PDF reste la preuve documentaire de référence.
+4. Extraire les lignes dans une table de travail avec page/feuille, numéro de ligne, libellé source, type, rattachement, code éventuel et URL du document.
+5. Relever les totaux de contrôle avant tout rapprochement inter-territoires.
+6. Comparer ensuite aux sources administratives DGAT, en conservant les divergences sans fusion automatique.
+
+**État de clôture inchangé :** aucun PDF/XLS supplémentaire n'est considéré comme téléchargé. Aucune extraction exhaustive, déduplication nationale ou validation administrative n'est déclarée. Aucun code applicatif, SQL, schéma, base de données, migration ou déploiement n'est modifié.
