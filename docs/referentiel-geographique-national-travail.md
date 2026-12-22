@@ -908,3 +908,107 @@ La page 84 poursuit la liste avec GOGONOUAN, GOHOUNOUAN, GOLIBO, KOKONI-SAKASSOU
 - Anomalies GBK-01, DIB-01 et DIB-02 : **ouvertes**.
 - XLS des fiches territoriales : toujours non archivés.
 - Aucun code, SQL, schéma, base de données, migration, déploiement ou fusion n'a été touché.
+
+
+## 18. Gbêkê — transcription nominative de Béoumi et contrôle visuel
+
+### 18.1 Périmètre contrôlé
+
+Les pages imprimées 21, 22 et 23 du PDF original ont été rendues en images et lues directement. Les valeurs ci-dessous sont transcrites dans l'ordre des colonnes du document :
+
+**Localité | Campements | Ménages recensés | Village noyau | Ensemble campements | Hommes | Femmes | Total | Rapport de masculinité**
+
+Les tirets du PDF sont conservés comme tirets. Les valeurs n'ont pas été recalculées ni corrigées.
+
+### 18.2 Béoumi — secteur communal, page imprimée 21
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| AKADIAFOUE | 1 | 242 | 1 540 | 62 | 845 | 757 | 1 602 | 111,7 |
+| ASSENGOU | 4 | 370 | 2 364 | 9 | 1 204 | 1 168 | 2 373 | 103,1 |
+| ASSENZE | 1 | 161 | 866 | 47 | 515 | 398 | 913 | 129,5 |
+| BELAKRO | 2 | 267 | 1 865 | 8 | 989 | 884 | 1 873 | 111,8 |
+| BEOUMI | - | 5 802 | 27 412 | - | 14 472 | 12 940 | 27 412 | 111,8 |
+| DIACOHOU | 5 | 287 | 1 360 | 290 | 954 | 696 | 1 650 | 137,1 |
+| KONGONOUSSOU | 1 | 237 | 1 347 | 80 | 741 | 686 | 1 427 | 108,0 |
+| KONGOSSOU | - | 184 | 1 347 | - | 672 | 675 | 1 347 | 99,7 |
+| KONSOU | 1 | 410 | 2 574 | 226 | 1 563 | 1 237 | 2 800 | 126,3 |
+| N’DEBO | - | 146 | 989 | - | 534 | 455 | 989 | 117,4 |
+| N’DORI-SAKASSOU | - | 62 | 419 | - | 234 | 185 | 419 | 126,3 |
+| N’GOTRAN | - | 80 | 528 | - | 274 | 254 | 528 | 107,9 |
+| NIAMBRUN | 11 | 448 | 1 885 | 788 | 1 424 | 1 249 | 2 673 | 114,1 |
+| N’ZUEDA | - | 184 | 1 243 | - | 639 | 605 | 1 243 | 105,6 |
+| OUAOUASSI | - | 104 | 516 | - | 272 | 244 | 516 | 111,3 |
+| OUAOUASSI DEMAKRO | - | 103 | 608 | - | 309 | 299 | 608 | 103,2 |
+| SOLO | 1 | 134 | 856 | 70 | 496 | 430 | 926 | 115,2 |
+| SOUAFOUE-DAN | 3 | 152 | 466 | 257 | 413 | 310 | 723 | 133,4 |
+| SOUAFOUE-KAN | 3 | 158 | 1 066 | 9 | 574 | 501 | 1 075 | 114,6 |
+| TIENDEBO | 1 | 84 | 84 | 22 | 180 | 209 | 389 | 85,9 |
+| TOUNZUEBO | - | 139 | 784 | - | 434 | 350 | 784 | 123,9 |
+| ZEDE-KAN | 1 | 171 | 1 008 | 38 | 524 | 521 | 1 046 | 100,6 |
+
+Totaux imprimés de la sous-préfecture : 70 campements, 15 381 ménages, 78 851 habitants du village noyau, 6 749 habitants des campements, 44 710 hommes, 40 889 femmes, 85 600 habitants au total, rapport 109,3. La ligne « secteur communal » affiche 35 campements, 9 925 ménages, 51 408 habitants du noyau, 1 906 habitants des campements et 53 314 habitants au total.
+
+### 18.3 Béoumi — secteur non communal, page imprimée 22
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ABAYANSI | 1 | 79 | 468 | 23 | 277 | 215 | 491 | 128,7 |
+| ABOUAKRO | - | 160 | 883 | - | 422 | 461 | 883 | 91,5 |
+| AFOTOBO | - | 369 | 2 827 | - | 1 422 | 1 405 | 2 827 | 101,2 |
+| AKA-YAOKRO | - | 32 | 263 | - | 142 | 122 | 263 | 116,5 |
+| ASSAKRA | 1 | 287 | 1 331 | 47 | 676 | 702 | 1 378 | 96,2 |
+| ASSEKRO | - | 102 | 555 | - | 285 | 270 | 555 | 105,9 |
+| DIEVIESSOU | 6 | 766 | 4 107 | 357 | 2 312 | 2 152 | 4 464 | 107,5 |
+| FARI-MBABO | - | 147 | 954 | - | 462 | 492 | 954 | 94,0 |
+| FITABRO | 5 | 325 | 1 060 | 689 | 915 | 834 | 1 749 | 109,6 |
+| GOLIKRO | 1 | 449 | 2 915 | 12 | 1 535 | 1 392 | 2 927 | 110,3 |
+| GOYEREBO | - | 52 | 245 | - | 128 | 117 | 245 | 109,0 |
+| KONGOBO | 8 | 490 | 902 | 1 471 | 1 154 | 1 219 | 2 373 | 94,6 |
+| KOUBEBO-DAN | - | 187 | 926 | - | 458 | 468 | 926 | 97,7 |
+| MANGRE-KAN | 1 | 44 | 419 | 5 | 211 | 213 | 424 | 99,5 |
+| N’ZOUPRI | - | 126 | 975 | - | 521 | 454 | 975 | 114,9 |
+| OUAOUASSI MBABO | 1 | 182 | 1 072 | 27 | 557 | 541 | 1 099 | 102,9 |
+
+### 18.4 Béoumi — secteur non communal, suite, page imprimée 23
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| OUENGRE | - | 26 | 117 | - | 60 | 57 | 117 | 105,6 |
+| SAOULETIE | - | 76 | 311 | - | 149 | 162 | 311 | 92,2 |
+| YOBOUE-N’ZUE | 5 | 459 | 1 193 | 1 310 | 1 301 | 1 202 | 2 503 | 108,2 |
+| ZEDE BOSSI | 1 | 93 | 618 | 42 | 320 | 339 | 660 | 94,4 |
+| ZEDE DIANHOUN | 2 | 135 | 659 | 34 | 352 | 340 | 693 | 103,4 |
+| ZEDE KAABO | - | 174 | 1 459 | - | 734 | 725 | 1 459 | 101,2 |
+| ZEDE KOUMANBO | - | 96 | 664 | - | 348 | 316 | 664 | 110,0 |
+| ZEDE KPANGBASSOU | - | 71 | 441 | - | 222 | 219 | 441 | 101,4 |
+| ZEDE MONEBO | - | 108 | 545 | - | 273 | 272 | 545 | 100,4 |
+| ZEDE SAHOUNTY | 1 | 165 | 954 | 40 | 40 | 481 | 994 | 106,6 |
+| ZEDE TIESSO | - | 82 | 356 | - | 181 | 176 | 356 | 103,0 |
+| ZEDE-N’DREBO | 2 | 174 | 224 | 786 | 520 | 490 | 1 010 | 106,1 |
+
+La page 23 répète les totaux de la sous-préfecture et du secteur non communal : 70 campements et 35 campements respectivement.
+
+### 18.5 Anomalies à conserver ouvertes
+
+Le contrôle visuel confirme que les valeurs suivantes sont bien celles imprimées dans les tableaux :
+
+- **BEO-01 — ZEDE SAHOUNTY, page 23 :** 40 hommes + 481 femmes = 521, mais le total imprimé est 994. Le rapport imprimé est 106,6. Incohérence forte, à faire confirmer par l'ANStat.
+- **BEO-02 — ZEDE BOSSI, page 23 :** 320 hommes + 339 femmes = 659, mais le total imprimé est 660.
+- **BEO-03 — ZEDE DIANHOUN, page 23 :** 352 hommes + 340 femmes = 692, mais le total imprimé est 693.
+- **BEO-04 — ZEDE TIESSO, page 23 :** 181 hommes + 176 femmes = 357, mais le total imprimé est 356.
+- **BEO-05 — N’ZUEDA, page 21 :** 639 hommes + 605 femmes = 1 244, alors que le total imprimé est 1 243.
+- **BEO-06 — ZEDE-KAN, page 21 :** 524 hommes + 521 femmes = 1 045, alors que le total imprimé est 1 046.
+- **BEO-07 — ASSENGOU, page 21 :** 1 204 hommes + 1 168 femmes = 2 372, alors que le total imprimé est 2 373.
+- **BEO-08 — ZEDE-N’DREBO, page 23 :** les valeurs imprimées du noyau et de l'ensemble campements sont conservées ; le rapprochement avec les sous-totaux devra être fait après transcription de la page suivante ou de la table complète, sans supposer une erreur.
+
+Ces contrôles arithmétiques ne constituent pas des corrections. Les valeurs officielles imprimées restent intactes dans la transcription.
+
+### 18.6 Statut de contrôle
+
+- Pages imprimées 21, 22 et 23 : **lecture visuelle effectuée**.
+- Tableau communal de Béoumi : **22 lignes de localités transcrites**.
+- Tableau non communal de Béoumi : **28 lignes de localités transcrites sur deux pages**.
+- Anomalies BEO-01 à BEO-08 : **ouvertes**.
+- Les autres sous-préfectures de Béoumi, puis les départements de Botro, Bouaké et Sakassou restent à transcrire et à vérifier visuellement.
+- Aucune donnée du PDF n'a été modifiée ; aucune modification technique de l'application ou de la base de données n'a été effectuée.
