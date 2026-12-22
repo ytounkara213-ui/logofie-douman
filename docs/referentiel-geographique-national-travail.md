@@ -1354,3 +1354,38 @@ Les valeurs des tableaux ont été copiées telles qu’elles apparaissent sur l
 - Aucune valeur source n’a été corrigée ou remplacée par une estimation.
 - Bouaké (pages 40–57), puis Sakassou (pages 78–93) restent à traiter dans cet ordre.
 - Aucun code, SQL, schéma, base de données, Supabase, déploiement, fusion ou branche principale n’a été modifié.
+
+
+## 22. Bouaké — début de transcription, page 41
+
+Le bloc Bouaké (pages imprimées 40–47) a été rendu en images. La page 40 est la carte de la sous-préfecture ; la page 41 est le premier tableau statistique. Transcription ci-dessous effectuée à partir du rendu visuel de la page 41.
+
+**Sous-préfecture de Bouaké — page 41.** Totaux imprimés de la sous-préfecture : 158 campements ; 152 187 ménages ; 825 865 habitants du village noyau ; 6 506 habitants dans l’ensemble des campements ; 433 752 hommes ; 398 619 femmes ; 832 371 habitants au total ; rapport de masculinité 108,8. Secteur communal : 100 campements ; 147 659 ménages ; 798 402 noyau ; 4 064 ensemble campements ; 417 840 hommes ; 384 626 femmes ; 802 466 total ; rapport 108,6.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ABAOU-ANGANKRO | - | 26 | 247 | - | 109 | 139 | 247 | 78,6 |
+| ADIAMBRI KOFFIKRO | - | 18 | 163 | - | 91 | 72 | 163 | 126,5 |
+| ADISSAKASSOU | - | 77 | 1 211 | - | 743 | 467 | 1 211 | 159,0 |
+| AFFOUEKRO | - | 122 | 1 005 | - | 521 | 483 | 1 005 | 107,9 |
+| AGBANGNASSOU (BOUAKE) | - | 247 | 1 737 | - | 843 | 895 | 1 737 | 94,2 |
+| AGOUA-KONGOKRO | - | 83 | 818 | - | 400 | 419 | 818 | 95,5 |
+| AHODJI | 5 | 59 | 778 | 191 | 545 | 424 | 969 | 128,4 |
+| AKANZAKRO | - | 215 | 1 801 | - | 882 | 919 | 1 801 | 96,0 |
+| AKPESSE | - | 31 | 343 | - | 176 | 167 | 343 | 105,1 |
+| ALLOKO-YAOKRO | - | 22 | 183 | - | 97 | 86 | 183 | 113,6 |
+| ALLOMABO | - | 91 | 700 | - | 364 | 336 | 700 | 108,2 |
+| AMANIKRO (BOUAKE) | 1 | 83 | 626 | 45 | 345 | 327 | 671 | 105,5 |
+| ANDOKRO | - | 42 | 283 | - | 140 | 144 | 283 | 97,1 |
+| ANDO-SAKASSOU | 1 | 32 | 194 | 50 | 125 | 119 | 244 | 104,4 |
+| ANGANKRO | - | 47 | 365 | - | 191 | 173 | 365 | 110,4 |
+| ASSEMOUBLAKRO | - | 65 | 436 | - | 211 | 224 | 436 | 94,3 |
+| ASSENGOUKAN | - | 37 | 438 | - | 220 | 218 | 218 | 101,0 |
+| ASSENGOUKPLI | - | 151 | 1 222 | - | 625 | 597 | 1 222 | 104,6 |
+| ASSOUMAKRO | 1 | 21 | 118 | 12 | 77 | 53 | 130 | 146,0 |
+| ASSOUMAYAOKRO | 9 | 33 | 124 | 57 | 99 | 81 | 181 | 122,1 |
+| ATTIEN-KONANKRO | - | 45 | 364 | - | 182 | 182 | 364 | 100,0 |
+| BENDE KOUASSIKRO | 15 | 263 | 994 | 1 602 | 1 400 | 1 196 | 2 596 | 117,1 |
+| BOBLENOU | - | 79 | 582 | - | 312 | 270 | 582 | 115,7 |
+
+**Anomalie BOA-01 — page 41, ASSENGOUKAN :** hommes 220 + femmes 218 = 438, mais la colonne total paraît imprimée « 218 » sur le rendu. La lecture est conservée telle quelle et devra être confirmée par agrandissement du PDF original. Les autres écarts éventuels de la page restent à auditer.
