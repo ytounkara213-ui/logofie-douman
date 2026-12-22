@@ -1911,3 +1911,131 @@ Page 57 du PDF officiel consultée en rendu visuel agrandi. Code 01305. Synthès
 **État :** la séquence Bouaké demandée, pages 41 à 57, est couverte ; les anomalies BOA-01 à BOA-80 restent ouvertes pour vérification. Les chiffres imprimés n’ont pas été corrigés. La transcription de Sakassou peut commencer dans une étape distincte, après contrôle de cette clôture.
 
 Aucune intervention sur la production, Supabase ou la branche principale.
+
+
+## 23. Sakassou — reprise ordonnée selon le sommaire
+
+### 23.1 Pages d’ouverture et carte du département — pages 77 à 80
+
+- Page 77 : page de séparation « Département de Sakassou ».
+- Page 78 : carte du département de Sakassou et de ses sous-préfectures.
+- Page 79 : tableau récapitulatif du département et des quatre sous-préfectures, transcrit ci-dessous.
+- Page 80 : carte de la sous-préfecture d’Ayaou-Sokpa et de ses localités.
+- Page 81 : tableau nominatif d’Ayaou-Sokpa, déjà transcrit dans la section 17.3 ; nouvelle lecture visuelle effectuée dans le cadre de la reprise de Sakassou. Les trois localités et les totaux imprimés sont conformes au relevé existant.
+
+### 23.2 Département de Sakassou — page 79
+
+Code 036 — Département de Sakassou.
+
+| Circonscription | Campements | Ménages | Village noyau | Ensemble campements | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ENSEMBLE DÉPARTEMENT | 67 | 20 817 | 101 347 | 6 763 | 55 344 | 52 766 | 108 110 | 104,9 |
+| AYOU-SOKPA | 31 | 3 431 | 12 405 | 3 873 | 8 809 | 7 469 | 16 278 | 117,9 |
+| DIBRI-ASRIKO | 9 | 3 043 | 17 556 | 849 | 8 665 | 9 740 | 18 405 | 89,0 |
+| SAKASSOU | 18 | 13 362 | 67 831 | 1 555 | 35 676 | 33 710 | 69 386 | 105,8 |
+| TOUMODI SAKASSOU | 9 | 981 | 3 555 | 486 | 2 193 | 1 847 | 4 041 | 118,7 |
+
+**Anomalie SAK-01 — ouverte :** page 79, TOUMODI SAKASSOU : 2 193 hommes + 1 847 femmes = 4 040, alors que le total imprimé est 4 041. Les chiffres imprimés sont conservés.
+
+### 23.3 Ayou-Sokpa — page 81, contrôle de reprise
+
+La page 81 a été relue visuellement. Le tableau complet déjà consigné en section 17.3 reste inchangé :
+
+- AYAOU-SOKPA : 19 campements ; 1 517 ménages ; noyau 4 888 ; ensemble campements 2 039 ; hommes 3 796 ; femmes 3 131 ; total 6 927 ; rapport 121,2.
+- SRAN-BELAKRO : 2 ; 1 154 ; 4 978 ; 1 228 ; 3 241 ; 2 965 ; 6 206 ; 109,3.
+- SRAN-BONDOSSOU : 10 ; 760 ; 2 540 ; 606 ; 1 772 ; 1 374 ; 3 146 ; 129,0.
+- Totaux imprimés : 31 campements ; 3 431 ménages ; noyau 12 405 ; ensemble campements 3 873 ; hommes 8 809 ; femmes 7 469 ; total 16 278 ; rapport 117,9.
+
+Aucun changement aux données de la section 17.3.
+
+### 23.4 Dibri-Asrikro — page 83
+
+Page 83, code 03602. Synthèse imprimée : 9 campements ; 3 043 ménages ; village noyau 17 556 ; ensemble campements 849 ; hommes 8 665 ; femmes 9 740 ; total 18 405 ; rapport 89,0. La ligne « secteur non communal » reprend les mêmes valeurs.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| AFFELIKRO | — | 79 | 309 | — | 156 | 152 | 309 | 102,8 |
+| AGBAYANOUAN | — | 21 | 161 | — | 66 | 95 | 161 | 68,9 |
+| AHALE KPANGBASSOU | — | 33 | 213 | — | 97 | 115 | 213 | 84,4 |
+| AHALEKPLI | — | 72 | 343 | — | 163 | 180 | 343 | 90,6 |
+| AHUI-NIAMIENKRO | — | 15 | 115 | — | 53 | 62 | 115 | 84,7 |
+| AKPOKRO | 1 | 54 | 341 | 12 | 179 | 174 | 353 | 102,4 |
+| ALLOUBOTI | 1 | 40 | 82 | 176 | 124 | 134 | 258 | 92,1 |
+| ANGAMANKRO | — | 167 | 1 229 | — | 578 | 650 | 1 229 | 88,9 |
+| ANGAN KOUADIOKRO | 1 | 83 | 240 | 74 | 152 | 162 | 314 | 94,1 |
+| ANOUGBLEKRO | — | 17 | 135 | — | 70 | 66 | 135 | 106,5 |
+| APPIAKRO | — | 86 | 437 | — | 196 | 241 | 437 | 81,1 |
+| ASSAMOIKRO | — | 41 | 456 | — | 220 | 236 | 456 | 93,3 |
+| BAKADJASSOU | 1 | 62 | 235 | 35 | 134 | 135 | 270 | 99,2 |
+| BELLA AHOUKRO | — | 25 | 172 | — | 84 | 89 | 172 | 94,0 |
+| BONDA | — | 24 | 191 | — | 81 | 110 | 191 | 74,0 |
+| BONDOUKOU-KPLI | — | 93 | 607 | — | 307 | 300 | 607 | 102,1 |
+| DIBRI-ASRIKRO | — | 298 | 1 918 | — | 939 | 979 | 1 918 | 95,9 |
+| DILA | — | 67 | 318 | — | 147 | 171 | 318 | 85,8 |
+| DJONGONOUAN | — | 82 | 747 | — | 381 | 366 | 747 | 104,0 |
+| FOTO-KOUAMEKRO | — | 140 | 830 | — | 400 | 430 | 830 | 92,9 |
+| GBANI FETENOUAN | — | 48 | 443 | — | 222 | 221 | 443 | 100,5 |
+| GBANI-KOKORENOU | 1 | 190 | 337 | 109 | 185 | 261 | 446 | 70,9 |
+| GBANI-KONGOSSOU | 1 | 52 | 144 | 110 | 113 | 141 | 254 | 80,5 |
+| GBANI-KOUAMEKRO | — | 29 | 182 | — | 95 | 87 | 182 | 109,8 |
+| GBANI-YA-SAKASSOU | — | 54 | 156 | — | 69 | 88 | 156 | 78,3 |
+
+**Anomalies à vérifier — page 83 :**
+- **DIB-03 — AFFELIKRO :** 156 + 152 = 308, total imprimé 309.
+- **DIB-04 — AHALE KPANGBASSOU :** 97 + 115 = 212, total imprimé 213.
+- **DIB-05 — ANGAMANKRO :** 578 + 650 = 1 228, total imprimé 1 229.
+- **DIB-06 — ANOUGBLEKRO :** 70 + 66 = 136, total imprimé 135.
+- **DIB-07 — BAKADJASSOU :** 134 + 135 = 269, total imprimé 270.
+- **DIB-08 — BELLA AHOUKRO :** 84 + 89 = 173, total imprimé 172.
+- **DIB-09 — GBANI-YA-SAKASSOU :** 69 + 88 = 157, total imprimé 156.
+- Les autres valeurs sont conservées telles qu’imprimées, y compris les champs de campements.
+
+### 23.5 Dibri-Asrikro — page 84
+
+Page 84, suite du tableau de la sous-préfecture de Dibri-Asrikro. La synthèse imprimée est identique à celle de la page 83.
+
+| Localité | Camp. | Ménages | Noyau | Ens. camp. | Hommes | Femmes | Total | Rapport |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| GOGONOUAN | — | 46 | 302 | — | 134 | 168 | 302 | 79,9 |
+| GOHOUNOUAN | — | 59 | 274 | — | 130 | 144 | 274 | 90,4 |
+| GOLIBO | — | 44 | 250 | — | 113 | 136 | 250 | 82,9 |
+| KOKONI-SAKASSOU | — | 29 | 331 | — | 166 | 165 | 331 | 100,6 |
+| KOMOKONOUAN | — | 40 | 417 | — | 203 | 214 | 417 | 95,0 |
+| KPETESSOU | — | 31 | 155 | — | 74 | 81 | 155 | 90,9 |
+| LATANI-AKANZAKRO | — | 29 | 236 | — | 112 | 124 | 236 | 90,6 |
+| LATANI KOUASSIAKAKRO | 1 | 34 | 182 | 38 | 109 | 111 | 220 | 98,1 |
+| MAMELA PLI II | — | 68 | 571 | — | 251 | 320 | 571 | 78,2 |
+| MAMELA-PLI I | — | 38 | 256 | — | 110 | 146 | 256 | 75,4 |
+| MEBO | — | 21 | 169 | — | 72 | 97 | 169 | 73,9 |
+| MOLOUKRO | — | 133 | 592 | — | 261 | 331 | 592 | 78,9 |
+| N’DAKRO | — | 61 | 374 | — | 161 | 214 | 374 | 75,2 |
+| N’GANDOBONOU | — | 56 | 584 | — | 266 | 317 | 584 | 84,0 |
+| N’GUESSAN POKOUKRO | — | 120 | 740 | — | 339 | 401 | 740 | 84,7 |
+| OUASSOU | — | 80 | 322 | — | 149 | 173 | 322 | 86,0 |
+| SANGUIEKRO | — | 67 | 371 | — | 166 | 205 | 371 | 80,9 |
+| SOLA-AHOUGNANOU | 1 | 24 | 65 | 98 | 66 | 97 | 163 | 67,4 |
+| SOLA-BONI BROUKRO | 1 | 81 | 311 | 197 | 228 | 279 | 508 | 81,8 |
+| SOLLA TENGBE | — | 20 | 209 | — | 102 | 108 | 209 | 94,1 |
+| SUIBONOU | — | 66 | 370 | — | 178 | 192 | 192 | 92,3 |
+| YA-ASSEKRO | — | 24 | 135 | — | 66 | 66 | 135 | 93,9 |
+
+**Anomalies à vérifier — page 84 :**
+- **DIB-01 — SUIBONOU :** 178 + 192 = 370, mais le total imprimé est 192. Anomalie déjà signalée en section 17.3 ; maintenue ouverte.
+- **DIB-02 — YA-ASSEKRO :** 66 + 66 = 132, mais le total imprimé est 135. Anomalie déjà signalée en section 17.3 ; maintenue ouverte.
+- **DIB-10 — GOLIBO :** 113 + 136 = 249, total imprimé 250.
+- **DIB-11 — N’DAKRO :** 161 + 214 = 375, total imprimé 374.
+- **DIB-12 — N’GANDOBONOU :** 266 + 317 = 583, total imprimé 584.
+- **DIB-13 — SOLA-BONI BROUKRO :** 228 + 279 = 507, total imprimé 508.
+- **DIB-14 — SOLLA TENGBE :** 102 + 108 = 210, total imprimé 209.
+- Aucune valeur n’a été corrigée.
+
+### 23.6 État d’avancement Sakassou
+
+- Pages 77 à 80 : pages d’ouverture et cartes identifiées ; page 79 récapitulative transcrite.
+- Page 81 : tableau Ayou-Sokpa déjà transcrit et relu visuellement.
+- Page 82 : carte de Dibri-Asrikro.
+- Pages 83 et 84 : tableaux Dibri-Asrikro transcrits et relus visuellement.
+- Anomalies SAK-01 et DIB-01 à DIB-14 : ouvertes.
+- Suite du sommaire à traiter : pages 86 à 90 (Sakassou), puis pages 92 à 93 (Toumodi-Sakassou). Les pages intermédiaires 85, 87, 91 doivent être identifiées selon leur contenu (carte/photo/tableau) avant transcription.
+- Les anomalies BOA-01 à BOA-80 restent ouvertes dans les sections précédentes et ne sont pas modifiées.
+- Aucun changement en production, Supabase ou branche principale.
