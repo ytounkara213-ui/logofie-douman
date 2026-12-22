@@ -641,3 +641,67 @@ Aucun autre fichier officiel (PDF, XLS ou CSV) n'a été récupéré localement.
 - Nouveau fichier officiel récupéré localement : aucun.
 - Anomalies : toutes maintenues ouvertes jusqu'à vérification indépendante.
 - Aucun changement technique : aucun code, SQL, schéma, base de données, migration, déploiement ou fusion n'a été touché.
+
+
+## 15. Nouvelle passe de transcription et acquisition du troisième PDF — 22/12/2026
+
+### 15.1 Agnéby-Tiassa — transcription nominative supplémentaire
+
+Source officielle : ANStat, *RGPH 2021 — Répertoire des localités : Région de l’Agnéby-Tiassa*, édition décembre 2024. URL source :
+https://rp2021.anstat.ci/wp-content/uploads/2025/04/Repertoire-des-Localites-Agneby-Tiassa.pdf
+
+**Ananguie — lignes nominatives certaines (page imprimée 21, tableau détaillé) :**
+
+| Localité | Campements | Ménages recensés | Population totale |
+|---|---:|---:|---:|
+| ACHI-BROU-HO | 3 | 76 | 322 |
+| ADAHI-KASSI-HO | 4 | 41 | 309 |
+| ADAMA-HO | 21 | 84 | 545 |
+| AKE-DOUANIER | 13 | 497 | 2 259 |
+| ANANGUIE | 11 | 1 676 | 12 135 |
+| ARRIKOHO | 14 | à reprendre | à reprendre |
+| BALET-HO | 7 | à reprendre | à reprendre |
+| ESSEGNON | 12 | à reprendre | à reprendre |
+
+Les noms et premières valeurs sont repris des cellules du tableau lisible par extraction textuelle ; les lignes dont les cellules complètes ne sont pas présentes dans l'extrait sont volontairement laissées incomplètes. Ne pas extrapoler les nombres.
+
+**Agboville — noms supplémentaires lisibles dans le tableau détaillé (pages imprimées 22–24) :** ADAHOU, AGBOVILLE, ANGO, BABIAHAN, BANGUIE 1, BONIKRO 1, ERY-MAKOUGUIE 1, ERY-MAKOUGUIE 2, GBALEKRO, GRAND-MOUTCHO, LAOGUIE, N’CHOMPO, OFFORIGUIE et OUANGUIE. Les tirets imprimés dans la colonne « nombre de campements » restent des tirets et ne sont pas convertis en zéro. La transcription ligne par ligne complète de ce tableau reste à poursuivre.
+
+Les agrégats officiels d'Ananguie et d'Agboville restent ceux de la table régionale : respectivement 8 localités / 85 campements / 18 311 habitants et 22 localités / 217 campements / 135 082 habitants. Les écarts précédemment signalés entre agrégats départementaux et sous-préfectoraux restent ouverts.
+
+### 15.2 Tchologo — reprise page par page, données certaines et incertaines séparées
+
+Source officielle : ANStat, *RGPH 2021 — Répertoire des localités : Région du Tchologo*, édition décembre 2024. URL source :
+https://rp2021.anstat.ci/wp-content/uploads/2025/04/Repertoire-des-Localites-Tchologo.pdf
+
+**Données certaines obtenues dans les tableaux extraits :**
+- Ferkessédougou : code 02301 ; agrégat sous-préfectoral 381 campements, 29 865 ménages, 160 267 habitants. Les deux lignes lisibles du secteur communal identifient FERKESSEDOUGOU-KATIKAHA et FERKESSEDOUGOU-PARAWALAKAHA ; les valeurs de certaines colonnes sont fusionnées dans le rendu texte et ne sont pas retranscrites comme données validées.
+- Koumbala : code 02302 ; agrégat 56 campements, 2 085 ménages, 14 532 habitants. Le tableau contient notamment les noms DIONGOKAHA, KOUTCHO et NAMBEKAHA ; la liste cartographique plus large inclut des libellés qui doivent être distingués des lignes tabulaires.
+- Bilimono : code 10101 ; agrégat affiché dans le tableau détaillé : 36 campements, 4 072 ménages, 28 741 habitants. Les lignes de localités visibles comprennent notamment BOUGOU, FIA, GAWY, GOROWI, HAMARADOUGOU, KALAKALA, KAWERE, KOLON, KOMOU, KONIEHE-KOGNINNIN, KORON, KOROWITA, SOKOLO, TORO-KINKENE et YONDOLO. Le total de 28 741 du tableau détaillé diffère de 28 740 dans le tableau récapitulatif régional : anomalie TCH-03 à ouvrir, sans correction arbitraire.
+- Kong : code 10102 ; agrégat 75 campements, 5 916 ménages, 33 391 habitants. Des lignes nominatives sont visibles, mais leur transcription complète et l'alignement des colonnes restent à poursuivre.
+- Sikolo : code 10104 ; agrégat 204 campements, 5 371 ménages, 27 733 habitants. Le nombre de 204 dans le tableau détaillé diffère de 114 dans le tableau récapitulatif régional : anomalie TCH-04 à ouvrir. La page contient le nom NOUGBO et d'autres lignes dont l'alignement doit être vérifié.
+- Kaouara : code 08602 ; agrégat 465 campements, 4 142 ménages, 33 558 habitants. Les noms du tableau incluent BAKOMBI, KADARVOGO, KAOUARA, KATIERKPON, LALERABA, MAHANDOUGOU, MAMBIADOUGOU, NOUMOUSSO-KPASSORLA et ZANAPLEDOUGOU. Le texte extrait affiche également ZEPEKAHA dans le bloc nominatif ; l'association exacte des lignes et colonnes reste à contrôler.
+
+**Données incertaines / non validées :**
+- Les cartes contiennent des libellés supplémentaires ; ils ne sont pas assimilés à des lignes tabulaires.
+- Les tableaux de Ferkessédougou, Kong et Bilimono présentent des cellules fusionnées dans l'extraction textuelle. Les nombres par localité ne sont pas déclarés fiables tant que leur position n'est pas vérifiée sur une image nette.
+- Une tentative de capture visuelle des pages PDF par l'outil de consultation a échoué (erreur d'accès aux pages). La vérification visuelle des colonnes n'est donc pas réputée effectuée.
+- Les anomalies TCH-01 et TCH-02 restent ouvertes. TCH-03 et TCH-04 sont ajoutées pour les divergences entre récapitulatifs régionaux et tableaux détaillés.
+
+### 15.3 Troisième source officielle — Gbêkê : fichier consultable obtenu en ligne
+
+Un troisième PDF officiel ANStat est maintenant effectivement retrouvé et ouvert en ligne :
+https://api-rp2021.anstat.ci/documents/repertoires/3135eceb-a15c-4ef3-b146-8c296b1cc26b.pdf
+
+Le résultat de consultation identifie explicitement le titre *Répertoire des localités — Région du Gbêkê*, RGPH 2021, ANStat, publication décembre 2024. Des pages internes et tableaux sont lisibles dans l'index documentaire, notamment la page imprimée 49 (sous-préfecture de Bounda) et la page imprimée 41 (sous-préfecture de Bouaké).
+
+**Limite d'acquisition :** le document est désormais obtenu comme source PDF officielle consultable en ligne et son contenu est accessible à l'extraction. En revanche, son binaire n'a pas été téléchargé dans le répertoire local de travail : la tentative de téléchargement direct depuis l'environnement d'exécution échoue sur la résolution DNS. Aucune taille locale, aucun MIME local et aucun SHA-256 ne sont donc déclarés. La collecte du fichier en ligne est validée ; l'archivage binaire local reste bloqué. L'extraction détaillée du Gbêkê ne commence qu'après cette obtention en ligne et sera identifiée comme telle.
+
+### 15.4 Journal de contrôle et statut
+
+- Agnéby-Tiassa : transcription nominative enrichie, mais plusieurs sous-préfectures et tableaux restent incomplets.
+- Tchologo : nouvelles lignes et agrégats relevés ; colonnes ambiguës non validées visuellement.
+- Gbêkê : troisième PDF officiel accessible et ouvert en ligne ; copie binaire locale non obtenue.
+- AGN-01 à AGN-03, TCH-01 et TCH-02 restent ouvertes ; TCH-03 et TCH-04 ajoutées.
+- Aucun nom de campement individuel n'est inventé à partir du seul nombre agrégé de campements.
+- Aucun changement technique : aucun code applicatif, SQL, schéma, base de données, migration, déploiement ou fusion n'a été touché.
