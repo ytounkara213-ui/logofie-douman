@@ -276,3 +276,109 @@ Cette piste est importante : un XLS officiel pourrait faciliter l'extraction str
 6. Comparer ensuite aux sources administratives DGAT, en conservant les divergences sans fusion automatique.
 
 **État de clôture inchangé :** aucun PDF/XLS supplémentaire n'est considéré comme téléchargé. Aucune extraction exhaustive, déduplication nationale ou validation administrative n'est déclarée. Aucun code applicatif, SQL, schéma, base de données, migration ou déploiement n'est modifié.
+
+
+## 11. Première extraction territoriale depuis les PDF ANStat accessibles — 22/12/2026
+
+### 11.1 Sources PDF consultées
+
+Les deux documents suivants sont des PDF publiés sur le domaine officiel ANStat. Leur texte est consultable par l'indexation PDF du navigateur. **Le téléchargement binaire local et le calcul de leur empreinte SHA-256 n'ont pas été possibles dans l'environnement de collecte** ; ils sont donc marqués « PDF consulté en ligne », et non « fichier archivé localement ».
+
+| Territoire | PDF officiel | Publication indiquée | État de collecte |
+|---|---|---|---|
+| Agnéby-Tiassa | https://rp2021.anstat.ci/wp-content/uploads/2025/04/Repertoire-des-Localites-Agneby-Tiassa.pdf | © ANStat, décembre 2024 ; édition cartographique janvier 2025 | PDF consulté en ligne ; texte extrait partiellement |
+| Tchologo | https://rp2021.anstat.ci/wp-content/uploads/2025/04/Repertoire-des-Localites-Tchologo.pdf | Répertoire RGPH 2021 ; édition janvier 2025 visible sur les planches | PDF consulté en ligne ; texte extrait partiellement |
+| Gbêkê | https://api-rp2021.anstat.ci/documents/repertoires/3135eceb-a15c-4ef3-b146-8c296b1cc26b.pdf | Publication ANStat décembre 2024, selon les métadonnées déjà relevées | URL identifiée ; ouverture/téléchargement non réussi dans cette session |
+
+### 11.2 Extraction agrégée — Agnéby-Tiassa
+
+Le tableau récapitulatif régional (page imprimée 9) donne les totaux suivants :
+
+| Indicateur | Valeur publiée |
+|---|---:|
+| Départements | 4 |
+| Sous-préfectures | 19 |
+| Communes | 8 |
+| Localités | 181 |
+| Campements | 2 964 |
+| Population | 867 207 |
+
+Le tableau des 19 sous-préfectures fournit aussi les lignes de comptage suivantes (département / sous-préfecture / communes / localités / campements / population) :
+
+| Département | Sous-préfecture | Communes | Localités | Campements | Population |
+|---|---|---:|---:|---:|---:|
+| Sikensi | Gomon | 0 | 4 | 443 | 34 865 |
+| Sikensi | Sikensi | 1 | 10 | 318 | 91 032 |
+| Taabo | Pacobo | 0 | 6 | 45 | 19 572 |
+| Taabo | Taabo | 1 | 15 | 98 | 58 446 |
+| Tiassalé | Gbolouville | 1 | 7 | 130 | 39 743 |
+| Tiassalé | Morokro | 0 | 14 | 248 | 53 593 |
+| Tiassalé | N'Douci | 1 | 12 | 333 | 98 883 |
+| Tiassalé | Tiassalé | 1 | 20 | 171 | 86 734 |
+| Agboville | Aboudé | 0 | 3 | 157 | 28 315 |
+| Agboville | Ananguie | 0 | 8 | 85 | 18 311 |
+| Agboville | Agboville | 1 | 22 | 217 | 135 082 |
+| Agboville | Attobrou | 0 | 5 | 85 | 25 972 |
+| Agboville | Azaguié | 0 | 9 | 62 | 38 066 |
+| Agboville | Cechi | 0 | 9 | 142 | 25 967 |
+| Agboville | Grand-Morié | 0 | 8 | 96 | 25 302 |
+| Agboville | Guessiguié | 0 | 12 | 76 | 26 167 |
+| Agboville | Loviguié | 0 | 5 | 60 | 19 771 |
+| Agboville | Oress-Krobou | 0 | 1 | 50 | 8 611 |
+| Agboville | Rubino | 1 | 12 | 148 | 32 775 |
+
+### 11.3 Anomalies arithmétiques à vérifier — Agnéby-Tiassa
+
+Le contrôle de cohérence des tableaux du même PDF fait apparaître des écarts qui doivent rester ouverts :
+
+1. La somme des nombres de localités des 19 lignes de sous-préfecture est **182**, alors que le total régional imprimé annonce **181**.
+2. La somme des populations des quatre lignes départementales du tableau de synthèse (384 340 + 125 897 + 76 721 + 278 955) est **865 913**, soit **1 294 de moins** que le total régional annoncé (867 207).
+3. La somme des populations des sous-préfectures par département donne : Agboville 384 339 ; Sikensi 125 897 ; Taabo 78 018 ; Tiassalé 278 953. Ces sommes totalisent bien 867 207, mais elles ne concordent pas toutes avec le tableau départemental imprimé (écarts respectifs : -1, 0, +1 297, -2).
+4. Les totaux de campements des départements (1 178 + 761 + 143 + 882) totalisent 2 964, en accord avec le total régional.
+
+**Décision de contrôle :** ne corriger aucune valeur. Conserver les deux tableaux sources, leurs pages et leurs chiffres distincts ; demander une clarification ou vérifier la mise en page originale avant de figer les agrégats.
+
+### 11.4 Première extraction de localités nommées — Agnéby-Tiassa
+
+Les tableaux détaillés des sous-préfectures consultés permettent de relever les premiers libellés suivants. Ils sont conservés dans leur graphie source ; la liste n'est pas exhaustive.
+
+| Région | Département | Sous-préfecture | Localité source | Campements indiqués |
+|---|---|---|---|---:|
+| Agnéby-Tiassa | Agboville | Aboudé | Aboudé Kouassikro | 77 |
+| Agnéby-Tiassa | Agboville | Aboudé | Aboudé Mandéké | 78 |
+| Agnéby-Tiassa | Agboville | Aboudé | Kouadjakro | 2 |
+| Agnéby-Tiassa | Agboville | Ananguie | Achi-Brou-Ho | 3 |
+| Agnéby-Tiassa | Agboville | Ananguie | Adahi-Kassi-Ho | 4 |
+| Agnéby-Tiassa | Agboville | Ananguie | Adama-Ho | 21 |
+| Agnéby-Tiassa | Agboville | Ananguie | Ake-Douanier | 13 |
+| Agnéby-Tiassa | Agboville | Ananguie | Ananguie | 11 |
+| Agnéby-Tiassa | Agboville | Ananguie | Arrikoho | 14 |
+| Agnéby-Tiassa | Agboville | Ananguie | Balet-Ho | 7 |
+| Agnéby-Tiassa | Agboville | Ananguie | Essegnon | 12 |
+
+Les nombres ci-dessus sont les campements associés à chaque localité dans le tableau, pas le nombre de localités. Les libellés doivent être comparés à ceux des autres sources avant toute normalisation.
+
+### 11.5 Extraction agrégée — Tchologo
+
+Le tableau récapitulatif du PDF indique :
+
+| Indicateur | Valeur publiée |
+|---|---:|
+| Départements | 3 |
+| Localités | 196 |
+| Campements | 908 |
+| Population | 603 084 |
+
+Les trois départements nommés dans la présentation sont Ferkessédougou, Kong et Ouangolodougou. Le sommaire détaille les sous-préfectures suivantes : Ferkessédougou, Koumbala, Togoniéré, Bilimono, Kong, Nafna, Sikolo, Diawala, Kaouara, Niellé, Ouangolodougou et Toumoukoro. Les décomptes détaillés seront repris page par page dans la prochaine passe ; les chiffres agrégés ne sont pas ventilés artificiellement.
+
+**Premier relevé de libellés visibles dans la planche et les tableaux de la sous-préfecture de Ferkessédougou :** Ferkessédougou, Katikaha, Parawalakaha, Nanievogo, Pégonissonkaha, Pissankaha, Poulo, Sepenedjokaha, Sodefel, Sodesucre Village B, Sodesucre Village C, Sokoro 1, Sokoro 2, Solkaha, Tchassanakaha, Tchologokaha, Tiekpe, Worossontiakaha et Yarabele. Certains libellés proviennent de l'extraction de texte d'une carte/table complexe ; ils sont des candidats de transcription et devront être relus sur la page originale avant validation.
+
+### 11.6 Portée de cette première passe
+
+- Deux PDF officiels sont maintenant consultés en ligne et partiellement extraits ; un troisième lien officiel (Gbêkê) reste inaccessible pendant cette session.
+- Les agrégats régionaux sont transcrits pour Agnéby-Tiassa et Tchologo.
+- Un premier échantillon de localités avec rattachement et nombre de campements est transcrit pour Agnéby-Tiassa.
+- Les écarts internes au PDF Agnéby-Tiassa sont consignés comme anomalies, sans correction.
+- Aucune comparaison inter-territoires exhaustive, aucun contrôle national de doublons et aucun rapprochement final DGAT ne sont déclarés.
+- Les PDF n'ont pas été archivés localement ; tailles et empreintes SHA-256 restent à établir après téléchargement effectif.
+- Aucune modification technique de LOGÔFIÉ DOUMAN n'est effectuée.
